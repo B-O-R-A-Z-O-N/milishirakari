@@ -194,6 +194,8 @@ const API = 'https://script.google.com/macros/s/AKfycbz_qORe0kopvXe88i6ESel1nWPj
 const FORM_ANSWER = 'https://docs.google.com/forms/d/e/1FAIpQLSdPd_Qb4IHCFfQOR2Srsun_k3sygtGg8QTjwHjinnkb9BevZQ/viewform?usp=header';
 const FORM_JOIN = 'https://docs.google.com/forms/d/e/1FAIpQLSd1hidiZQlB1U8OjVSGiuwFwNhV-1fSTFIu9Eg9lPMo2YGI9w/viewform?usp=header';
 const EXTRA_ROWS = 1; // トップページに、空の枠を何行ぶん追加するか（0なら追加なし）
+const SOUND_ON = true; // ボタンのクリック音を鳴らすか（falseで無効）
+const SOUND_VOL = 1;   // クリック音の音量（0で無音、1で元の音量）
 const DESC = 'ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力';
 
 const $ = id => document.getElementById(id);
@@ -378,6 +380,24 @@ document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') {
 document.addEventListener('pointerout', e => { if (e.pointerType === 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b && !b.contains(e.relatedTarget)) off(b); } });
 document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b) on(b); } });
 ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') document.querySelectorAll('.b.dn').forEach(off); }));
+
+// ===== ボタンのクリック音 =====
+let ac = null, sbuf = null, cur = null;
+if (SOUND_ON) {
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    fetch('assets/click.wav').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(d => { sbuf = d; }).catch(() => {});
+  } catch (e) { ac = null; }
+}
+document.addEventListener('pointerdown', () => { if (ac && ac.state === 'suspended') ac.resume(); }, true);
+document.addEventListener('click', e => {
+  if (!ac || !sbuf || !e.target.closest('.b:not(.off), .tab, .sq')) return;
+  try {
+    if (cur) cur.stop();
+    const g = ac.createGain(); g.gain.value = SOUND_VOL;
+    cur = ac.createBufferSource(); cur.buffer = sbuf; cur.connect(g); g.connect(ac.destination); cur.start(0);
+  } catch (e) {}
+}, true);
 
 window.onhashchange = route;
 route();
