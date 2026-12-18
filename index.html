@@ -110,6 +110,28 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 #lgn input{width:min(40rem,86vw);height:3rem;border:.2rem solid var(--k);background:#fff;font:1.4rem var(--jp);padding:0 1rem;margin:1rem 0 .4rem;outline:none;border-radius:0}
 #lgn .err{min-height:2.4rem;font-weight:700}
 #pb{width:3.8rem;height:3.8rem;padding:0;display:flex;align-items:center;justify-content:center;margin:1.2rem auto 4rem}#pb img{width:2rem}
+.cpg{display:grid;grid-template-columns:42% 1fr;gap:4rem;margin-top:3rem}
+.cl .th{margin:0}
+.rb{position:relative;margin-top:3rem;min-height:30rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;cursor:pointer}
+.rv2{padding:1.6rem;visibility:hidden}.rb.on .rv2{visibility:visible}
+.ov{position:absolute;inset:0;background:var(--p);color:#fff;padding:1.6rem;clip-path:polygon(0 0,calc(100% - 5rem) 0,100% 5rem,100% 100%,0 100%)}
+.fold{position:absolute;top:0;right:0;width:5rem;height:5rem;background:#c9cad1;clip-path:polygon(0 0,100% 100%,0 100%)}
+.rb.on .ov,.rb.on .fold{visibility:hidden}
+.ov small{display:block;font:1.3rem var(--dot);padding-right:5rem}
+.ov b{display:block;font:900 5rem/1.1 var(--lg);margin:1.2rem 0 .6rem}
+.ov span{display:block;font:700 2.2rem/1.4 var(--jp);letter-spacing:.2em}
+.ov em{display:block;font:normal 1.2rem/1.6 var(--dot);word-break:break-all;margin-top:.6rem}
+.nmx{font:900 3.6rem/1.2 var(--lg)}.lnx{font:700 2.2rem/1.5 var(--jp);margin:.6rem 0 1rem}.dsx{font:1.2rem/1.8 var(--dot)}
+.hh{font:700 2.4rem var(--jp);margin:0 0 1.4rem;letter-spacing:.08em}
+.bw{position:relative;margin-bottom:2rem}
+.bw::after{content:"";position:absolute;inset:.7rem -.7rem -.7rem .7rem;border-radius:2.4rem;background:radial-gradient(var(--k) .12rem,transparent .16rem) 0 0/.4rem .4rem}
+.bx{position:relative;z-index:1;background:#d8daeb;border:.25rem solid var(--k);border-radius:2.4rem;padding:1.4rem 2rem 1rem}
+.by{text-align:right;font:1.5rem var(--dot);margin-bottom:.6rem}.by i,.co{font-style:normal}.by i{color:var(--p)}.co{font-family:var(--jp)}
+.lb{font:1.2rem var(--dot);margin-top:.8rem}
+.bn{font:900 3.4rem/1.25 var(--lg);word-break:break-all}.bl{font:700 2.2rem/1.5 var(--jp);color:var(--p);word-break:break-all}
+.bd{font:1.2rem/1.8 var(--dot);margin-top:1rem;word-break:break-all}
+.ft{display:flex;justify-content:flex-end;align-items:center;gap:.8rem;margin-top:.8rem;font:1.3rem var(--dt);color:#fff}.ft img{width:2.6rem}
+.none{font:1.5rem/2 var(--dot);color:var(--p);margin:2rem 0}
 @media(max-width:720px){
 html{font-size:calc(100vw/54)}
 body{font-size:1.7rem}
@@ -122,6 +144,7 @@ body{font-size:1.7rem}
 .back{position:static;display:inline-block;margin-top:2rem;font-size:1.5rem}.hero .post{left:1.5rem;right:1.5rem;width:auto;bottom:-5rem}
 .pad{padding:8rem 1.5rem 3rem}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:2.4rem}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
+.cpg{grid-template-columns:1fr;gap:3rem}.cl .th{max-width:70%}.ov small,.ov em,.dsx,.lb,.bd{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
 }
 </style>
 </head>
@@ -168,7 +191,7 @@ let pw = localStorage.getItem('pw') || '', timer;
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';').replace(/\n/g, '<br>');
 const pic = (u, c) => `<div class="ph ${c || ''}">${u ? `<img loading="lazy" src="${esc(u)}" alt="">` : ''}</div>`;
-const view = (h, full) => { mainEl.classList.toggle('full', !!full); mainEl.innerHTML = h; requestAnimationFrame(sync); };
+const view = (h, full) => { mainEl.classList.toggle('full', !!full); mainEl.style.backgroundImage = ''; mainEl.innerHTML = h; requestAnimationFrame(sync); };
 
 async function api(action, n, k) {
   const r = await fetch(API + '?action=' + action + '&n=' + encodeURIComponent(n || '') + '&k=' + encodeURIComponent(k || '') + '&pw=' + encodeURIComponent(pw));
@@ -221,33 +244,47 @@ async function creator(n) {
     <a class="b back" href="#/">← 一覧へ戻る</a>${P}</div><div class="pad">${rows}<div style="display:flex;justify-content:center">${P}</div></div>`, 1);
 }
 
+const bubbleX = x => `<div class="bw"><div class="bx"><div class="by"><i>${esc(x.nick)}</i>によるミリしら</div>` +
+  (x.name ? `<div class="lb">こいつの名前<i class="co">：</i></div><div class="bn">${esc(x.name)}</div>` : '') +
+  (x.line ? `<div class="lb">こいつはきっとこんなやつ<i class="co">：</i></div><div class="bl">${esc(x.line)}</div>` : '') +
+  (x.desc ? `<div class="bd">${esc(x.desc)}</div>` : '') +
+  `<div class="ft"><span>${fmt(x.t)}</span><img src="assets/mark.svg" alt=""></div></div></div>`;
+
 async function page(n, k) {
   const cs = await api('creators');
   const c = cs.find(x => String(x.n) === n) || {};
   const ch = (c.chars || []).find(x => String(x.k) === k) || {};
-  view(`<a class="b" style="display:inline-block" href="#/u/${esc(n)}">← 出題者${esc(n)}へ戻る</a><h2 style="margin-top:2rem">出題者${esc(n)}：${esc(c.nick)}　${esc(k)}人目</h2>
-  <div style="max-width:24rem" class="th">${pic(ch.img)}</div>
-  <h2>解説（正解）</h2><div id="rv" class="rv"></div>
-  <button class="b" id="bt">解答を表示（長押し）</button>
-  <h2>みんなの回答</h2><div id="ans">読み込み中…</div>`);
-  const rv = $('rv'), bt = $('bt'), ans = $('ans');
-  let rev = null, held = false;
-  const draw = () => {
-    rv.className = held && rev ? 'rv on' : 'rv';
-    rv.innerHTML = held && rev ? `名前：${esc(rev.name)}<br>台詞／1行説明：${esc(rev.line)}<br>キャラ説明：${esc(rev.desc)}` : '';
-  };
-  draw();
-  bt.onpointerdown = async () => { held = true; draw(); if (!rev) { rev = await api('reveal', n, k); draw(); } };
-  bt.onpointerup = bt.onpointerleave = bt.onpointercancel = () => { held = false; draw(); };
-  bt.oncontextmenu = e => e.preventDefault();
-  async function load() {
-    const a = await api('answers', n, k);
-    ans.innerHTML = a.length ? a.map(x => `<div class="a"><b>${esc(x.nick)}</b> <small>${new Date(x.t).toLocaleString('ja-JP')}</small><br>` +
-      [['名前', x.name], ['台詞／1行説明', x.line], ['説明', x.desc]].filter(p => p[1]).map(p => p[0] + '：' + esc(p[1])).join('<br>') + '</div>').join('') : 'まだ回答がありません';
+  const P = `<a class="b post" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（この方のキャラクターにミリしらを投稿する場合、出題者番号は [${esc(n)}] を選択）</small></a>`;
+  view(`<a class="b" style="display:inline-block" href="#/u/${esc(n)}">← 出題者${esc(n)}へ戻る</a>
+  <div class="cpg"><div class="cl"><div class="th">${pic(ch.img)}</div>
+  <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>クリックして公式のキャラ説明を表示</small><b>????</b><span>?????????</span><em>${'?'.repeat(32)}</em></div><i class="fold"></i></div></div>
+  <div><h2 class="hh">みんなのミリしら</h2><div id="ans">読み込み中…</div></div></div>
+  <div style="display:flex;justify-content:center;margin-top:5rem">${P}</div>`);
+  if (ch.img) mainEl.style.backgroundImage = `linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url('${ch.img.replace('sz=w600', 'sz=w1400')}')`;
+
+  // 正解は裏で先に読み込む（押すまでは見えない）
+  const rv2 = $('rv2'), rb = $('rb'), ans = $('ans');
+  api('reveal', n, k).then(r => {
+    rv2.innerHTML = (r.name ? `<div class="nmx">${esc(r.name)}</div>` : '') + (r.line ? `<div class="lnx">${esc(r.line)}</div>` : '') + (r.desc ? `<div class="dsx">${esc(r.desc)}</div>` : '');
+  }).catch(() => {});
+  let ht;
+  const set = v => rb.classList.toggle('on', v);
+  rb.onpointerdown = e => { if (e.pointerType === 'mouse') set(true); else ht = setTimeout(() => set(true), 200); };
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => rb.addEventListener(t, () => { clearTimeout(ht); set(false); }));
+  rb.oncontextmenu = e => e.preventDefault();
+
+  let list = [], shown = 20;
+  const render = () => {
+    if (!list.length) ans.innerHTML = '<p class="none">ミリしらがまだ投稿されていないようです<br>あなたがこのキャラクターに対して最初にミリしらを投稿してみませんか？</p>';
+    else {
+      ans.innerHTML = list.slice(0, shown).map(bubbleX).join('') + (list.length > shown ? '<a class="b" id="more" style="display:inline-block;margin:1rem 0">もっと見る</a>' : '');
+      const m = $('more'); if (m) m.onclick = () => { shown += 20; render(); };
+    }
     sync();
-  }
+  };
+  async function load() { list = await api('answers', n, k); render(); }
   load();
-  timer = setInterval(load, 30000);
+  timer = setInterval(load, 30000); // 30秒ごとに自動更新
 }
 
 async function route() {
