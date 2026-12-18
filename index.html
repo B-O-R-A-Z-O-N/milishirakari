@@ -286,7 +286,7 @@ function fitName(el) {
   const W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   if (!(W > 0)) return;
   const c = wcount(el.textContent);
-  const wrap = c > 8; // 9文字以上は8文字ぶんのサイズで折り返す
+  const wrap = c >= 14; // 14文字以上は8文字ぶんのサイズで折り返す（13文字までは1行で枠にちょうど収める）
   el.style.whiteSpace = wrap ? 'normal' : 'nowrap';
   el.style.overflowWrap = 'anywhere';
   const size = W / (wrap ? 8 : Math.max(c, 4)) * 0.98; // 4文字未満はそれ以上大きくしない
