@@ -147,7 +147,11 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 #scan i{position:absolute;left:0;right:0;top:0;height:calc(100% + var(--sp,8px));background:repeating-linear-gradient(#fff 0 var(--st,4px),transparent var(--st,4px) var(--sp,8px));animation:scanmove var(--ss,4s) linear infinite;will-change:transform}
 @keyframes scanpulse{from{opacity:var(--so1,.2)}to{opacity:var(--so2,.1)}}
 @keyframes scanmove{from{transform:translateY(calc(-1 * var(--sp,8px)))}to{transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){#scan,#scan i{animation:none}}
+.hs{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:var(--ho1,.15);animation:scanpulse2 var(--sd,.7s) linear infinite}
+.hs i{position:absolute;left:0;right:0;top:0;height:calc(100% + var(--sp,8px));background:repeating-linear-gradient(#fff 0 var(--st,4px),transparent var(--st,4px) var(--sp,8px));animation:scanmove var(--ss,4s) linear infinite}
+@keyframes scanpulse2{from{opacity:var(--ho1,.15)}to{opacity:var(--ho2,.1)}}
+.hero .hk,.hero p{position:relative}
+@media (prefers-reduced-motion:reduce){#scan,#scan i,.hs,.hs i{animation:none}}
 @media(max-width:720px){
 html{font-size:calc(100vw/54)}
 body{font-size:1.7rem}
@@ -206,10 +210,12 @@ const SCAN_ON = true;            // 壁紙の上に流れる白い横線を出�
 const SCAN_THICK = 3;            // 線の太さ(px)
 const SCAN_GAP = 4;              // 線の間隔(px)
 const SCAN_SPEED = 0.6;            // 線が1周期(太さ+間隔)ぶん下に流れる秒数
-const SCAN_OPACITY = [0, 0.05]; // 濃さの変化（最初→最後）。0.2→0.1は「透明度80%→90%」
+const SCAN_OPACITY = [0.25, 0.2]; // 濃さの変化（最初→最後）。0.2→0.1は「透明度80%→90%」
 const SCAN_PULSE = 0.2;          // 濃さが変わるのにかける秒数（最後まで行ったらすぐ最初に戻る）
 const SCAN_MOBILE = true;        // スマホでも出すか
-const SCAN_FRONT = true;         // true：全てのコンテンツの手前に出す／false：壁紙の手前・ウィンドウやメニューの後ろに出す
+const SCAN_FRONT = false;        // true：全てのコンテンツの手前に出す／false：壁紙の手前・ウィンドウやメニューの後ろに出す
+const HERO_SCAN_ON = true;       // 作者個別ページ上部（ニックネームが出る暗いイラスト）の上にも線を出すか（壁紙側の線のON/OFFとは別）
+const HERO_SCAN_OPACITY = [0.15, 0.1]; // その部分の濃さの変化（最初→最後）。壁紙側のSCAN_OPACITYとは別
 const DESC = 'ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力';
 
 const $ = id => document.getElementById(id);
@@ -267,7 +273,7 @@ async function creator(n) {
       <div class="cc"><p class="tl">【つまみ読み】このキャラのミリしらより抜粋！</p>${bubble(s)}
       <a class="b" href="#/c/${c.n}-${x.k}">キャラクター詳細・このキャラクターに投稿されたミリしらを見る</a></div></div></section>`;
   }).join('');
-  view(`<div class="hero" style="${bg}"><b class="hn">[ ${c.n} ]</b><h1 class="hk">${esc(c.nick)}</h1>
+  view(`<div class="hero" style="${bg}">${HERO_SCAN_ON && scanOK ? '<div class="hs"><i></i></div>' : ''}<b class="hn">[ ${c.n} ]</b><h1 class="hk">${esc(c.nick)}</h1>
     <p>${esc(c.nick)}さんのキャラクター一覧です！<br>この方のキャラクターにミリしらを投稿する場合、出題者番号は [${c.n}] を選択してください！</p>
     <a class="b back" href="#/">← 一覧へ戻る</a>${P}</div><div class="pad">${rows}<div style="display:flex;justify-content:center">${P}</div></div>`, 1);
 }
@@ -396,15 +402,15 @@ document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') {
 ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') document.querySelectorAll('.b.dn').forEach(off); }));
 
 // ===== 壁紙の上を流れる白い横線 =====
+const scanOK = SCAN_MOBILE || !matchMedia('(max-width:720px)').matches;
 {
-  const sc = $('scan');
-  if (!SCAN_ON || (!SCAN_MOBILE && matchMedia('(max-width:720px)').matches)) sc.remove();
-  else {
-    const st = sc.style;
-    st.setProperty('--st', SCAN_THICK + 'px'); st.setProperty('--sp', (SCAN_THICK + SCAN_GAP) + 'px');
-    st.setProperty('--ss', SCAN_SPEED + 's'); st.setProperty('--sd', SCAN_PULSE + 's');
-    st.setProperty('--sz', SCAN_FRONT ? 100 : -1); st.setProperty('--so1', SCAN_OPACITY[0]); st.setProperty('--so2', SCAN_OPACITY[1]);
-  }
+  const r = document.documentElement.style;
+  r.setProperty('--st', SCAN_THICK + 'px'); r.setProperty('--sp', (SCAN_THICK + SCAN_GAP) + 'px');
+  r.setProperty('--ss', SCAN_SPEED + 's'); r.setProperty('--sd', SCAN_PULSE + 's');
+  r.setProperty('--so1', SCAN_OPACITY[0]); r.setProperty('--so2', SCAN_OPACITY[1]);
+  r.setProperty('--ho1', HERO_SCAN_OPACITY[0]); r.setProperty('--ho2', HERO_SCAN_OPACITY[1]);
+  r.setProperty('--sz', SCAN_FRONT ? 100 : -1);
+  if (!SCAN_ON || !scanOK) $('scan').remove();
 }
 
 // ===== ボタンのクリック音 =====
