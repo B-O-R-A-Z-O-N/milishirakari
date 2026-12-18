@@ -135,6 +135,14 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .bd{font:1.2rem/1.8 var(--dot);margin-top:1rem;word-break:break-all}
 .ft{display:flex;justify-content:flex-end;align-items:center;gap:.8rem;margin-top:.8rem;font:1.3rem var(--dt);color:#fff}.ft img{width:2.6rem}
 .none{font:1.5rem/2 var(--dot);color:var(--p);margin:2rem 0}
+.lt{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;margin-bottom:4rem}
+.lt .b{text-decoration:none}.pst{padding:1rem 2.2rem}.pst .pt{font-size:3.4rem}
+.ph.s{aspect-ratio:1/1}
+.lc{position:relative;z-index:1;display:grid;grid-template-columns:30rem 1fr;gap:3rem;padding:3.2rem 3rem;border:.25rem solid var(--k);border-radius:2.4rem;background-size:cover;background-position:center;background-color:#eef0fa}
+.lx{min-width:0}.lr{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}.lr .lb{margin-top:0}
+.lh{text-align:right;margin-left:auto;font:1.5rem var(--dot)}.lh>span{display:block}.lh i{font-style:normal;color:var(--p)}.ld{font:1.3rem var(--dt);color:#808080}
+.c1,.c2,.c4{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.c1{-webkit-line-clamp:1}.c2{-webkit-line-clamp:2}.c4{-webkit-line-clamp:4}
+.lk{width:max-content;margin:.4rem 0 5rem auto;text-decoration:none}
 @media(max-width:720px){
 html{font-size:calc(100vw/54)}
 body{font-size:1.7rem}
@@ -148,6 +156,7 @@ body{font-size:1.7rem}
 .pad{padding:8rem 1.5rem 3rem}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:2.4rem}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
 .cpg{grid-template-columns:1fr;gap:3rem}.cl .th{max-width:70%}.ov small,.ov em,.dsx,.lb,.bd{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
+.lt{flex-direction:column;align-items:stretch}.pst .pt{font-size:3rem}.lc{grid-template-columns:1fr;padding:2rem;gap:2rem}.lh,.ld{font-size:1.5rem}.lk{white-space:normal;width:auto;font-size:1.5rem}
 }
 </style>
 </head>
@@ -168,7 +177,7 @@ body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7r
   </div>
   <div id="tabs">
     <a class="tab on" id="t1" href="#/"><img src="assets/disc.svg" alt="">お題の一覧</a>
-    <span class="tab off"><img src="assets/monitor.svg" alt="">最新の回答</span>
+    <a class="tab" id="t2" href="#/latest"><img src="assets/monitor.svg" alt="">最新の回答</a>
     <a class="tab" id="join" target="_blank" rel="noopener"><img src="assets/book.svg" alt="">キャラクターを参加させる</a>
   </div>
   <div id="body">
@@ -253,6 +262,23 @@ const bubbleX = x => `<div class="bw"><div class="bx"><div class="by"><i>${esc(x
   (x.desc ? `<div class="bd">${esc(x.desc)}</div>` : '') +
   `<div class="ft"><span>${fmt(x.t)}</span><img src="assets/mark.svg" alt=""></div></div></div>`;
 
+async function latestPage() {
+  const list = await api('latest');
+  let shown = 20;
+  const card = x => `<div class="bw"><div class="lc" style="background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url('${esc(x.img)}')"><div>${pic(x.img, 's')}</div><div class="lx"><div class="lr">${x.name ? '<div class="lb">こいつの名前<i class="co">：</i></div>' : '<div></div>'}<div class="lh"><span><i>${esc(x.nick)}</i>によるミリしら</span><span class="ld">${fmt(x.t)}</span></div></div>` +
+    (x.name ? `<div class="bn c1">${one(x.name)}</div>` : '') +
+    (x.line ? `<div class="lb">こいつはきっとこんなやつ<i class="co">：</i></div><div class="bl c2">${one(x.line)}</div>` : '') +
+    (x.desc ? `<div class="bd c4">${esc(x.desc)}</div>` : '') +
+    `</div></div></div><a class="b bp lk" href="#/c/${x.n}-${x.k}">キャラクター詳細・このキャラクターの他のミリしらも見る</a>`;
+  view(`<div class="lt"><a class="b" href="#/">← トップページへ戻る</a><a class="b pst" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する +</b></a></div><div id="ll"></div>`);
+  const fill = () => {
+    $('ll').innerHTML = list.length ? list.slice(0, shown).map(card).join('') + (list.length > shown ? '<div style="text-align:center"><a class="b" id="more2" style="display:inline-block">もっと表示</a></div>' : '') : '<p class="none">まだミリしらが投稿されていません</p>';
+    const m = $('more2'); if (m) m.onclick = () => { shown += 10; fill(); };
+    sync();
+  };
+  fill(); // この画面は自動更新しない（再読み込みで最新になる）
+}
+
 async function page(n, k) {
   const cs = await api('creators');
   const c = cs.find(x => String(x.n) === n) || {};
@@ -295,7 +321,8 @@ async function page(n, k) {
 
 async function route() {
   clearInterval(timer);
-  $('t1').classList.toggle('on', !/^#\/[uc]\//.test(location.hash));
+  $('t1').classList.toggle('on', !/^#\/(u|c|latest)/.test(location.hash));
+  $('t2').classList.toggle('on', location.hash === '#/latest');
   if (!pw) return login();
   document.body.classList.remove('lg');
   view('<p>読み込み中…</p>');
@@ -304,6 +331,7 @@ async function route() {
     let m;
     if ((m = h.match(/^#\/c\/(\d+)-(\d+)$/))) await page(m[1], m[2]);
     else if ((m = h.match(/^#\/u\/(\d+)$/))) await creator(m[1]);
+    else if (h === '#/latest') await latestPage();
     else await home();
   } catch (e) {
     if (e.message !== 'pw') view('<p>読み込みに失敗しました。時間をおいて再読み込みしてください。</p>');
