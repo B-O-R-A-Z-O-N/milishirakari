@@ -251,9 +251,9 @@ async function home() {
   const cs = await api('creators');
   const cols = matchMedia('(max-width:720px)').matches ? 2 : 4;
   const emptyN = (cols - cs.length % cols) % cols + EXTRA_ROWS * cols;
-  const empties = Array(emptyN).fill('<div class="ph0" aria-hidden="true"><div class="th"><div class="ph r"></div><div class="nm"></div></div><div class="b off">詳細を見る・みんなの回答</div></div>').join('');
+  const empties = Array(emptyN).fill('<div class="ph0" aria-hidden="true"><div class="th"><div class="ph s"></div><div class="nm"></div></div><div class="b off">詳細を見る・みんなの回答</div></div>').join('');
   view(`<div id="hd"><img id="lg" src="assets/logo.svg" alt="OC 創作者同好会 ミリしら企画"><p id="ds">${esc(DESC)}</p></div>` +
-    `<div class="gd">${cs.map(c => `<div><div class="th">${pic(c.chars[0].img, 'r')}<div class="nm"><b>${c.n}</b><span>${esc(c.nick)}</span></div></div><a class="b" href="#/u/${c.n}">詳細を見る・みんなの回答</a></div>`).join('') + empties}</div>` +
+    `<div class="gd">${cs.map(c => `<div><div class="th">${pic(c.icon || c.chars[0].img, 's')}<div class="nm"><b>${c.n}</b><span>${esc(c.nick)}</span></div></div><a class="b" href="#/u/${c.n}">詳細を見る・みんなの回答</a></div>`).join('') + empties}</div>` +
     `<a class="b post" id="go" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（出題者番号を選んでミリしらを投稿できます）</small></a>`);
 }
 
