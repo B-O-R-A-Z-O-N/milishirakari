@@ -279,6 +279,21 @@ async function latestPage() {
   fill(); // この画面は自動更新しない（再読み込みで最新になる）
 }
 
+// 公式の名前のサイズ調整：半角(英数字・半角カナ)は0.5、それ以外は1と数える
+const wcount = t => { let c = 0; for (const ch of String(t)) { const p = ch.codePointAt(0); c += (p < 0x2000 || (p >= 0xFF61 && p <= 0xFF9F)) ? 0.5 : 1; } return c; };
+function fitName(el) {
+  const box = el.parentElement, cs = getComputedStyle(box);
+  const W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  if (!(W > 0)) return;
+  const c = wcount(el.textContent);
+  const wrap = c > 8; // 9文字以上は8文字ぶんのサイズで折り返す
+  el.style.whiteSpace = wrap ? 'normal' : 'nowrap';
+  el.style.overflowWrap = 'anywhere';
+  const size = W / (wrap ? 8 : Math.max(c, 4)) * 0.98; // 4文字未満はそれ以上大きくしない
+  el.style.fontSize = size + 'px';
+  if (!wrap && el.scrollWidth > W) el.style.fontSize = size * W / el.scrollWidth * 0.98 + 'px'; // 英字などではみ出す場合は枠に収まるまで小さくする
+}
+
 async function page(n, k) {
   const cs = await api('creators');
   const c = cs.find(x => String(x.n) === n) || {};
@@ -298,6 +313,14 @@ async function page(n, k) {
     $('q2').textContent = r.line ? '?????????' : ''; $('q2').style.display = r.line ? '' : 'none';
     $('q3').textContent = r.desc ? '?'.repeat(32) : ''; $('q3').style.display = r.desc ? '' : 'none';
     rv2.innerHTML = (r.name ? `<div class="nmx">${esc(r.name)}</div>` : '') + (r.line ? `<div class="lnx">${esc(r.line)}</div>` : '') + (r.desc ? `<div class="dsx">${esc(r.desc)}</div>` : '');
+    const nm = rv2.querySelector('.nmx');
+    if (nm) {
+      const f = () => fitName(nm);
+      f(); setTimeout(f, 800); setTimeout(f, 2500); // フォントの読み込み後にも合わせ直す
+      if (document.fonts) document.fonts.load('900 20px "vdl-logojrblack"', nm.textContent).then(f).catch(() => {});
+      let lw = 0;
+      new ResizeObserver(() => { if (rv2.clientWidth !== lw) { lw = rv2.clientWidth; f(); } }).observe(rv2);
+    }
   }).catch(() => {});
   let ht;
   const set = v => rb.classList.toggle('on', v);
