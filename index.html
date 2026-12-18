@@ -13,6 +13,7 @@
 --c:repeating-conic-gradient(#ff1a8b 0 25%,#fff 0 50%) 0 0/.8rem .8rem}
 html{font-size:clamp(6px,calc(100vw/144),16px)}
 *{box-sizing:border-box}
+*{-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--p);color:var(--k);font-family:var(--jp);font-size:1.3rem;font-weight:700;line-height:1.6}
 img{display:block}a{color:inherit}
 #bar{position:fixed;top:0;left:0;right:0;height:4.3rem;background:#fff;border-bottom:.2rem solid var(--k);z-index:60;display:flex;align-items:center;gap:2.2rem;padding-left:3.9rem;font:700 2.2rem var(--en)}
@@ -112,14 +113,16 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 #pb{width:3.8rem;height:3.8rem;padding:0;display:flex;align-items:center;justify-content:center;margin:1.2rem auto 4rem}#pb img{width:2rem}
 .cpg{display:grid;grid-template-columns:42% 1fr;gap:4rem;margin-top:3rem}
 .cl .th{margin:0}
-.rb{position:relative;display:grid;margin-top:3rem;min-height:14rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;cursor:pointer}
-.rv2{grid-area:1/1;padding:1.85rem;visibility:hidden}.rb.on .rv2{visibility:visible}
-.ov{grid-area:1/1;position:relative;background:var(--k);color:#fff;padding:1.85rem;clip-path:polygon(0 0,calc(100% - 5rem) 0,100% 5rem,100% 100%,0 100%)}
-.ov::before{content:"";position:absolute;inset:.25rem;background:var(--p);clip-path:polygon(0 0,calc(100% - 4.854rem) 0,100% 4.854rem,100% 100%,0 100%)}
+.rb{position:relative;display:grid;margin-top:3rem;min-height:14rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:pointer}
+.rv2{grid-area:1/1;padding:1.85rem;visibility:hidden}.rb.open .rv2,.rb.ck .rv2{visibility:visible}
+.ov{grid-area:1/1;position:relative;color:#fff;padding:1.85rem}
+.ov::before{content:"";position:absolute;inset:0;background:var(--p);clip-path:polygon(.25rem .25rem,calc(100% - 5.104rem) .25rem,calc(100% - .25rem) 5.104rem,calc(100% - .25rem) calc(100% - .25rem),.25rem calc(100% - .25rem))}
+.ov::after{content:"";position:absolute;inset:0;background:var(--k);clip-path:polygon(evenodd,0 0,calc(100% - 5rem) 0,100% 5rem,100% 100%,0 100%,0 0,.25rem .25rem,calc(100% - 5.104rem) .25rem,calc(100% - .25rem) 5.104rem,calc(100% - .25rem) calc(100% - .25rem),.25rem calc(100% - .25rem),.25rem .25rem,0 0)}
+.rb.ck .ov::before{background:repeating-conic-gradient(var(--p) 0 25%,transparent 0 50%) 0 0/.8rem .8rem}
 .ov>*{position:relative}
 .fold{position:absolute;top:0;right:0;width:5rem;height:5rem;background:var(--k);clip-path:polygon(0 0,100% 100%,0 100%)}
 .fold::after{content:"";position:absolute;inset:0;background:#c9cad1;clip-path:polygon(.25rem .604rem,.25rem 4.75rem,4.396rem 4.75rem)}
-.rb.on .ov,.rb.on .fold{visibility:hidden}
+.rb.open .ov,.rb.open .fold{visibility:hidden}
 .ov small{display:block;font:1.3rem var(--dot);padding-right:5rem}
 .ov b{display:block;font:900 5rem/1.1 var(--lg);margin:1.2rem 0 .6rem}
 .ov span{display:block;font:700 2.2rem/1.4 var(--jp);letter-spacing:.2em}
@@ -337,7 +340,7 @@ async function page(n, k) {
   const P = `<a class="b post" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（この方のキャラクターにミリしらを投稿する場合、出題者番号は [${esc(n)}] を選択）</small></a>`;
   view(`<a class="b" style="display:inline-block" href="#/u/${esc(n)}">← 出題者${esc(n)}へ戻る</a>
   <div class="cpg"><div class="cl"><div class="th">${pic(ch.img)}</div>
-  <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>クリックして公式のキャラ説明を表示</small><b id="q1">????</b><span id="q2"></span><em id="q3"></em></div><i class="fold"></i></div></div>
+  <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>ダブルクリックでキャラ説明を表示</small><b id="q1">????</b><span id="q2"></span><em id="q3"></em></div><i class="fold"></i></div></div>
   <div><h2 class="hh">みんなのミリしら</h2><div id="ans">読み込み中…</div></div></div>
   <div style="display:flex;justify-content:center;margin-top:5rem">${P}</div>`);
   if (ch.img) mainEl.style.backgroundImage = `linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url('${ch.img.replace('sz=w600', 'sz=w1400')}')`;
@@ -358,10 +361,22 @@ async function page(n, k) {
       new ResizeObserver(() => { if (rv2.clientWidth !== lw) { lw = rv2.clientWidth; f(); } }).observe(rv2);
     }
   }).catch(() => {});
-  let ht;
-  const set = v => rb.classList.toggle('on', v);
-  rb.onpointerdown = e => { if (e.pointerType === 'mouse') set(true); else ht = setTimeout(() => set(true), 200); };
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => rb.addEventListener(t, () => { clearTimeout(ht); set(false); }));
+  let lastToggle = 0, tt = 0, tx = 0, ty = 0;
+  const toggle = () => {
+    const now = Date.now();
+    if (now - lastToggle < 1000) return; // 連打対策：切り替えたあと1秒間は受け付けない
+    lastToggle = now;
+    const opening = !rb.classList.contains('open');
+    rb.classList.add('ck');                  // 0.2秒間、ピンクと透明の市松模様にする
+    if (!opening) rb.classList.remove('open');
+    setTimeout(() => { rb.classList.remove('ck'); rb.classList.toggle('open', opening); }, 200);
+  };
+  // 0.4秒以内に近い位置を2回タップ/クリックしたらダブルクリックとして扱う（スマホでも確実に動くよう自前で判定）
+  rb.addEventListener('pointerup', e => {
+    const now = Date.now();
+    if (now - tt < 400 && Math.hypot(e.clientX - tx, e.clientY - ty) < 40) { tt = 0; toggle(); }
+    else { tt = now; tx = e.clientX; ty = e.clientY; }
+  });
   rb.oncontextmenu = e => e.preventDefault();
 
   let list = [], shown = 20;
