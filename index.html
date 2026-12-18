@@ -101,6 +101,15 @@ h2{font-size:2.2rem;margin:0 0 1.5rem}
 .bb .bf{display:flex;justify-content:space-between;white-space:normal;overflow:visible;border-top:.15rem dotted var(--k);margin-top:.9rem;padding-top:.7rem;font:1.4rem var(--dot)}
 .bf .dt{font:1.3rem var(--dt)}.bf i{font-style:normal;color:var(--p)}
 .cc .b{align-self:flex-start;font:1.3rem var(--dot);padding:1.2rem 2rem}
+.ph0 .ph{background:#c9cad1}.ph0 .nm{background:#b7b9c7}
+.b.off{pointer-events:none;cursor:default}
+body.lg #win{display:none}
+#lgn{display:none}
+body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem;font:1.3rem/2 var(--dot);z-index:5}
+#lgn p{margin:0}
+#lgn input{width:min(40rem,86vw);height:3rem;border:.2rem solid var(--k);background:#fff;font:1.4rem var(--jp);padding:0 1rem;margin:1rem 0 .4rem;outline:none;border-radius:0}
+#lgn .err{min-height:2.4rem;font-weight:700}
+#pb{width:3.8rem;height:3.8rem;padding:0;display:flex;align-items:center;justify-content:center;margin:0 auto 4rem}#pb img{width:2rem}
 @media(max-width:720px){
 html{font-size:calc(100vw/54)}
 body{font-size:1.7rem}
@@ -112,6 +121,7 @@ body{font-size:1.7rem}
 .gd .b{font-size:1.35rem}.hero{height:auto;padding:2rem 1.5rem 8rem}.hn{position:static;display:block;font-size:6rem;text-align:left}.hk{font-size:4rem;margin:1rem 0}.hero p{font-size:1.5rem}
 .back{position:static;display:inline-block;margin-top:2rem;font-size:1.5rem}.hero .post{left:1.5rem;right:1.5rem;width:auto;bottom:-5rem}
 .pad{padding:8rem 1.5rem 3rem}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:2.4rem}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}
+body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
 }
 </style>
 </head>
@@ -119,6 +129,7 @@ body{font-size:1.7rem}
 <div id="bar"><img src="assets/folder.svg" alt=""><span>Sou Saku Sya – Doukoukai</span></div>
 <div id="frame"></div>
 <img id="sig" src="assets/sig.svg" alt="">
+<div id="lgn"></div>
 <div id="win">
   <div id="tt"><i class="cb"></i><s class="ln"></s><span>Sou Saku Sya – Doukoukai</span><s class="ln"></s></div>
   <div id="tb">
@@ -147,6 +158,7 @@ body{font-size:1.7rem}
 const API = 'https://script.google.com/macros/s/AKfycbz_qORe0kopvXe88i6ESel1nWPjRn5y02u4HvvLz3sAcSQlubKn7F9Ig7cftn4yWeMgqw/exec';
 const FORM_ANSWER = 'https://docs.google.com/forms/d/e/1FAIpQLSdPd_Qb4IHCFfQOR2Srsun_k3sygtGg8QTjwHjinnkb9BevZQ/viewform?usp=header';
 const FORM_JOIN = 'https://docs.google.com/forms/d/e/1FAIpQLSd1hidiZQlB1U8OjVSGiuwFwNhV-1fSTFIu9Eg9lPMo2YGI9w/viewform?usp=header';
+const EXTRA_ROWS = 1; // トップページに、空の枠を何行ぶん追加するか（0なら追加なし）
 const DESC = 'ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力';
 
 const $ = id => document.getElementById(id);
@@ -167,14 +179,21 @@ async function api(action, n, k) {
 
 function login(msg) {
   clearInterval(timer);
-  view(`<h2>パスワード</h2><p>${esc(msg || 'パスワードを入力してください')}</p><input id="pi" type="password"> <button class="b" id="pb" style="display:inline-block">入る</button>`);
-  $('pb').onclick = () => { pw = $('pi').value; localStorage.setItem('pw', pw); route(); };
+  document.body.classList.add('lg');
+  $('lgn').innerHTML = `<p>参加用パスワードの入力をお願いします</p><input id="pi" type="password" autocomplete="off"><p class="err">${esc(msg || '')}</p><a class="b" id="pb"><img src="assets/right.svg" alt="送信"></a><p>参加用パスワードは同好会Discord内の企画用チャンネルに記載がありますので、<br>そこからコピーを行い、上部の入力欄にペーストをお願いします！</p>`;
+  const go = () => { pw = $('pi').value; localStorage.setItem('pw', pw); route(); };
+  $('pb').onclick = go;
+  $('pi').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) go(); };
+  $('pi').focus();
 }
 
 async function home() {
   const cs = await api('creators');
+  const cols = matchMedia('(max-width:720px)').matches ? 2 : 4;
+  const emptyN = (cols - cs.length % cols) % cols + EXTRA_ROWS * cols;
+  const empties = Array(emptyN).fill('<div class="ph0" aria-hidden="true"><div class="th"><div class="ph r"></div><div class="nm"></div></div><div class="b off">詳細を見る・みんなの回答</div></div>').join('');
   view(`<div id="hd"><img id="lg" src="assets/logo.svg" alt="OC 創作者同好会 ミリしら企画"><p id="ds">${esc(DESC)}</p></div>` +
-    (cs.length ? `<div class="gd">${cs.map(c => `<div><div class="th">${pic(c.chars[0].img, 'r')}<div class="nm"><b>${c.n}</b><span>${esc(c.nick)}</span></div></div><a class="b" href="#/u/${c.n}">詳細を見る・みんなの回答</a></div>`).join('')}</div>` : '<p>まだ出題者がいません</p>') +
+    `<div class="gd">${cs.map(c => `<div><div class="th">${pic(c.chars[0].img, 'r')}<div class="nm"><b>${c.n}</b><span>${esc(c.nick)}</span></div></div><a class="b" href="#/u/${c.n}">詳細を見る・みんなの回答</a></div>`).join('') + empties}</div>` +
     `<a class="b post" id="go" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（出題者番号を選んでミリしらを投稿できます）</small></a>`);
 }
 
@@ -191,7 +210,8 @@ async function creator(n) {
   const img = c.chars[0].img ? c.chars[0].img.replace('sz=w600', 'sz=w1400') : '';
   const bg = img ? `background-image:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('${esc(img)}')` : 'background:#6b7a8a';
   const rows = c.chars.map(x => {
-    const s = (sm.find(y => y.k === x.k) || {}).pick;
+    const pk = (sm.find(y => y.k === x.k) || {}).picks || [];
+    const s = pk.length ? pk[Math.floor(Math.random() * pk.length)] : null;
     return `<section class="card"><div class="ct">キャラクター${zen(x.k)}人目</div><div class="cbd"><a class="th" href="#/c/${c.n}-${x.k}">${pic(x.img)}</a>
       <div class="cc"><p class="tl">【つまみ読み】このキャラのミリしらより抜粋！</p>${bubble(s)}
       <a class="b" href="#/c/${c.n}-${x.k}">キャラクター詳細・このキャラクターに投稿されたミリしらを見る</a></div></div></section>`;
@@ -234,6 +254,7 @@ async function route() {
   clearInterval(timer);
   $('t1').classList.toggle('on', !/^#\/[uc]\//.test(location.hash));
   if (!pw) return login();
+  document.body.classList.remove('lg');
   view('<p>読み込み中…</p>');
   try {
     const h = location.hash;
