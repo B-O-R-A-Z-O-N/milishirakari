@@ -143,6 +143,11 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .lh{text-align:right;margin-left:auto;font:1.5rem var(--dot)}.lh>span{display:block}.lh i{font-style:normal;color:var(--p)}.ld{font:1.3rem var(--dt);color:#808080}
 .c1,.c2,.c4{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.c1{-webkit-line-clamp:1}.c2{-webkit-line-clamp:2}.c4{-webkit-line-clamp:4}
 .lk{width:max-content;margin:.4rem 0 5rem auto;text-decoration:none}
+#scan{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:var(--so1,.2);animation:scanpulse var(--sd,.7s) linear infinite;will-change:opacity}
+#scan i{position:absolute;left:0;right:0;top:0;height:calc(100% + var(--sp,8px));background:repeating-linear-gradient(#fff 0 var(--st,4px),transparent var(--st,4px) var(--sp,8px));animation:scanmove var(--ss,4s) linear infinite;will-change:transform}
+@keyframes scanpulse{from{opacity:var(--so1,.2)}to{opacity:var(--so2,.1)}}
+@keyframes scanmove{from{transform:translateY(calc(-1 * var(--sp,8px)))}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#scan,#scan i{animation:none}}
 @media(max-width:720px){
 html{font-size:calc(100vw/54)}
 body{font-size:1.7rem}
@@ -161,6 +166,7 @@ body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7r
 </style>
 </head>
 <body>
+<div id="scan"><i></i></div>
 <div id="bar"><img src="assets/folder.svg" alt=""><span>Sou Saku Sya – Doukoukai</span></div>
 <div id="frame"></div>
 <img id="sig" src="assets/sig.svg" alt="">
@@ -196,6 +202,13 @@ const FORM_JOIN = 'https://docs.google.com/forms/d/e/1FAIpQLSd1hidiZQlB1U8OjVSGi
 const EXTRA_ROWS = 1; // トップページに、空の枠を何行ぶん追加するか（0なら追加なし）
 const SOUND_ON = true; // ボタンのクリック音を鳴らすか（falseで無効）
 const SOUND_VOL = 0.25; // クリック音の音量（0で無音、1で元の音量）
+const SCAN_ON = true;            // 壁紙の上に流れる白い横線を出すか（falseで無効）
+const SCAN_THICK = 4;            // 線の太さ(px)
+const SCAN_GAP = 4;              // 線の間隔(px)
+const SCAN_SPEED = 4;            // 線が1周期(太さ+間隔)ぶん下に流れる秒数
+const SCAN_OPACITY = [0.2, 0.1]; // 濃さの変化（最初→最後）。0.2→0.1は「透明度80%→90%」
+const SCAN_PULSE = 0.7;          // 濃さが変わるのにかける秒数（最後まで行ったらすぐ最初に戻る）
+const SCAN_MOBILE = true;        // スマホでも出すか
 const DESC = 'ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力';
 
 const $ = id => document.getElementById(id);
@@ -380,6 +393,18 @@ document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') {
 document.addEventListener('pointerout', e => { if (e.pointerType === 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b && !b.contains(e.relatedTarget)) off(b); } });
 document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b) on(b); } });
 ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') document.querySelectorAll('.b.dn').forEach(off); }));
+
+// ===== 壁紙の上を流れる白い横線 =====
+{
+  const sc = $('scan');
+  if (!SCAN_ON || (!SCAN_MOBILE && matchMedia('(max-width:720px)').matches)) sc.remove();
+  else {
+    const st = sc.style;
+    st.setProperty('--st', SCAN_THICK + 'px'); st.setProperty('--sp', (SCAN_THICK + SCAN_GAP) + 'px');
+    st.setProperty('--ss', SCAN_SPEED + 's'); st.setProperty('--sd', SCAN_PULSE + 's');
+    st.setProperty('--so1', SCAN_OPACITY[0]); st.setProperty('--so2', SCAN_OPACITY[1]);
+  }
+}
 
 // ===== ボタンのクリック音 =====
 let ac = null, sbuf = null, cur = null;
