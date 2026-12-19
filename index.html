@@ -122,6 +122,9 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .zi{display:inline-block;max-width:100%;border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--k);background:#fff;line-height:0}
 .zi img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto}
 .zb{display:flex;justify-content:center;margin-top:4rem}
+.ld0 p{margin:0 0 1.2rem}
+.pgb{display:flex;gap:.4rem;width:44rem;max-width:100%;box-sizing:border-box;border:.25rem solid var(--p);padding:.4rem;height:3rem}
+.pgb i{flex:1;background:transparent}.pgb i.f{background:var(--p)}
 .rb{position:relative;display:grid;margin-top:3rem;min-height:14rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:pointer}
 .rv2{grid-area:1/1;padding:1.85rem;visibility:hidden}.rb.open .rv2,.rb.ck .rv2{visibility:visible}
 .ov{grid-area:1/1;position:relative;color:#fff;padding:1.85rem}
@@ -237,6 +240,26 @@ let pw = localStorage.getItem('pw') || '', timer;
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';').replace(/\n/g, '<br>');
 const pic = (u, c) => `<div class="ph ${c || ''}">${u ? `<img loading="lazy" src="${esc(u)}" alt="">` : ''}</div>`;
+// 読み込み中の表示（ダミーのプログレスバー。実際の読み込み状況とは無関係に、毎回3秒・不規則な速さで満タンになる）
+const PG_N = 22, PG_MS = 3000;
+const PG_PATH = [[0, 0], [200, .12], [450, .18], [800, .18], [1000, .4], [1300, .46], [1700, .46], [1800, .62], [2200, .7], [2400, .7], [2550, .9], [2800, .94], [3000, 1]];
+const loadingHTML = () => '<div class="ld0"><p>読み込み中…</p><div class="pgb" id="pgb">' + '<i></i>'.repeat(PG_N) + '</div></div>';
+function runBar() {
+  const el = document.getElementById('pgb');
+  if (!el) return;
+  const bl = el.children, t0 = performance.now();
+  const tick = now => {
+    if (!el.isConnected) return;
+    const t = Math.min(PG_MS, now - t0);
+    let i = 1; while (i < PG_PATH.length - 1 && PG_PATH[i][0] < t) i++;
+    const [ta, pa] = PG_PATH[i - 1], [tb, pb] = PG_PATH[i];
+    const p = pa + (pb - pa) * ((t - ta) / (tb - ta));
+    const k = Math.round(p * PG_N);
+    for (let j = 0; j < bl.length; j++) bl[j].classList.toggle('f', j < k);
+    if (t < PG_MS) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 const view = (h, full) => { mainEl.classList.toggle('full', !!full); mainEl.style.backgroundImage = ''; mainEl.innerHTML = h; requestAnimationFrame(sync); };
 
 async function api(action, n, k) {
@@ -420,7 +443,7 @@ async function route() {
   $('t2').classList.toggle('on', location.hash === '#/latest');
   if (!pw) return login();
   document.body.classList.remove('lg');
-  view('<p>読み込み中…</p>');
+  view(loadingHTML()); runBar();
   try {
     const h = location.hash;
     let m;
