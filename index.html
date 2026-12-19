@@ -46,7 +46,7 @@ img{display:block}a{color:inherit}
 #st{height:3.1rem;border-top:.2rem solid var(--k);display:flex;align-items:center;justify-content:space-between;padding-left:1rem;font:700 1.5rem var(--en)}
 #st .dw{width:3.2rem;height:100%;border:0;border-left:.2rem solid var(--k)}
 #hd{display:flex;align-items:center;justify-content:space-between;gap:3rem;margin-bottom:4.5rem}
-#lg{width:46rem}#ds{width:34.8rem;margin:0;font-size:1.25rem;line-height:1.7;text-align:justify;text-align-last:right}
+#lg{width:46rem}#ds{width:34.8rem;margin:0;font-family:var(--dot);font-size:1.25rem;line-height:1.7;text-align:justify;text-align-last:right}
 .gd{display:grid;grid-template-columns:repeat(4,1fr);gap:5.6rem 2.8rem}
 .ph{background:#c9c9d1;aspect-ratio:3/4;overflow:hidden}.ph.r{aspect-ratio:6/7}.ph img{width:100%;height:100%;object-fit:cover;object-position:center}
 .th{border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--k);margin-bottom:1.8rem}
@@ -75,7 +75,6 @@ h2{font-size:2.2rem;margin:0 0 1.5rem}
 .pt{display:block;font:900 3.2rem/1.2 var(--lg)}.pt+small{display:block;font:1rem/1.5 var(--dot);white-space:normal}
 #main.full{padding:0}
 .hero{position:relative;height:25rem;background-size:cover;background-position:center;color:#fff;text-align:center;padding-top:2.5rem}
-.hn{position:absolute;left:6.5rem;top:2rem;font:400 8.5rem/1 var(--en)}
 .hk{font:900 6rem/1.1 var(--lg);margin:4rem 0 .6rem}
 .hero p{font:1.35rem/1.9 var(--dot);margin:0}
 .back{position:absolute;left:6.5rem;bottom:-2.2rem;font-size:1.2rem;padding:.7rem 2rem}
@@ -122,8 +121,8 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .zi{display:inline-block;max-width:100%;border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--k);background:#fff;line-height:0}
 .zi img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto}
 .zb{display:flex;justify-content:center;margin-top:4rem}
-.ld0 p{margin:0 0 1.2rem;font:1.6rem var(--dot);animation:blk .6s step-end infinite}
-@keyframes blk{0%{visibility:visible}50%{visibility:hidden}}
+.ld0 p{margin:0 0 1.2rem;font:1.6rem var(--dot);animation:blk 1.1s step-end infinite}
+@keyframes blk{0%{visibility:visible}18.18%{visibility:hidden}36.36%{visibility:visible}81.82%{visibility:hidden}}
 .pgb{display:flex;gap:.4rem;width:30rem;max-width:100%;box-sizing:border-box;border:.25rem solid var(--p);padding:.4rem;height:3rem}
 .pgb i{flex:1;background:transparent}.pgb i.f{background:var(--p)}
 .rb{position:relative;display:grid;margin-top:3rem;min-height:14rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:pointer}
@@ -176,7 +175,7 @@ body{font-size:1.7rem}
 #main{padding:2rem 1.5rem}#hd{flex-direction:column;align-items:stretch;gap:1.5rem;margin-bottom:3rem}#lg{width:100%}#ds{width:auto;font-size:1.6rem}
 .gd{grid-template-columns:repeat(2,1fr);gap:3.5rem 2rem}.nm{height:4.4rem;font-size:1.6rem}.nm b{font-size:3.6rem}.b{font-size:1.6rem}
 #go{width:100%;font-size:2.2rem}.cg{grid-template-columns:repeat(2,1fr)}#sb{width:2.4rem}.ar{height:2.4rem}
-.gd .b{font-size:1.35rem}.hero{height:auto;padding:2rem 1.5rem 8rem}.hn{position:static;display:block;font-size:6rem;text-align:left}.hk{font-size:4rem;margin:1rem 0}.hero p{font-size:1.5rem}
+.gd .b{font-size:1.35rem}.hero{height:auto;padding:2rem 1.5rem 8rem}.hk{font-size:4rem;margin:1rem 0}.hero p{font-size:1.5rem}
 .back{position:static;display:inline-block;margin-top:2rem;font-size:1.5rem}.hero .post{left:1.5rem;right:1.5rem;width:auto;bottom:-5rem}
 .pad{padding:8rem 1.5rem 3rem}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:2.4rem}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
@@ -357,7 +356,7 @@ async function creator(n) {
       <div class="cc"><p class="tl">【つまみ読み】このキャラのミリしらより抜粋！</p>${bubble(s)}
       <a class="b" href="#/c/${c.n}-${x.k}">キャラクター詳細・このキャラクターに投稿されたミリしらを見る</a></div></div></section>`;
   }).join('');
-  view(`<div class="hero" style="${bg}">${HERO_SCAN_ON && scanOK ? '<div class="hs"><i></i></div>' : ''}<b class="hn">[ ${c.n} ]</b><h1 class="hk">${esc(c.nick)}</h1>
+  view(`<div class="hero" style="${bg}">${HERO_SCAN_ON && scanOK ? '<div class="hs"><i></i></div>' : ''}<h1 class="hk">${esc(c.nick)}</h1>
     <p>${esc(c.nick)}さんのキャラクター一覧です！<br>この方のキャラクターにミリしらを投稿する場合、フォームでは「${esc(c.nick)}」を選んでください！</p>
     <a class="b back" href="#/">← 一覧へ戻る</a>${P}</div><div class="pad">${rows}<div style="display:flex;justify-content:center">${P}</div></div>`, 1);
 }
