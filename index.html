@@ -195,7 +195,7 @@ body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7r
   <div id="tb">
     <a class="sq" onclick="history.back()"><img src="assets/left.svg" alt=""></a>
     <a class="sq" onclick="history.forward()"><img src="assets/right.svg" alt=""></a>
-    <a class="sq" onclick="location.reload()"></a>
+    <a class="sq" onclick="location.reload()"><img src="assets/reload.svg" alt=""></a>
     <img id="maze" src="assets/maze.svg" alt="">
     <div id="url">SSSD – OC MIRISHIRA KIKAKU</div>
     <img id="sw" src="assets/swirl.svg" alt="">
@@ -220,17 +220,17 @@ const FORM_ANSWER = 'https://docs.google.com/forms/d/e/1FAIpQLSdPd_Qb4IHCFfQOR2S
 const FORM_JOIN = 'https://docs.google.com/forms/d/e/1FAIpQLSd1hidiZQlB1U8OjVSGiuwFwNhV-1fSTFIu9Eg9lPMo2YGI9w/viewform?usp=header';
 const EXTRA_ROWS = 3; // トップページに、空の枠を何行ぶん追加するか（0なら追加なし）
 const SOUND_ON = true; // ボタンのクリック音を鳴らすか（falseで無効）
-const SOUND_VOL = 0.3; // クリック音の音量（0で無音、1で元の音量）
+const SOUND_VOL = 0.1; // クリック音の音量（0で無音、1で元の音量）
 const SCAN_ON = false;           // 壁紙の上に流れる白い横線を出すか（falseで無効）
 const SCAN_THICK = 3;            // 線の太さ(px)
 const SCAN_GAP = 4;              // 線の間隔(px)
 const SCAN_SPEED = 0.6;            // 線が1周期(太さ+間隔)ぶん下に流れる秒数
-const SCAN_OPACITY = [0.15, 0.03]; // 濃さの変化（最初→最後）。0.2→0.1は「透明度80%→90%」
+const SCAN_OPACITY = [0.15, 0.1]; // 濃さの変化（最初→最後）。0.2→0.1は「透明度80%→90%」
 const SCAN_PULSE = 0.2;          // 濃さが変わるのにかける秒数（最後まで行ったらすぐ最初に戻る）
 const SCAN_MOBILE = true;        // スマホでも出すか
 const SCAN_FRONT = false;        // true：全てのコンテンツの手前に出す／false：壁紙の手前・ウィンドウやメニューの後ろに出す
 const HERO_SCAN_ON = true;       // 作者個別ページ上部（ニックネームが出る暗いイラスト）の上にも線を出すか（壁紙側の線のON/OFFとは別）
-const HERO_SCAN_OPACITY = [0.1, 0.01]; // その部分の濃さの変化（最初→最後）。壁紙側のSCAN_OPACITYとは別
+const HERO_SCAN_OPACITY = [0.1, 0.05]; // その部分の濃さの変化（最初→最後）。壁紙側のSCAN_OPACITYとは別
 const DESC = 'ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力';
 
 const $ = id => document.getElementById(id);
