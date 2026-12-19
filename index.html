@@ -101,7 +101,7 @@ h2{font-size:2.2rem;margin:0 0 1.5rem}
 .cc>.bb{margin-bottom:1.8rem}
 .bb .bf{display:flex;justify-content:space-between;white-space:normal;overflow:visible;border-top:.15rem dotted var(--k);margin-top:.9rem;padding-top:.7rem;font:1.4rem var(--dot)}
 .bf .dt{font:1.3rem var(--dt)}.bf i{font-style:normal;color:var(--p)}
-.cc .b{align-self:flex-start;font:1.3rem var(--dot);padding:1.2rem 2rem}
+.cc .b{align-self:flex-start;font:1.3rem var(--dot);padding:calc(1.2rem + 1.5em) 2rem}
 .ph0 .ph{background:#c9cad1}.ph0 .nm{background:#b7b9c7}
 .ph0 .b.off{background:#adadad;transform:translate(.3rem,.3rem);box-shadow:.1rem .1rem 0 var(--k)}
 .b.off{pointer-events:none;cursor:default}
@@ -347,7 +347,7 @@ async function creator(n) {
   const [cs, sm] = await Promise.all([apiC('creators'), apiC('sample', n)]);
   const c = cs.find(x => String(x.n) === n);
   if (!c) return view('<div class="pad"><p>見つかりません。</p><a class="b" style="display:inline-block" href="#/">← 一覧へ</a></div>', 1);
-  const P = `<a class="b post" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（この方のキャラクターにミリしらを投稿する場合、フォームで「${esc(c.nick)}」を選択）</small></a>`;
+  const P = `<a class="b post" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（この方のキャラクターにミリしらを投稿する場合、フォームで「${esc(c.nick)}」を選ぶ）</small></a>`;
   const img = c.chars[0].img ? c.chars[0].img.replace('sz=w600', 'sz=w1400') : '';
   const bg = img ? `background-image:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('${esc(img)}')` : 'background:#6b7a8a';
   const rows = c.chars.map(x => {
@@ -358,7 +358,7 @@ async function creator(n) {
       <a class="b" href="#/c/${c.n}-${x.k}">キャラクター詳細・このキャラクターに投稿されたミリしらを見る</a></div></div></section>`;
   }).join('');
   view(`<div class="hero" style="${bg}">${HERO_SCAN_ON && scanOK ? '<div class="hs"><i></i></div>' : ''}<b class="hn">[ ${c.n} ]</b><h1 class="hk">${esc(c.nick)}</h1>
-    <p>${esc(c.nick)}さんのキャラクター一覧です！<br>この方のキャラクターにミリしらを投稿する場合、フォームでは「${esc(c.nick)}」を選択してください！</p>
+    <p>${esc(c.nick)}さんのキャラクター一覧です！<br>この方のキャラクターにミリしらを投稿する場合、フォームでは「${esc(c.nick)}」を選んでください！</p>
     <a class="b back" href="#/">← 一覧へ戻る</a>${P}</div><div class="pad">${rows}<div style="display:flex;justify-content:center">${P}</div></div>`, 1);
 }
 
@@ -430,7 +430,7 @@ async function page(n, k) {
   const cs = await apiC('creators');
   const c = cs.find(x => String(x.n) === n) || {};
   const ch = (c.chars || []).find(x => String(x.k) === k) || {};
-  const P = `<a class="b post" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（この方のキャラクターにミリしらを投稿する場合、フォームで「${esc(c.nick || '')}」を選択）</small></a>`;
+  const P = `<a class="b post" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（この方のキャラクターにミリしらを投稿する場合、フォームで「${esc(c.nick || '')}」を選ぶ）</small></a>`;
   view(`<a class="b" style="display:inline-block" href="#/u/${esc(n)}">← 出題者${esc(n)}へ戻る</a>
   <div class="cpg"><div class="cl"><a class="th zm" href="#/i/${esc(n)}-${esc(k)}">${pic(ch.img)}</a>
   <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>ダブルクリックでキャラ説明を表示</small><b id="q1">????</b><span id="q2"></span><em id="q3"></em></div><i class="fold"></i></div></div>
