@@ -122,8 +122,9 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .zi{display:inline-block;max-width:100%;border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--k);background:#fff;line-height:0}
 .zi img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto}
 .zb{display:flex;justify-content:center;margin-top:4rem}
-.ld0 p{margin:0 0 1.2rem}
-.pgb{display:flex;gap:.4rem;width:44rem;max-width:100%;box-sizing:border-box;border:.25rem solid var(--p);padding:.4rem;height:3rem}
+.ld0 p{margin:0 0 1.2rem;font:1.6rem var(--dot);animation:blk .6s step-end infinite}
+@keyframes blk{0%{visibility:visible}50%{visibility:hidden}}
+.pgb{display:flex;gap:.4rem;width:30rem;max-width:100%;box-sizing:border-box;border:.25rem solid var(--p);padding:.4rem;height:3rem}
 .pgb i{flex:1;background:transparent}.pgb i.f{background:var(--p)}
 .rb{position:relative;display:grid;margin-top:3rem;min-height:14rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:pointer}
 .rv2{grid-area:1/1;padding:1.85rem;visibility:hidden}.rb.open .rv2,.rb.ck .rv2{visibility:visible}
@@ -241,7 +242,7 @@ let pw = localStorage.getItem('pw') || '', timer;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';').replace(/\n/g, '<br>');
 const pic = (u, c) => `<div class="ph ${c || ''}">${u ? `<img loading="lazy" src="${esc(u)}" alt="">` : ''}</div>`;
 // 読み込み中の表示（ダミーのプログレスバー。実際の読み込み状況とは無関係に、パターンごとに決まった時間・不規則な速さで満タンになる）
-const PG_N = 22;
+const PG_N = 15;
 // 動きのパターン（[ミリ秒, 進み具合0〜1] の組。同じ進み具合が続くところが「止まる」場所。最後の組の時間＝満タンまでの時間）。読み込みのたびに下の15個からランダムに1つ選ばれる（1秒が5個、止まらない2秒が2個、3秒が8個）
 const PG_PATHS = [
   [[0,0],[152,0.33],[292,0.33],[444,0.67],[759,0.79],[827,0.79],[1000,1]],
@@ -260,7 +261,7 @@ const PG_PATHS = [
   [[0,0],[533,0.24],[994,0.24],[1376,0.34],[1432,0.34],[2341,0.73],[2621,0.73],[3000,1]],
   [[0,0],[127,0.18],[348,0.18],[633,0.37],[918,0.37],[1380,0.51],[1658,0.51],[1875,0.68],[2110,0.68],[2478,0.85],[2779,0.85],[3000,1]]
 ];
-const loadingHTML = () => '<div class="ld0"><p>読み込み中…</p><div class="pgb" id="pgb">' + '<i></i>'.repeat(PG_N) + '</div></div>';
+const loadingHTML = () => '<div class="ld0"><p>Connecting...</p><div class="pgb" id="pgb">' + '<i></i>'.repeat(PG_N) + '</div></div>';
 function runBar() {
   const el = document.getElementById('pgb');
   if (!el) return;
