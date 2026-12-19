@@ -95,6 +95,7 @@ h2{font-size:2.2rem;margin:0 0 1.5rem}
 .ct{background:var(--p);color:#fff;font:700 2.2rem/1 var(--jp);letter-spacing:.12em;padding:1.1rem 1.6rem;border-bottom:.3rem solid var(--k)}
 .cbd{display:grid;grid-template-columns:24rem 1fr;gap:3rem;padding:2.4rem}
 .cbd a.th{display:block;margin:0}
+.card.ce{background:#c9cad1}.card.ce .ct{background:#b7b9c7;height:calc(1em + 2.5rem)}
 .cc{display:flex;flex-direction:column;min-width:0}
 .tl{font:1.2rem var(--dot);color:#808080;margin:0 0 .8rem}
 .cc>.bb{margin-bottom:1.8rem}
@@ -218,6 +219,7 @@ body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7r
 const API = 'https://script.google.com/macros/s/AKfycbz_qORe0kopvXe88i6ESel1nWPjRn5y02u4HvvLz3sAcSQlubKn7F9Ig7cftn4yWeMgqw/exec';
 const FORM_ANSWER = 'https://docs.google.com/forms/d/e/1FAIpQLSdPd_Qb4IHCFfQOR2Srsun_k3sygtGg8QTjwHjinnkb9BevZQ/viewform?usp=header';
 const FORM_JOIN = 'https://docs.google.com/forms/d/e/1FAIpQLSd1hidiZQlB1U8OjVSGiuwFwNhV-1fSTFIu9Eg9lPMo2YGI9w/viewform?usp=header';
+const MAX_CHARS = 10; // 出題者1人あたりのキャラ数の上限。作者ページで、この数に足りない分だけ灰色の空の枠を表示する
 const EXTRA_ROWS = 3; // トップページに、空の枠を何行ぶん追加するか（0なら追加なし）
 const SOUND_ON = true; // ボタンのクリック音を鳴らすか（falseで無効）
 const SOUND_VOL = 0.1; // クリック音の音量（0で無音、1で元の音量）
@@ -356,9 +358,11 @@ async function creator(n) {
       <div class="cc"><p class="tl">【つまみ読み】このキャラのミリしらより抜粋！</p>${bubble(s)}
       <a class="b" href="#/c/${c.n}-${x.k}">キャラクター詳細・このキャラクターに投稿されたミリしらを見る</a></div></div></section>`;
   }).join('');
+  const emptyN = Math.max(0, MAX_CHARS - c.chars.length);
+  const ghosts = Array(emptyN).fill('<section class="card ce" aria-hidden="true"><div class="ct"></div><div class="cbd"><div class="th" style="visibility:hidden"><div class="ph"></div></div></div></section>').join('');
   view(`<div class="hero" style="${bg}">${HERO_SCAN_ON && scanOK ? '<div class="hs"><i></i></div>' : ''}<h1 class="hk">${esc(c.nick)}</h1>
     <p>${esc(c.nick)}さんのキャラクター一覧です！<br>この方のキャラクターにミリしらを投稿する場合、フォームでは「${esc(c.nick)}」を選んでください！</p>
-    <a class="b back" href="#/">← 一覧へ戻る</a>${P}</div><div class="pad">${rows}<div style="display:flex;justify-content:center">${P}</div></div>`, 1);
+    <a class="b back" href="#/">← 一覧へ戻る</a>${P}</div><div class="pad">${rows}${ghosts}<div style="display:flex;justify-content:center">${P}</div></div>`, 1);
 }
 
 const bubbleX = x => `<div class="bw"><div class="bx"><div class="by"><i>${esc(x.nick)}</i>によるミリしら</div>` +
