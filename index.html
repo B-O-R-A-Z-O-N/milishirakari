@@ -120,7 +120,7 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .nv{display:flex;margin-top:2rem;border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--k);background:#fff}
 .nv .b{flex:1;display:flex;align-items:center;justify-content:center;border:0;box-shadow:none;padding:.7rem 0}
 .nv .b+.b{border-left:.3rem solid var(--k)}
-.nv .b.dn{transform:none;box-shadow:none}
+.nv .b.dn{transform:none;box-shadow:none;animation:none;background:var(--p)} /* 触れた時：一瞬でピンク。離した時は共通の「市松模様→白」 */
 .nv .b img{width:1.8rem;height:1.8rem}
 .nv .b.off{background:#adadad}.nv .b.off img{opacity:.35}
 .zm{cursor:pointer}
