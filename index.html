@@ -124,9 +124,9 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .nv .b img{width:1.8rem;height:1.8rem}
 .nv .b.off{background:#adadad}.nv .b.off img{opacity:.35}
 /* 作者ページ上部の、前後の作者へ移動する矢印（当たり判定は矢印より一回り大きい） */
-.hv{position:absolute;top:50%;transform:translateY(-50%);width:3.4rem;height:6.6rem;display:flex;align-items:center;justify-content:center;z-index:3;cursor:pointer}
+.hv{position:absolute;top:calc(50% + 2.8rem);transform:translateY(-50%);width:3.4rem;height:6.6rem;display:flex;align-items:center;justify-content:center;z-index:3;cursor:pointer}
 .hv.l{left:4.6rem}.hv.r{right:4.6rem}
-.hv img{height:7rem;width:auto;flex:none;pointer-events:none;-webkit-user-drag:none}
+.hv img{height:7rem;width:auto;flex:none;opacity:.85;pointer-events:none;-webkit-user-drag:none}
 .zm{cursor:pointer}
 @media (hover:hover){.zm:hover{transform:translate(.3rem,.3rem);box-shadow:.1rem .1rem 0 var(--k)}}
 .zm:active{transform:translate(.3rem,.3rem);box-shadow:.1rem .1rem 0 var(--k)}
