@@ -241,6 +241,8 @@ $('join').href = FORM_JOIN;
 let pw = localStorage.getItem('pw') || '', timer;
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';').replace(/\n/g, '<br>');
+// 代表のキャラ：画像がある最初のキャラ（全員画像なしなら1人目＝デフォルト画像）
+const repChar = c => c.chars.find(x => !x.d) || c.chars[0];
 const pic = (u, c) => `<div class="ph ${c || ''}">${u ? `<img loading="lazy" src="${esc(u)}" alt="">` : ''}</div>`;
 // 読み込み中の表示（ダミーのプログレスバー。実際の読み込み状況とは無関係に、パターンごとに決まった時間・不規則な速さで満タンになる）
 const PG_N = 22;
@@ -335,7 +337,7 @@ async function home() {
   const emptyN = (cols - cs.length % cols) % cols + EXTRA_ROWS * cols;
   const empties = Array(emptyN).fill('<div class="ph0" aria-hidden="true"><div class="th"><div class="ph s"></div><div class="nm"></div></div><div class="b off">詳細を見る・みんなの回答</div></div>').join('');
   view(`<div id="hd"><img id="lg" src="assets/logo.svg" alt="OC 創作者同好会 ミリしら企画"><p id="ds">${esc(DESC)}</p></div>` +
-    `<div class="gd">${cs.map(c => `<div><div class="th">${pic(c.icon || c.chars[0].img, 's')}<div class="nm"><b>${c.n}</b><span>${esc(c.nick)}</span></div></div><a class="b" href="#/u/${c.n}">詳細を見る・みんなの回答</a></div>`).join('') + empties}</div>` +
+    `<div class="gd">${cs.map(c => `<div><div class="th">${pic(c.icon || repChar(c).img, 's')}<div class="nm"><b>${c.n}</b><span>${esc(c.nick)}</span></div></div><a class="b" href="#/u/${c.n}">詳細を見る・みんなの回答</a></div>`).join('') + empties}</div>` +
     `<a class="b post" id="go" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（フォームで創作者を選んでミリしらを投稿できます）</small></a>`);
 }
 
@@ -349,7 +351,7 @@ async function creator(n) {
   const c = cs.find(x => String(x.n) === n);
   if (!c) return view('<div class="pad"><p>見つかりません。</p><a class="b" style="display:inline-block" href="#/">← 一覧へ</a></div>', 1);
   const P = `<a class="b post" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（この方のキャラクターにミリしらを投稿する場合、フォームで「${esc(c.nick)}」を選ぶ）</small></a>`;
-  const img = c.chars[0].img ? c.chars[0].img.replace('sz=w600', 'sz=w1400') : '';
+  const rc = repChar(c), img = rc.img ? rc.img.replace('sz=w600', 'sz=w1400') : '';
   const bg = img ? `background-image:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('${esc(img)}')` : 'background:#6b7a8a';
   const rows = c.chars.map(x => {
     const pk = (sm.find(y => y.k === x.k) || {}).picks || [];
@@ -374,7 +376,7 @@ const bubbleX = x => `<div class="bw"><div class="bx"><div class="by"><i>${esc(x
 async function latestPage() {
   const list = await apiC('latest');
   let shown = 20;
-  const card = x => `<div class="bw"><div class="lc" style="background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url('${esc(x.img)}')"><div>${pic(x.img, 's')}</div><div class="lx"><div class="lr">${x.name ? '<div class="lb">こいつの名前<i class="co">：</i></div>' : '<div></div>'}<div class="lh"><span><i>${esc(x.nick)}</i>によるミリしら</span><span class="ld">${fmt(x.t)}</span></div></div>` +
+  const card = x => `<div class="bw"><div class="lc" ${x.d ? 'style="background:#fff"' : `style="background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url('${esc(x.img)}')"`}><div>${pic(x.img, 's')}</div><div class="lx"><div class="lr">${x.name ? '<div class="lb">こいつの名前<i class="co">：</i></div>' : '<div></div>'}<div class="lh"><span><i>${esc(x.nick)}</i>によるミリしら</span><span class="ld">${fmt(x.t)}</span></div></div>` +
     (x.name ? `<div class="bn c1">${one(x.name)}</div>` : '') +
     (x.line ? `<div class="lb">こいつはきっとこんなやつ<i class="co">：</i></div><div class="bl c2">${one(x.line)}</div>` : '') +
     (x.desc ? `<div class="bd c4">${esc(x.desc)}</div>` : '') +
@@ -423,7 +425,7 @@ async function imagePage(n, k) {
   const c = cs.find(x => String(x.n) === n) || {};
   const ch = (c.chars || []).find(x => String(x.k) === k) || {};
   const big = ch.img ? ch.img.replace('sz=w600', 'sz=w2400') : '';
-  view(`<div class="zw">${big ? `<div class="zi"><img id="zimg" src="${esc(big)}" alt=""></div>` : '<p>画像がありません</p>'}</div>
+  view(`<div class="zw">${big ? `<div class="zi"><img id="zimg" src="${esc(big)}" alt=""${ch.d ? ' style="width:min(78vh,60rem)"' : ''}></div>` : '<p>画像がありません</p>'}</div>
   <div class="zb"><a class="b" href="#/c/${esc(n)}-${esc(k)}">元のページに戻る</a></div>`);
   const im = $('zimg');
   if (im) im.onerror = () => { im.onerror = null; im.src = ch.img; };
@@ -439,7 +441,7 @@ async function page(n, k) {
   <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>ダブルクリックでキャラ説明を表示</small><b id="q1">????</b><span id="q2"></span><em id="q3"></em></div><i class="fold"></i></div></div>
   <div><h2 class="hh">みんなのミリしら</h2><div id="ans">読み込み中…</div></div></div>
   <div style="display:flex;justify-content:center;margin-top:5rem">${P}</div>`);
-  if (ch.img) mainEl.style.backgroundImage = `linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url('${ch.img.replace('sz=w600', 'sz=w1400')}')`;
+  if (ch.img && !ch.d) mainEl.style.backgroundImage = `linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url('${ch.img.replace('sz=w600', 'sz=w1400')}')`;
 
   // 正解は裏で先に読み込む（押すまでは見えない）
   const rv2 = $('rv2'), rb = $('rb'), ans = $('ans');
