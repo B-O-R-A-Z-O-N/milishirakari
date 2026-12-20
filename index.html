@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>創作者同好会『オリジナルキャラクターミリしら企画』2027</title>
+<title>OC創作者同好会 ミリしら企画</title>
 <script>
 (function(d){var config={kitId:'kcf8nbp',scriptTimeout:3000,async:true},h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)})(document);
 </script>
@@ -30,10 +30,7 @@ img{display:block}a{color:inherit}
 #maze{width:2.6rem;margin:0 1rem}
 #url{flex:1;max-width:49rem;height:2.6rem;border:.2rem solid var(--k);box-shadow:.2rem .2rem 0 var(--k);padding:0 1rem;font:700 1.5rem/2.2rem var(--en);overflow:hidden;white-space:nowrap}
 #sw{width:4rem;height:4rem;object-fit:contain;margin:0 1rem 0 auto}
-#tabs,.tabs2{display:flex;height:3.1rem;border-bottom:.2rem solid var(--k);font-size:1.45rem}
-/* トップページだけ：タブ行をロゴ・説明文の下（出題者一覧の上）に置く。読み込み中は一番上の #tabs を使う */
-.tabs2{height:3.3rem;border-top:.2rem solid var(--k);margin:0 -2.7rem 4rem}
-body.hp #tabs{display:none}
+#tabs{display:flex;height:3.1rem;border-bottom:.2rem solid var(--k);font-size:1.45rem}
 .tab{display:flex;align-items:center;gap:.8rem;padding:0 1.6rem;text-decoration:none;border-right:.2rem solid var(--k)}
 .tab img{width:2rem}.tab.on{background:var(--p);color:#fff}.tab.on img{filter:invert(1)}.tab.off{opacity:.35}
 #body{display:flex}
@@ -48,7 +45,8 @@ body.hp #tabs{display:none}
 #hs i{width:3rem;border-right:.2rem solid var(--k);background:#fff}#hs b{flex:1}
 #st{height:3.1rem;border-top:.2rem solid var(--k);display:flex;align-items:center;justify-content:space-between;padding-left:1rem;font:700 1.5rem var(--en)}
 #st .dw{width:3.2rem;height:100%;border:0;border-left:.2rem solid var(--k)}
-#hd{display:flex;align-items:center;justify-content:space-between;gap:3rem;margin-bottom:4.5rem}
+#hd{display:flex;align-items:center;justify-content:space-between;gap:3rem;margin-bottom:2.2rem}
+.hl{border:0;border-top:.15rem solid var(--k);margin:0 0 3.2rem}
 #lg{width:46rem}#ds{width:34.8rem;margin:0;font-family:var(--dot);font-size:1.25rem;line-height:1.7;text-align:justify;text-align-last:right}
 .gd{display:grid;grid-template-columns:repeat(4,1fr);gap:5.6rem 2.8rem}
 .ph{background:#c9c9d1;aspect-ratio:3/4;overflow:hidden}.ph.r{aspect-ratio:6/7}.ph img{width:100%;height:100%;object-fit:cover;object-position:center}
@@ -175,8 +173,8 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 html{font-size:calc(100vw/54)}
 body{font-size:1.7rem}
 #bar{font-size:2.6rem;height:5rem;padding-left:2rem}#win{width:calc(100vw - 3rem);margin:7.5rem auto 5rem}
-#sig,#maze,#sw{display:none}#url{font-size:1.9rem}#tabs,.tabs2{height:4rem;font-size:1.6rem;overflow-x:auto;white-space:nowrap}.tabs2{height:4.2rem;margin:0 -1.5rem 3rem}.tab img{width:2.4rem}
-#main{padding:2rem 1.5rem}#hd{flex-direction:column;align-items:stretch;gap:1.5rem;margin-bottom:3rem}#lg{width:100%}#ds{width:auto;font-size:1.6rem}
+#sig,#maze,#sw{display:none}#url{font-size:1.9rem}#tabs{height:4rem;font-size:1.6rem;overflow-x:auto;white-space:nowrap}.tab img{width:2.4rem}
+#main{padding:2rem 1.5rem}#hd{flex-direction:column;align-items:stretch;gap:1.5rem;margin-bottom:2rem}.hl{margin-bottom:2.5rem}#lg{width:100%}#ds{width:auto;font-size:1.6rem}
 .gd{grid-template-columns:repeat(2,1fr);gap:3.5rem 2rem}.nm{height:4.4rem;font-size:1.6rem}.nm b{font-size:3.6rem}.b{font-size:1.6rem}
 #go{width:100%;font-size:2.2rem}.cg{grid-template-columns:repeat(2,1fr)}#sb{width:2.4rem}.ar{height:2.4rem}
 .gd .b{font-size:1.35rem}.hero{height:auto;padding:2rem 1.5rem 8rem}.hk{font-size:4rem;margin:1rem 0}.hero p{font-size:1.5rem}
@@ -236,7 +234,7 @@ const SCAN_MOBILE = true;        // スマホでも出すか
 const SCAN_FRONT = false;        // true：全てのコンテンツの手前に出す／false：壁紙の手前・ウィンドウやメニューの後ろに出す
 const HERO_SCAN_ON = true;       // 作者個別ページ上部（ニックネームが出る暗いイラスト）の上にも線を出すか（壁紙側の線のON/OFFとは別）
 const HERO_SCAN_OPACITY = [0.1, 0.05]; // その部分の濃さの変化（最初→最後）。壁紙側のSCAN_OPACITYとは別
-const DESC = '「オリジナルキャラクターミリしら企画」では、みなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」などある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！';
+const DESC = 'ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力ここに企画説明文を入力';
 
 const $ = id => document.getElementById(id);
 const mainEl = $('main');
@@ -339,12 +337,9 @@ async function home() {
   const cols = matchMedia('(max-width:720px)').matches ? 2 : 4;
   const emptyN = (cols - cs.length % cols) % cols + EXTRA_ROWS * cols;
   const empties = Array(emptyN).fill('<div class="ph0" aria-hidden="true"><div class="th"><div class="ph s"></div><div class="nm"></div></div><div class="b off">詳細を見る・みんなの回答</div></div>').join('');
-  const tabs2 = `<div class="tabs2"><a class="tab on" href="#/"><img src="assets/disc.svg" alt="">お題の一覧</a><a class="tab" href="#/latest"><img src="assets/monitor.svg" alt="">最新の回答</a><a class="tab" href="${FORM_JOIN}" target="_blank" rel="noopener"><img src="assets/book.svg" alt="">キャラクターを参加させる</a></div>`;
-  view(`<div id="hd"><img id="lg" src="assets/logo.svg" alt="OC 創作者同好会 ミリしら企画"><p id="ds">${esc(DESC)}</p></div>` + tabs2 +
+  view(`<div id="hd"><img id="lg" src="assets/logo.svg" alt="OC 創作者同好会 ミリしら企画"><p id="ds">${esc(DESC)}</p></div>` + '<hr class="hl">' +
     `<div class="gd">${cs.map(c => `<div><div class="th">${pic(c.icon || repChar(c).img, 's')}<div class="nm"><b>${c.n}</b><span>${esc(c.nick)}</span></div></div><a class="b" href="#/u/${c.n}">詳細を見る・みんなの回答</a></div>`).join('') + empties}</div>` +
     `<a class="b post" id="go" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（フォームで創作者を選んでミリしらを投稿できます）</small></a>`);
-  document.body.classList.add('hp'); // 一番上のタブ行を隠す（上の tabs2 を使う）
-  requestAnimationFrame(sync);
 }
 
 const one = t => esc(String(t).replace(/\n/g, ' '));
@@ -502,7 +497,7 @@ async function route() {
   $('t1').classList.toggle('on', !/^#\/(u|c|i|latest)/.test(location.hash));
   $('t2').classList.toggle('on', location.hash === '#/latest');
   if (!pw) return login();
-  document.body.classList.remove('lg', 'hp');
+  document.body.classList.remove('lg');
   view(loadingHTML()); runBar();
   try {
     const h = location.hash;
