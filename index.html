@@ -245,6 +245,7 @@ const SCAN_MOBILE = true;        // スマホでも出すか
 const SCAN_FRONT = false;        // true：全てのコンテンツの手前に出す／false：壁紙の手前・ウィンドウやメニューの後ろに出す
 const HERO_SCAN_ON = true;       // 作者個別ページ上部（ニックネームが出る暗いイラスト）の上にも線を出すか（壁紙側の線のON/OFFとは別）
 const HERO_SCAN_OPACITY = [0.1, 0.05]; // その部分の濃さの変化（最初→最後）。壁紙側のSCAN_OPACITYとは別
+const CREATOR_ARROWS = false;    // true：作者個別ページ上部に「前/次の作者へ」の矢印を出す／false：出さない
 // 説明文の中の \n は改行になります
 const DESC = '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！';
 
@@ -376,7 +377,7 @@ async function creator(n) {
   const emptyN = Math.max(0, MAX_CHARS - c.chars.length);
   const ghosts = Array(emptyN).fill('<section class="card ce" aria-hidden="true"><div class="ct"></div><div class="cbd"><div class="th" style="visibility:hidden"><div class="ph"></div></div></div></section>').join('');
   const ci = cs.indexOf(c), pv = cs[ci - 1], nx = cs[ci + 1]; // 前後の作者（いなければ矢印は出さない）
-  const arrow = (t, cls, ic) => t ? `<a class="hv ${cls}" href="#/u/${t.n}"><img src="assets/arrow-${ic}.svg" alt="" draggable="false"></a>` : '';
+  const arrow = (t, cls, ic) => CREATOR_ARROWS && t ? `<a class="hv ${cls}" href="#/u/${t.n}"><img src="assets/arrow-${ic}.svg" alt="" draggable="false"></a>` : '';
   view(`<div class="hero" style="${bg}">${HERO_SCAN_ON && scanOK ? '<div class="hs"><i></i></div>' : ''}${arrow(pv, 'l', 'prev')}${arrow(nx, 'r', 'next')}<h1 class="hk">${esc(c.nick)}</h1>
     <p>${esc(c.nick)}さんのキャラクター一覧です！<br>この方のキャラクターにミリしらを投稿する場合、フォームでは「${esc(c.nick)}」を選んでください！</p>
     <a class="b back" href="#/">← 一覧へ戻る</a>${P}</div><div class="pad">${rows}${ghosts}<div style="display:flex;justify-content:center">${P}</div></div>`, 1);
