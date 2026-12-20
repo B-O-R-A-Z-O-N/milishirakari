@@ -126,7 +126,10 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 /* キャラページ最上段：左に「戻る」ボタン、右に作者アイコンの正方形ボタン（高さは「戻る」ボタンと同じ） */
 .bk{display:flex;justify-content:space-between;align-items:stretch}
 .bk .b{display:inline-block;align-self:flex-start}
-.ib{position:relative;flex:none;align-self:stretch;aspect-ratio:1/1;display:block;background:#fff;border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--k);overflow:hidden;cursor:pointer}
+.bk .ib{align-self:stretch;aspect-ratio:1/1}
+.bt{position:relative;display:flex;justify-content:center;align-items:flex-end;margin-top:5rem}
+.bt .ib{position:absolute;right:0;bottom:0;width:4.7rem;height:4.7rem}
+.ib{position:relative;flex:none;display:block;background:#fff;border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--k);overflow:hidden;cursor:pointer}
 .ib img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;-webkit-user-drag:none}
 /* 作者ページ上部の、前後の作者へ移動する矢印（当たり判定は矢印より一回り大きい） */
 .hv{position:absolute;top:calc(50% + 2.8rem);transform:translateY(-50%);width:3.4rem;height:6.6rem;display:flex;align-items:center;justify-content:center;z-index:3;cursor:pointer}
@@ -197,7 +200,7 @@ body{font-size:1.7rem}
 .back{position:static;display:inline-block;margin-top:2rem;font-size:1.5rem}.hero .post{left:1.5rem;right:1.5rem;width:auto;bottom:-5rem}
 .pad{padding:8rem 1.5rem 3rem}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:2.4rem}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
-.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
+.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem}.bt{display:block}.bt .ib{position:relative;right:auto;bottom:auto;margin:2.4rem 0 0 auto}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
 .lt{flex-direction:column;align-items:stretch}.pst .pt{font-size:3rem}.lc{grid-template-columns:1fr;padding:2rem;gap:2rem}.lh,.ld{font-size:1.5rem}.lk{white-space:normal;width:auto;font-size:1.5rem}
 }
 </style>
@@ -251,6 +254,7 @@ const SCAN_FRONT = false;        // true：全てのコンテンツの手前に�
 const HERO_SCAN_ON = true;       // 作者個別ページ上部（ニックネームが出る暗いイラスト）の上にも線を出すか（壁紙側の線のON/OFFとは別）
 const HERO_SCAN_OPACITY = [0.1, 0.05]; // その部分の濃さの変化（最初→最後）。壁紙側のSCAN_OPACITYとは別
 const CREATOR_ARROWS = false;    // true：作者個別ページ上部に「前/次の作者へ」の矢印を出す／false：出さない
+const ICON_BTN = 'bottom';       // キャラページの作者アイコンボタンの位置。'top'：右上／'bottom'：右下／'off'：表示しない
 // 説明文の中の \n は改行になります
 const DESC = '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！';
 
@@ -466,15 +470,16 @@ async function page(n, k) {
   // アイコンの優先順：①作者のアイコン ②トップページでデフォルト画像が出ている場合はその色のデフォルト画像 ③default9.svg
   const rc = c.chars && c.chars.length ? repChar(c) : null;
   const ico = c.icon || (rc && rc.d ? rc.img : 'assets/default9.svg');
-  view(`<div class="bk"><a class="b" href="#/u/${esc(n)}">← 出題者${esc(n)}へ戻る</a><a class="ib zm" href="#/u/${esc(n)}"><img src="${esc(ico)}" alt=""></a></div>
+  const icoBtn = `<a class="ib zm" href="#/u/${esc(n)}"><img src="${esc(ico)}" alt=""></a>`;
+  view(`<div class="bk"><a class="b" href="#/u/${esc(n)}">← 出題者${esc(n)}へ戻る</a>${ICON_BTN === 'top' ? icoBtn : ''}</div>
   <div class="cpg"><div class="cl"><a class="th zm" href="#/i/${esc(n)}-${esc(k)}">${pic(ch.img)}</a>
   <div class="nv">${navBtn(prev, 'left')}${navBtn(next, 'right')}</div>
   <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>ダブルクリックでキャラ説明を表示</small><b id="q1">????</b><span id="q2"></span><em id="q3"></em></div><i class="fold"></i></div></div>
   <div><h2 class="hh">みんなのミリしら</h2><div id="ans">読み込み中…</div></div></div>
-  <div style="display:flex;justify-content:center;margin-top:5rem">${P}</div>`);
-  const bkb = mainEl.querySelector('.bk .b'), ibt = mainEl.querySelector('.bk .ib');
+  <div class="bt">${P}${ICON_BTN === 'bottom' ? icoBtn : ''}</div>`);
+  const bkb = mainEl.querySelector('.bk .b'), ibt = mainEl.querySelector('.ib');
   if (bkb && ibt) { // アイコンボタンは「戻る」ボタンと同じ高さの正方形にする
-    const fit = () => { const h = bkb.getBoundingClientRect().height; if (h) ibt.style.width = h + 'px'; };
+    const fit = () => { const h = bkb.getBoundingClientRect().height; if (h) { ibt.style.width = h + 'px'; ibt.style.height = h + 'px'; } };
     fit(); new ResizeObserver(fit).observe(bkb);
   }
   if (ch.img && !ch.d) mainEl.style.backgroundImage = `linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url('${ch.img.replace('sz=w600', 'sz=w1400')}')`;
