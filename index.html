@@ -20,7 +20,10 @@ img{display:block}a{color:inherit}
 #bar img{width:2rem}
 #frame{position:fixed;inset:0;border-radius:3rem;box-shadow:0 0 0 6rem var(--k);pointer-events:none;z-index:70}
 #sig{position:fixed;right:2.6rem;bottom:2rem;width:12rem;z-index:65;pointer-events:none}
-#win{width:65vw;margin:6.2rem auto 8rem;background:#fff;border:.3rem solid var(--k);box-shadow:.5rem .5rem 0 var(--k)}
+#win{width:65vw;margin:6.2rem auto 0;background:#fff;border:.3rem solid var(--k);box-shadow:.5rem .5rem 0 var(--k)}
+#cnt{height:8rem;display:flex;align-items:center;justify-content:center;padding-top:.6rem;font:1rem/1.5 var(--dot);color:#fff;text-align:center}
+#cnt u{text-decoration:underline;text-underline-offset:.25em}
+body.lg #cnt{display:none}
 #tt{height:3.2rem;display:flex;align-items:center;gap:1rem;padding:0 1rem;border-bottom:.2rem solid var(--k);font:700 2.1rem var(--en)}
 .cb{width:1.8rem;height:1.8rem;background:var(--p);border:.2rem solid var(--k)}
 .ln{flex:1;height:1.8rem;background:repeating-linear-gradient(var(--k) 0 .15rem,#fff .15rem .45rem)}
@@ -191,7 +194,7 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 @media(max-width:720px){
 html{font-size:calc(100vw/54)}
 body{font-size:1.7rem}
-#bar{font-size:2.6rem;height:5rem;padding-left:2rem}#win{width:calc(100vw - 3rem);margin:7.5rem auto 5rem}
+#bar{font-size:2.6rem;height:5rem;padding-left:2rem}#win{width:calc(100vw - 3rem);margin:7.5rem auto 0}#cnt{height:5rem}
 #sig,#maze,#sw{display:none}#url{font-size:1.9rem}#tabs{height:4rem;font-size:1.6rem;overflow-x:auto;white-space:nowrap}.tab img{width:2.4rem}
 #main{padding:2rem 1.5rem}#hd{flex-direction:column;align-items:stretch;gap:1.5rem;margin-bottom:2rem}.hl{margin-bottom:2.5rem}#lg{width:100%}#ds{width:auto;font-size:1.36rem}
 .gd{grid-template-columns:repeat(2,1fr);gap:3.5rem 2rem}.nm{height:4.4rem;font-size:1.6rem}.nm b{font-size:3.6rem}.b{font-size:1.6rem}
@@ -233,6 +236,7 @@ body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7r
   <div id="hs"><i></i><b class="dots"></b></div>
   <div id="st"><span>SSSD – OC MIRISHIRA KIKAKU</span><div class="ar dw"><img src="assets/left.svg" alt=""></div></div>
 </div>
+<div id="cnt"></div>
 <script>
 (() => {
 // ===== 設定 =====
@@ -255,6 +259,9 @@ const HERO_SCAN_ON = true;       // 作者個別ページ上部（ニックネ�
 const HERO_SCAN_OPACITY = [0.1, 0.05]; // その部分の濃さの変化（最初→最後）。壁紙側のSCAN_OPACITYとは別
 const CREATOR_ARROWS = false;    // true：作者個別ページ上部に「前/次の作者へ」の矢印を出す／false：出さない
 const ICON_BTN = 'bottom';       // キャラページの作者アイコンボタンの位置。'top'：右上／'bottom'：右下／'off'：表示しない
+const COUNTER_ON = true;         // true：ウィンドウの下に訪問者数を表示する／false：表示しない（表示しなくても、裏では両方とも数え続けます）
+const COUNTER_KIND = 'browser';  // 表示する数。'browser'：訪問者数（ブラウザ1つにつき1回）／'login'：パスワード認証が行われた回数
+const COUNTER_TEXT = 'あなたは {n} 人目の訪問者です'; // 表示する文。{n} の部分が6桁の数字（下線つき）になります
 // 説明文の中の \n は改行になります
 const DESC = '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！';
 
@@ -348,7 +355,7 @@ function login(msg) {
   clearInterval(timer);
   document.body.classList.add('lg');
   $('lgn').innerHTML = `<p>参加用パスワードの入力をお願いします</p><input id="pi" type="password" autocomplete="off"><p class="err">${esc(msg || '')}</p><a class="b na" id="pb"><img src="assets/right.svg" alt="送信"></a><p>参加用パスワードは同好会Discord内の企画用チャンネルに記載がありますので、<br>そこからコピーを行い、上部の入力欄にペーストをお願いします！</p>`;
-  const go = () => { pw = $('pi').value; localStorage.setItem('pw', pw); route(); };
+  const go = () => { pw = $('pi').value; localStorage.setItem('pw', pw); route(); countUp(true); };
   $('pb').onclick = go;
   $('pi').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) go(); };
   $('pi').focus();
@@ -606,8 +613,35 @@ document.addEventListener('click', e => {
   } catch (e) {}
 }, true);
 
+// ===== アクセスカウンター =====
+// 数えるのはサーバー側（Code.gs の「アクセス数」シート）。ここでは「送る」「表示する」だけ。
+//  ・訪問者数：このブラウザで初めて中身を見たとき1回だけ数える（目印はブラウザに保存）
+//  ・認証回数：パスワードの入力画面で、正しいパスワードが入力されるたびに1回数える（保存済みのパスワードで自動で入った場合は数えない）
+//  ・どちらも常に数える。COUNTER_ON / COUNTER_KIND は「表示」だけを変える
+//  ・自分のアクセスを数えたくないブラウザでは、サイトのURLの後ろに ?nocount=1 を付けて一度開く（元に戻すのは ?nocount=0）
+try {
+  const q = new URLSearchParams(location.search).get('nocount');
+  if (q === '1') localStorage.setItem('nocount', '1');
+  else if (q === '0') localStorage.removeItem('nocount');
+} catch (e) {}
+async function countUp(login) {
+  if (!pw) return;
+  const skip = localStorage.getItem('nocount') === '1';
+  const first = !skip && !localStorage.getItem('cnt_b');
+  try {
+    const r = await fetch(API + '?action=hit&pw=' + encodeURIComponent(pw) + '&b=' + (first ? 1 : 0) + '&l=' + (login && !skip ? 1 : 0));
+    const j = await r.json();
+    if (!j || j.error) return;               // パスワードが違うときなどは何もしない（画面側が入力画面を出す）
+    if (first) localStorage.setItem('cnt_b', '1');
+    if (!COUNTER_ON) return;
+    const n = Number(COUNTER_KIND === 'login' ? j.l : j.b) || 0;
+    $('cnt').innerHTML = '<span>' + esc(COUNTER_TEXT).replace('{n}', '<u>' + String(n).padStart(6, '0') + '</u>') + (skip ? '　※このブラウザは数えていません' : '') + '</span>';
+  } catch (e) {}
+}
+
 window.onhashchange = route;
 route();
+countUp(false);
 })();
 </script>
 </body>
