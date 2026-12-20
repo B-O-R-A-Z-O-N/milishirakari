@@ -123,6 +123,11 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .nv .b.dn{transform:none;box-shadow:none;animation:none;background:var(--p)} /* 触れた時：一瞬でピンク。離した時は共通の「市松模様→白」 */
 .nv .b img{width:1.8rem;height:1.8rem}
 .nv .b.off{background:#adadad}.nv .b.off img{opacity:.35}
+/* キャラページ最上段：左に「戻る」ボタン、右に作者アイコンの正方形ボタン（高さは「戻る」ボタンと同じ） */
+.bk{display:flex;justify-content:space-between;align-items:stretch}
+.bk .b{display:inline-block;align-self:flex-start}
+.ib{position:relative;flex:none;align-self:stretch;aspect-ratio:1/1;display:block;background:#fff;border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--k);overflow:hidden;cursor:pointer}
+.ib img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;-webkit-user-drag:none}
 /* 作者ページ上部の、前後の作者へ移動する矢印（当たり判定は矢印より一回り大きい） */
 .hv{position:absolute;top:calc(50% + 2.8rem);transform:translateY(-50%);width:3.4rem;height:6.6rem;display:flex;align-items:center;justify-content:center;z-index:3;cursor:pointer}
 .hv.l{left:4.6rem}.hv.r{right:4.6rem}
@@ -192,7 +197,7 @@ body{font-size:1.7rem}
 .back{position:static;display:inline-block;margin-top:2rem;font-size:1.5rem}.hero .post{left:1.5rem;right:1.5rem;width:auto;bottom:-5rem}
 .pad{padding:8rem 1.5rem 3rem}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:2.4rem}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
-.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
+.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
 .lt{flex-direction:column;align-items:stretch}.pst .pt{font-size:3rem}.lc{grid-template-columns:1fr;padding:2rem;gap:2rem}.lh,.ld{font-size:1.5rem}.lk{white-space:normal;width:auto;font-size:1.5rem}
 }
 </style>
@@ -458,12 +463,20 @@ async function page(n, k) {
   const at = flat.indexOf(n + '-' + k);
   const prev = at > 0 ? flat[at - 1] : '', next = at >= 0 && at < flat.length - 1 ? flat[at + 1] : '';
   const navBtn = (t, ic) => t ? `<a class="b" href="#/c/${t}"><img src="assets/${ic}.svg" alt=""></a>` : `<a class="b off"><img src="assets/${ic}.svg" alt=""></a>`;
-  view(`<a class="b" style="display:inline-block" href="#/u/${esc(n)}">← 出題者${esc(n)}へ戻る</a>
+  // アイコンの優先順：①作者のアイコン ②トップページでデフォルト画像が出ている場合はその色のデフォルト画像 ③default9.svg
+  const rc = c.chars && c.chars.length ? repChar(c) : null;
+  const ico = c.icon || (rc && rc.d ? rc.img : 'assets/default9.svg');
+  view(`<div class="bk"><a class="b" href="#/u/${esc(n)}">← 出題者${esc(n)}へ戻る</a><a class="ib zm" href="#/u/${esc(n)}"><img src="${esc(ico)}" alt=""></a></div>
   <div class="cpg"><div class="cl"><a class="th zm" href="#/i/${esc(n)}-${esc(k)}">${pic(ch.img)}</a>
   <div class="nv">${navBtn(prev, 'left')}${navBtn(next, 'right')}</div>
   <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>ダブルクリックでキャラ説明を表示</small><b id="q1">????</b><span id="q2"></span><em id="q3"></em></div><i class="fold"></i></div></div>
   <div><h2 class="hh">みんなのミリしら</h2><div id="ans">読み込み中…</div></div></div>
   <div style="display:flex;justify-content:center;margin-top:5rem">${P}</div>`);
+  const bkb = mainEl.querySelector('.bk .b'), ibt = mainEl.querySelector('.bk .ib');
+  if (bkb && ibt) { // アイコンボタンは「戻る」ボタンと同じ高さの正方形にする
+    const fit = () => { const h = bkb.getBoundingClientRect().height; if (h) ibt.style.width = h + 'px'; };
+    fit(); new ResizeObserver(fit).observe(bkb);
+  }
   if (ch.img && !ch.d) mainEl.style.backgroundImage = `linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url('${ch.img.replace('sz=w600', 'sz=w1400')}')`;
 
   // 正解は裏で先に読み込む（押すまでは見えない）
