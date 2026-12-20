@@ -123,6 +123,10 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .nv .b.dn{transform:none;box-shadow:none;animation:none;background:var(--p)} /* 触れた時：一瞬でピンク。離した時は共通の「市松模様→白」 */
 .nv .b img{width:1.8rem;height:1.8rem}
 .nv .b.off{background:#adadad}.nv .b.off img{opacity:.35}
+/* 作者ページ上部の、前後の作者へ移動する矢印（当たり判定は矢印より一回り大きい） */
+.hv{position:absolute;top:50%;transform:translateY(-50%);width:3.4rem;height:6.6rem;display:flex;align-items:center;justify-content:center;z-index:3;cursor:pointer}
+.hv.l{left:4.6rem}.hv.r{right:4.6rem}
+.hv img{height:7rem;width:auto;flex:none;pointer-events:none;-webkit-user-drag:none}
 .zm{cursor:pointer}
 @media (hover:hover){.zm:hover{transform:translate(.3rem,.3rem);box-shadow:.1rem .1rem 0 var(--k)}}
 .zm:active{transform:translate(.3rem,.3rem);box-shadow:.1rem .1rem 0 var(--k)}
@@ -184,11 +188,11 @@ body{font-size:1.7rem}
 #main{padding:2rem 1.5rem}#hd{flex-direction:column;align-items:stretch;gap:1.5rem;margin-bottom:2rem}.hl{margin-bottom:2.5rem}#lg{width:100%}#ds{width:auto;font-size:1.36rem}
 .gd{grid-template-columns:repeat(2,1fr);gap:3.5rem 2rem}.nm{height:4.4rem;font-size:1.6rem}.nm b{font-size:3.6rem}.b{font-size:1.6rem}
 #go{width:100%;font-size:2.2rem}.cg{grid-template-columns:repeat(2,1fr)}#sb{width:2.4rem}.ar{height:2.4rem}
-.gd .b{font-size:1.35rem}.hero{height:auto;padding:2rem 1.5rem 8rem}.hk{font-size:4rem;margin:1rem 0}.hero p{font-size:1.5rem}
+.gd .b{font-size:1.35rem}.hero{height:auto;padding:2rem 3.8rem 8rem}.hk{font-size:4rem;margin:1rem 0}.hero p{font-size:1.5rem}
 .back{position:static;display:inline-block;margin-top:2rem;font-size:1.5rem}.hero .post{left:1.5rem;right:1.5rem;width:auto;bottom:-5rem}
 .pad{padding:8rem 1.5rem 3rem}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:2.4rem}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
-.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.ov small,.ov em,.dsx,.lb,.bd{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
+.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
 .lt{flex-direction:column;align-items:stretch}.pst .pt{font-size:3rem}.lc{grid-template-columns:1fr;padding:2rem;gap:2rem}.lh,.ld{font-size:1.5rem}.lk{white-space:normal;width:auto;font-size:1.5rem}
 }
 </style>
@@ -371,7 +375,9 @@ async function creator(n) {
   }).join('');
   const emptyN = Math.max(0, MAX_CHARS - c.chars.length);
   const ghosts = Array(emptyN).fill('<section class="card ce" aria-hidden="true"><div class="ct"></div><div class="cbd"><div class="th" style="visibility:hidden"><div class="ph"></div></div></div></section>').join('');
-  view(`<div class="hero" style="${bg}">${HERO_SCAN_ON && scanOK ? '<div class="hs"><i></i></div>' : ''}<h1 class="hk">${esc(c.nick)}</h1>
+  const ci = cs.indexOf(c), pv = cs[ci - 1], nx = cs[ci + 1]; // 前後の作者（いなければ矢印は出さない）
+  const arrow = (t, cls, ic) => t ? `<a class="hv ${cls}" href="#/u/${t.n}"><img src="assets/arrow-${ic}.svg" alt="" draggable="false"></a>` : '';
+  view(`<div class="hero" style="${bg}">${HERO_SCAN_ON && scanOK ? '<div class="hs"><i></i></div>' : ''}${arrow(pv, 'l', 'prev')}${arrow(nx, 'r', 'next')}<h1 class="hk">${esc(c.nick)}</h1>
     <p>${esc(c.nick)}さんのキャラクター一覧です！<br>この方のキャラクターにミリしらを投稿する場合、フォームでは「${esc(c.nick)}」を選んでください！</p>
     <a class="b back" href="#/">← 一覧へ戻る</a>${P}</div><div class="pad">${rows}${ghosts}<div style="display:flex;justify-content:center">${P}</div></div>`, 1);
 }
@@ -520,7 +526,7 @@ async function route() {
     let m;
     if ((m = h.match(/^#\/c\/(\d+)-(\d+)$/))) { await page(m[1], m[2]); if (ky != null) scrollTo(0, ky); }
     else if ((m = h.match(/^#\/i\/(\d+)-(\d+)$/))) await imagePage(m[1], m[2]);
-    else if ((m = h.match(/^#\/u\/(\d+)$/))) await creator(m[1]);
+    else if ((m = h.match(/^#\/u\/(\d+)$/))) { await creator(m[1]); if (ky != null) scrollTo(0, ky); }
     else if (h === '#/latest') await latestPage();
     else await home();
     warm();
@@ -531,7 +537,7 @@ async function route() {
 
 // 前後のキャラへ移動するボタンを押したときの、スクロール位置の記憶
 let keepY = null;
-document.addEventListener('click', e => { if (e.target.closest('.nv .b:not(.off)')) keepY = scrollY; });
+document.addEventListener('click', e => { if (e.target.closest('.nv .b:not(.off), .hv')) keepY = scrollY; });
 
 // 飾りのスクロールバー：ページのスクロール位置に合わせてつまみが動く
 function sync() {
@@ -573,7 +579,7 @@ if (SOUND_ON) {
 }
 document.addEventListener('pointerdown', () => { if (ac && ac.state === 'suspended') ac.resume(); }, true);
 document.addEventListener('click', e => {
-  if (!ac || !sbuf || !e.target.closest('.b:not(.off), .tab, .sq, .zm')) return;
+  if (!ac || !sbuf || !e.target.closest('.b:not(.off), .tab, .sq, .zm, .hv')) return;
   try {
     if (cur) cur.stop();
     const g = ac.createGain(); g.gain.value = SOUND_VOL;
