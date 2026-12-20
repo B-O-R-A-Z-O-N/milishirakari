@@ -30,7 +30,10 @@ img{display:block}a{color:inherit}
 #maze{width:2.6rem;margin:0 1rem}
 #url{flex:1;max-width:49rem;height:2.6rem;border:.2rem solid var(--k);box-shadow:.2rem .2rem 0 var(--k);padding:0 1rem;font:700 1.5rem/2.2rem var(--en);overflow:hidden;white-space:nowrap}
 #sw{width:4rem;height:4rem;object-fit:contain;margin:0 1rem 0 auto}
-#tabs{display:flex;height:3.1rem;border-bottom:.2rem solid var(--k);font-size:1.45rem}
+#tabs,.tabs2{display:flex;height:3.1rem;border-bottom:.2rem solid var(--k);font-size:1.45rem}
+/* トップページだけ：タブ行をロゴ・説明文の下（出題者一覧の上）に置く。読み込み中は一番上の #tabs を使う */
+.tabs2{height:3.3rem;border-top:.2rem solid var(--k);margin:0 -2.7rem 4rem}
+body.hp #tabs{display:none}
 .tab{display:flex;align-items:center;gap:.8rem;padding:0 1.6rem;text-decoration:none;border-right:.2rem solid var(--k)}
 .tab img{width:2rem}.tab.on{background:var(--p);color:#fff}.tab.on img{filter:invert(1)}.tab.off{opacity:.35}
 #body{display:flex}
@@ -172,7 +175,7 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 html{font-size:calc(100vw/54)}
 body{font-size:1.7rem}
 #bar{font-size:2.6rem;height:5rem;padding-left:2rem}#win{width:calc(100vw - 3rem);margin:7.5rem auto 5rem}
-#sig,#maze,#sw{display:none}#url{font-size:1.9rem}#tabs{height:4rem;font-size:1.6rem;overflow-x:auto;white-space:nowrap}.tab img{width:2.4rem}
+#sig,#maze,#sw{display:none}#url{font-size:1.9rem}#tabs,.tabs2{height:4rem;font-size:1.6rem;overflow-x:auto;white-space:nowrap}.tabs2{height:4.2rem;margin:0 -1.5rem 3rem}.tab img{width:2.4rem}
 #main{padding:2rem 1.5rem}#hd{flex-direction:column;align-items:stretch;gap:1.5rem;margin-bottom:3rem}#lg{width:100%}#ds{width:auto;font-size:1.6rem}
 .gd{grid-template-columns:repeat(2,1fr);gap:3.5rem 2rem}.nm{height:4.4rem;font-size:1.6rem}.nm b{font-size:3.6rem}.b{font-size:1.6rem}
 #go{width:100%;font-size:2.2rem}.cg{grid-template-columns:repeat(2,1fr)}#sb{width:2.4rem}.ar{height:2.4rem}
@@ -336,9 +339,12 @@ async function home() {
   const cols = matchMedia('(max-width:720px)').matches ? 2 : 4;
   const emptyN = (cols - cs.length % cols) % cols + EXTRA_ROWS * cols;
   const empties = Array(emptyN).fill('<div class="ph0" aria-hidden="true"><div class="th"><div class="ph s"></div><div class="nm"></div></div><div class="b off">詳細を見る・みんなの回答</div></div>').join('');
-  view(`<div id="hd"><img id="lg" src="assets/logo.svg" alt="OC 創作者同好会 ミリしら企画"><p id="ds">${esc(DESC)}</p></div>` +
+  const tabs2 = `<div class="tabs2"><a class="tab on" href="#/"><img src="assets/disc.svg" alt="">お題の一覧</a><a class="tab" href="#/latest"><img src="assets/monitor.svg" alt="">最新の回答</a><a class="tab" href="${FORM_JOIN}" target="_blank" rel="noopener"><img src="assets/book.svg" alt="">キャラクターを参加させる</a></div>`;
+  view(`<div id="hd"><img id="lg" src="assets/logo.svg" alt="OC 創作者同好会 ミリしら企画"><p id="ds">${esc(DESC)}</p></div>` + tabs2 +
     `<div class="gd">${cs.map(c => `<div><div class="th">${pic(c.icon || repChar(c).img, 's')}<div class="nm"><b>${c.n}</b><span>${esc(c.nick)}</span></div></div><a class="b" href="#/u/${c.n}">詳細を見る・みんなの回答</a></div>`).join('') + empties}</div>` +
     `<a class="b post" id="go" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（フォームで創作者を選んでミリしらを投稿できます）</small></a>`);
+  document.body.classList.add('hp'); // 一番上のタブ行を隠す（上の tabs2 を使う）
+  requestAnimationFrame(sync);
 }
 
 const one = t => esc(String(t).replace(/\n/g, ' '));
@@ -496,7 +502,7 @@ async function route() {
   $('t1').classList.toggle('on', !/^#\/(u|c|i|latest)/.test(location.hash));
   $('t2').classList.toggle('on', location.hash === '#/latest');
   if (!pw) return login();
-  document.body.classList.remove('lg');
+  document.body.classList.remove('lg', 'hp');
   view(loadingHTML()); runBar();
   try {
     const h = location.hash;
