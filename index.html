@@ -95,6 +95,7 @@ h2{font-size:2.2rem;margin:0 0 1.5rem}
 .mt{display:flex;justify-content:space-between;margin-top:.6rem;font:1.6rem var(--dot)}.mt .dt{font:1.3rem var(--dt)}.mt i{font-style:normal;color:var(--p)}
 /* キャラクターカード */
 .pad{padding:7.5rem 5rem 4rem}
+.cpd{padding-top:calc(7.5rem + var(--cg,3rem))}
 .card{border:.3rem solid var(--k);box-shadow:.5rem .5rem 0 var(--k);margin-bottom:5rem;background:#fff}
 .ct{background:var(--p);color:#fff;font:700 var(--cts,1.76rem)/1 var(--jp);letter-spacing:.12em;padding:var(--ctt,1.6rem) 1.6rem var(--ctb,1.04rem) var(--ctl,2.4rem);border-bottom:.3rem solid var(--k)}
 .cbd{display:grid;grid-template-columns:24rem 1fr;gap:3rem;padding:2.4rem}
@@ -203,7 +204,7 @@ body{font-size:1.7rem}
 #go{width:100%;font-size:2.2rem}.cg{grid-template-columns:repeat(2,1fr)}#sb{width:2.4rem}.ar{height:2.4rem}
 .gd .b{font-size:1.35rem}.hero{height:auto;padding:2rem 3.8rem 8rem}.hk{font-size:4rem;margin:1rem 0}.hero p{font-size:1.5rem}
 .back{position:static;display:inline-block;margin-top:2rem;font-size:1.5rem}.hero .post{left:1.5rem;right:1.5rem;width:auto;bottom:-5rem}
-.pad{padding:8rem 1.5rem 3rem}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:calc(var(--cts,1.76rem) * 1.09);padding-left:var(--ctl,1.6rem)}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}.cc>.tl,.cc>.bb{display:none}
+.pad{padding:8rem 1.5rem 3rem}.cpd{padding-top:calc(8rem + var(--cg,3rem))}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:calc(var(--cts,1.76rem) * 1.09);padding-left:var(--ctl,1.6rem)}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}.cc>.tl,.cc>.bb{display:none}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
 .cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem}.bt{display:block}.bt .ib{position:relative;right:auto;bottom:auto;margin:2.4rem 0 0 auto}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd,.cr{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
 .lt{flex-direction:column;align-items:stretch}.pst .pt{font-size:3rem}.lc{grid-template-columns:1fr;padding:2rem;gap:2rem}.lh,.ld{font-size:1.5rem}.lk{white-space:normal;width:auto;font-size:1.5rem}
@@ -275,10 +276,11 @@ const DEFAULTS = {
   CARD_TITLE_TOP: 1.6,
   CARD_TITLE_BOTTOM: 1.04,
   CARD_TITLE_LEFT: 'auto',
+  CREATOR_GAP: 3,
   DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
 };
 const SET = Object.assign({}, DEFAULTS, window.SETTINGS || {});
-const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, DESC } = SET;
+const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, DESC } = SET;
 
 const $ = id => document.getElementById(id);
 const mainEl = $('main');
@@ -411,7 +413,7 @@ async function creator(n) {
   const arrow = (t, cls, ic) => CREATOR_ARROWS && t ? `<a class="hv ${cls}" href="#/u/${t.n}"><img src="assets/arrow-${ic}.svg" alt="" draggable="false"></a>` : '';
   view(`<div class="hero" style="${bg}">${HERO_SCAN_ON && scanOK ? '<div class="hs"><i></i></div>' : ''}${arrow(pv, 'l', 'prev')}${arrow(nx, 'r', 'next')}<h1 class="hk">${esc(c.nick)}</h1>
     <p>${esc(c.nick)}さんのキャラクター一覧です！<br>この方のキャラクターにミリしらを投稿する場合、フォームでは「${esc(c.nick)}」を選んでください！</p>
-    <a class="b back" href="#/">← 一覧へ戻る</a>${P}</div><div class="pad">${rows}${ghosts}<div style="display:flex;justify-content:center">${P}</div></div>`, 1);
+    <a class="b back" href="#/">← 一覧へ戻る</a>${P}</div><div class="pad cpd">${rows}${ghosts}<div style="display:flex;justify-content:center">${P}</div></div>`, 1);
 }
 
 const bubbleX = x => `<div class="bw"><div class="bx"><div class="by"><i>${esc(x.nick)}</i>によるミリしら</div>` +
@@ -591,9 +593,9 @@ let keepY = null;
 document.addEventListener('click', e => { if (e.target.closest('.nv .b:not(.off), .hv')) keepY = scrollY; });
 
 document.documentElement.style.setProperty('--wm', (Number(WIN_MARGIN) || 0) + 'rem'); // ウィンドウ上下の余白（スマホでは使われない）
-// 作者ページの「キャラクターn人目」の帯：文字の大きさ・上下左の余白（数字でないときは、CSS側の初期値になる）
+// 作者ページの「キャラクターn人目」の帯：文字の大きさ・上下左の余白／上部セクションとキャラ一覧の間の余白（数字でないときは、CSS側の初期値になる）
 { const rs = document.documentElement.style, num = (n, v) => { if (v !== '' && v !== null && isFinite(Number(v))) rs.setProperty(n, Number(v) + 'rem'); };
-  num('--cts', CARD_TITLE_SIZE); num('--ctt', CARD_TITLE_TOP); num('--ctb', CARD_TITLE_BOTTOM); num('--ctl', CARD_TITLE_LEFT); }
+  num('--cts', CARD_TITLE_SIZE); num('--ctt', CARD_TITLE_TOP); num('--ctb', CARD_TITLE_BOTTOM); num('--ctl', CARD_TITLE_LEFT); num('--cg', CREATOR_GAP); }
 
 // 飾りのスクロールバー：ページのスクロール位置に合わせてつまみが動く
 function sync() {
