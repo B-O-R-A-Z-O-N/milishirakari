@@ -1,0 +1,33 @@
+// ===== 設定ファイル =====
+// ここの「値」の部分だけ書き換えてください（コロン「:」の右側）。
+// 行の終わりのカンマ「,」や、文字を囲む ' ' は消さないでください。// から右側はメモなので、自由に書き換えてOKです。
+// 項目をまるごと消した場合は、index.html に入っている初期値で動きます。
+window.SETTINGS = {
+  API: 'https://script.google.com/macros/s/AKfycbz_qORe0kopvXe88i6ESel1nWPjRn5y02u4HvvLz3sAcSQlubKn7F9Ig7cftn4yWeMgqw/exec',
+  FORM_ANSWER: 'https://docs.google.com/forms/d/e/1FAIpQLSdPd_Qb4IHCFfQOR2Srsun_k3sygtGg8QTjwHjinnkb9BevZQ/viewform?usp=header',
+  FORM_JOIN: 'https://docs.google.com/forms/d/e/1FAIpQLSd1hidiZQlB1U8OjVSGiuwFwNhV-1fSTFIu9Eg9lPMo2YGI9w/viewform?usp=header',
+  MAX_CHARS: 10,  // 出題者1人あたりのキャラ数の上限。作者ページで、この数に足りない分だけ灰色の空の枠を表示する
+  EXTRA_ROWS: 3,  // トップページに、空の枠を何行ぶん追加するか（0なら追加なし）
+  SOUND_ON: true,  // ボタンのクリック音を鳴らすか（falseで無効）
+  SOUND_VOL: 0.1,  // クリック音の音量（0で無音、1で元の音量）
+  SCAN_ON: false,  // 壁紙の上に流れる白い横線を出すか（falseで無効）
+  SCAN_THICK: 3,  // 線の太さ(px)
+  SCAN_GAP: 4,  // 線の間隔(px)
+  SCAN_SPEED: 0.6,  // 線が1周期(太さ+間隔)ぶん下に流れる秒数
+  SCAN_OPACITY: [0.15, 0.1],  // 濃さの変化（最初→最後）。0.2→0.1は「透明度80%→90%」
+  SCAN_PULSE: 0.2,  // 濃さが変わるのにかける秒数（最後まで行ったらすぐ最初に戻る）
+  SCAN_MOBILE: true,  // スマホでも出すか
+  SCAN_FRONT: false,  // true：全てのコンテンツの手前に出す／false：壁紙の手前・ウィンドウやメニューの後ろに出す
+  HERO_SCAN_ON: true,  // 作者個別ページ上部（ニックネームが出る暗いイラスト）の上にも線を出すか（壁紙側の線のON/OFFとは別）
+  HERO_SCAN_OPACITY: [0.1, 0.05],  // その部分の濃さの変化（最初→最後）。壁紙側のSCAN_OPACITYとは別
+  CREATOR_ARROWS: false,  // true：作者個別ページ上部に「前/次の作者へ」の矢印を出す／false：出さない
+  ICON_BTN: 'bottom',  // キャラページの作者アイコンボタンの位置。'top'：右上／'bottom'：右下／'off'：表示しない
+  COUNTER_ON: true,  // true：ウィンドウの下に訪問者数を表示する／false：表示しない（表示しなくても、裏では両方とも数え続けます）
+  COUNTER_KIND: 'browser',  // 表示する数。'browser'：訪問者数（ブラウザ1つにつき1回）／'login'：パスワード認証が行われた回数
+  COUNTER_TEXT: 'あなたは {n} 人目の訪問者です',  // 表示する文。{n} の部分が6桁の数字（下線つき）になります
+  NAME_MAX_BREAKS: 2,  // 正解の名前で、記号（・ ＝ = ( （ 「）による改行を入れる最大回数。この回数を超えた分の記号では改行しない（2なら最大3行）
+  SCROLL_THUMB: 1/2,  // 右側の飾りスクロールバーの、つまみ（ピンクの部分）の長さ。画面の高さに対する割合（1/8＝画面の高さの8分の1。大きくすると長くなる）
+  WIN_MARGIN: 3,  // PC表示で、ウィンドウの上と下のピンクの余白を、今までに足す大きさ（単位はrem。大きいほど広い。0なら今までどおり）。スマホでは常に0
+  // 説明文の中の \n は改行になります
+  DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
+};
