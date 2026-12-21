@@ -262,6 +262,7 @@ const ICON_BTN = 'bottom';       // キャラページの作者アイコンボ�
 const COUNTER_ON = true;         // true：ウィンドウの下に訪問者数を表示する／false：表示しない（表示しなくても、裏では両方とも数え続けます）
 const COUNTER_KIND = 'browser';  // 表示する数。'browser'：訪問者数（ブラウザ1つにつき1回）／'login'：パスワード認証が行われた回数
 const COUNTER_TEXT = 'あなたは {n} 人目の訪問者です'; // 表示する文。{n} の部分が6桁の数字（下線つき）になります
+const NAME_MAX_BREAKS = 2;       // 正解の名前で、記号（・ ＝ = ( （ 「）による改行を入れる最大回数。この回数を超えた分の記号では改行しない（2なら最大3行）
 // 説明文の中の \n は改行になります
 const DESC = '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！';
 
@@ -424,13 +425,13 @@ async function latestPage() {
 
 // 公式の名前のサイズ調整：半角(英数字・半角カナ)は0.5、それ以外は1と数える
 const wcount = t => { let c = 0; for (const ch of String(t)) { const p = ch.codePointAt(0); c += (p < 0x2000 || (p >= 0xFF61 && p <= 0xFF9F)) ? 0.5 : 1; } return c; };
-// 「・」「＝」「=」の次、「(」「（」「「」の前で改行する
+// 「・」「＝」「=」の次、「(」「（」「「」の前で改行する（ただし1つの名前で NAME_MAX_BREAKS 回まで。3回目以降の記号では改行しない）
 function splitName(t) {
-  const lines = []; let cur = '';
+  const lines = []; let cur = '', nb = 0;
   for (const ch of String(t)) {
-    if ('(（「'.includes(ch) && cur.trim()) { lines.push(cur); cur = ''; }
+    if (nb < NAME_MAX_BREAKS && '(（「'.includes(ch) && cur.trim()) { lines.push(cur); cur = ''; nb++; }
     cur += ch;
-    if ('・＝='.includes(ch)) { lines.push(cur); cur = ''; }
+    if (nb < NAME_MAX_BREAKS && '・＝='.includes(ch)) { lines.push(cur); cur = ''; nb++; }
   }
   if (cur.trim()) lines.push(cur);
   return lines.map(l => l.trim()).filter(Boolean);
