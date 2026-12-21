@@ -183,6 +183,7 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .lh{text-align:right;margin-left:auto;font:1.5rem var(--dot)}.lh>span{display:block}.lh i{font-style:normal;color:var(--p)}.ld{font:1.3rem var(--dt);color:#808080}
 .c1,.c2,.c4{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.c1{-webkit-line-clamp:1}.c2{-webkit-line-clamp:2}.c4{-webkit-line-clamp:4}
 .lk{width:max-content;margin:.4rem 0 5rem auto;text-decoration:none}
+.lk.dn,.lk.up{animation:none} /* 「最新の回答」のピンクのボタン：ピンクのまま押し込まれるだけ（市松模様・白への変化なし） */
 #scan{position:fixed;inset:0;z-index:var(--sz,-1);pointer-events:none;overflow:hidden;opacity:var(--so1,.2);animation:scanpulse var(--sd,.7s) linear infinite;will-change:opacity}
 #scan i{position:absolute;left:0;right:0;top:0;height:calc(100% + var(--sp,8px));background:repeating-linear-gradient(#fff 0 var(--st,4px),transparent var(--st,4px) var(--sp,8px));animation:scanmove var(--ss,4s) linear infinite;will-change:transform}
 @keyframes scanpulse{from{opacity:var(--so1,.2)}to{opacity:var(--so2,.1)}}
