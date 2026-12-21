@@ -20,8 +20,8 @@ img{display:block}a{color:inherit}
 #bar img{width:2rem}
 #frame{position:fixed;inset:0;border-radius:3rem;box-shadow:0 0 0 6rem var(--k);pointer-events:none;z-index:70}
 #sig{position:fixed;right:2.6rem;bottom:2rem;width:12rem;z-index:65;pointer-events:none}
-#win{width:65vw;margin:6.2rem auto 0;background:#fff;border:.3rem solid var(--k);box-shadow:.5rem .5rem 0 var(--k)}
-#cnt{height:8rem;display:flex;align-items:center;justify-content:center;padding-top:.6rem;font:1rem/1.5 var(--dot);color:#fff;text-align:center}
+#win{width:65vw;margin:calc(6.2rem + var(--wm,0rem)) auto 0;background:#fff;border:.3rem solid var(--k);box-shadow:.5rem .5rem 0 var(--k)}
+#cnt{height:calc(8rem + var(--wm,0rem));display:flex;align-items:center;justify-content:center;padding-top:.6rem;padding-bottom:var(--wm,0rem);font:1rem/1.5 var(--dot);color:#fff;text-align:center}
 #cnt u{text-decoration:underline;text-underline-offset:.25em}
 body.lg #cnt{display:none}
 #tt{height:3.2rem;display:flex;align-items:center;gap:1rem;padding:0 1rem;border-bottom:.2rem solid var(--k);font:700 2.1rem var(--en)}
@@ -195,7 +195,7 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 @media(max-width:720px){
 html{font-size:calc(100vw/54)}
 body{font-size:1.7rem}
-#bar{font-size:2.6rem;height:5rem;padding-left:2rem}#win{width:calc(100vw - 3rem);margin:7.5rem auto 0}#cnt{height:5rem}
+#bar{font-size:2.6rem;height:5rem;padding-left:2rem}#win{width:calc(100vw - 3rem);margin:7.5rem auto 0}#cnt{height:5rem;padding-bottom:0}
 #sig,#maze,#sw{display:none}#url{font-size:1.9rem}#tabs{height:4rem;font-size:1.6rem;overflow-x:auto;white-space:nowrap}.tab img{width:2.4rem}
 #main{padding:2rem 1.5rem}#hd{flex-direction:column;align-items:stretch;gap:1.5rem;margin-bottom:2rem}.hl{margin-bottom:2.5rem}#lg{width:100%}#ds{width:auto;font-size:1.36rem}
 .gd{grid-template-columns:repeat(2,1fr);gap:3.5rem 2rem}.nm{height:4.4rem;font-size:1.6rem}.nm b{font-size:3.6rem}.b{font-size:1.6rem}
@@ -265,6 +265,7 @@ const COUNTER_KIND = 'browser';  // 表示する数。'browser'：訪問者数�
 const COUNTER_TEXT = 'あなたは {n} 人目の訪問者です'; // 表示する文。{n} の部分が6桁の数字（下線つき）になります
 const NAME_MAX_BREAKS = 2;       // 正解の名前で、記号（・ ＝ = ( （ 「）による改行を入れる最大回数。この回数を超えた分の記号では改行しない（2なら最大3行）
 const SCROLL_THUMB = 1/8;        // 右側の飾りスクロールバーの、つまみ（ピンクの部分）の長さ。画面の高さに対する割合（1/8＝画面の高さの8分の1。大きくすると長くなる）
+const WIN_MARGIN = 3;            // PC表示で、ウィンドウの上と下のピンクの余白を、今までに足す大きさ（単位はrem。大きいほど広い。0なら今までどおり）。スマホでは常に0
 // 説明文の中の \n は改行になります
 const DESC = '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！';
 
@@ -567,6 +568,8 @@ async function route() {
 // 前後のキャラへ移動するボタンを押したときの、スクロール位置の記憶
 let keepY = null;
 document.addEventListener('click', e => { if (e.target.closest('.nv .b:not(.off), .hv')) keepY = scrollY; });
+
+document.documentElement.style.setProperty('--wm', (Number(WIN_MARGIN) || 0) + 'rem'); // ウィンドウ上下の余白（スマホでは使われない）
 
 // 飾りのスクロールバー：ページのスクロール位置に合わせてつまみが動く
 function sync() {
