@@ -281,10 +281,11 @@ const DEFAULTS = {
   CARD_TITLE_LEFT: 'auto',
   CREATOR_GAP: 3,
   LOADING_ALIGN: 'center',
+  SHOW_EMPTY_TEASER: false,
   DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
 };
 const SET = Object.assign({}, DEFAULTS, window.SETTINGS || {});
-const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, DESC } = SET;
+const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, DESC } = SET;
 
 const $ = id => document.getElementById(id);
 const mainEl = $('main');
@@ -405,11 +406,12 @@ async function creator(n) {
   const rc = repChar(c), img = rc.img ? rc.img.replace('sz=w600', 'sz=w1400') : '';
   const bg = img ? `background-image:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('${esc(img)}')` : 'background:#6b7a8a';
   const showCt = CARD_TITLE_ON === true || CARD_TITLE_ON === 'true'; // 「キャラクターn人目」のピンクの帯を出すか
+  const showEmpty = SHOW_EMPTY_TEASER === true || SHOW_EMPTY_TEASER === 'true'; // ミリしらが無いキャラにも「つまみ読み」の文字と枠を出すか
   const rows = c.chars.map(x => {
     const pk = (sm.find(y => y.k === x.k) || {}).picks || [];
     const s = pk.length ? pk[Math.floor(Math.random() * pk.length)] : null;
     return `<section class="card">${showCt ? `<div class="ct">キャラクター${zen(x.k)}人目</div>` : ''}<div class="cbd"><a class="th" href="#/c/${c.n}-${x.k}">${pic(x.img)}</a>
-      <div class="cc"><p class="tl">【つまみ読み】このキャラのミリしらより抜粋！</p>${bubble(s)}
+      <div class="cc">${s || showEmpty ? `<p class="tl">【つまみ読み】このキャラのミリしらより抜粋！</p>${bubble(s)}` : ''}
       <a class="b" href="#/c/${c.n}-${x.k}">キャラクター詳細・このキャラクターに投稿されたミリしらを見る</a></div></div></section>`;
   }).join('');
   const emptyN = Math.max(0, MAX_CHARS - c.chars.length);
