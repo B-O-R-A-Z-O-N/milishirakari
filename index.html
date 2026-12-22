@@ -108,7 +108,7 @@ h2{font-size:2.2rem;margin:0 0 1.5rem}
 .cc>.bb{margin-bottom:1.8rem}
 .bb .bf{display:flex;justify-content:space-between;white-space:normal;overflow:visible;border-top:.15rem dotted var(--k);margin-top:.9rem;padding-top:.7rem;font:1.4rem var(--dot)}
 .bf .dt{font:1.3rem var(--dt)}.bf i{font-style:normal;color:var(--p)}
-.cc .b{align-self:flex-start;font:1.3rem var(--dot);padding:calc(1.2rem + 1.5em) 2rem}
+.cc .b{align-self:flex-start;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font:1.3rem var(--dot);padding:calc(1.2rem + 1.5em) 2rem} /* 枠が狭くなったら、ボタンも細くなり、文字は折り返す */
 .ph0 .ph{background:#c9cad1}.ph0 .nm{background:#b7b9c7}
 .ph0 .b.off{background:#adadad;transform:translate(.3rem,.3rem);box-shadow:.1rem .1rem 0 var(--k)}
 .b.off{pointer-events:none;cursor:default}
@@ -414,7 +414,7 @@ async function creator(n) {
     const s = pk.length ? pk[Math.floor(Math.random() * pk.length)] : null;
     return `<section class="card">${showCt ? `<div class="ct">キャラクター${zen(x.k)}人目</div>` : ''}<div class="cbd"><a class="th" href="#/c/${c.n}-${x.k}">${pic(x.img)}</a>
       <div class="cc${s || showEmpty ? '' : ' e'}">${s || showEmpty ? `<p class="tl">【つまみ読み】このキャラのミリしらより抜粋！</p>${bubble(s)}` : ''}
-      <a class="b" href="#/c/${c.n}-${x.k}">キャラクター詳細・このキャラクターに投稿されたミリしらを見る</a></div></div></section>`;
+      <a class="b" href="#/c/${c.n}-${x.k}">キャラクター詳細・<wbr>このキャラクターに<wbr>投稿された<wbr>ミリしらを見る</a></div></div></section>`;
   }).join('');
   const emptyN = Math.max(0, MAX_CHARS - c.chars.length);
   const ghosts = Array(emptyN).fill(`<section class="card ce" aria-hidden="true">${showCt ? '<div class="ct"></div>' : ''}<div class="cbd"><div class="th" style="visibility:hidden"><div class="ph"></div></div></div></section>`).join('');
