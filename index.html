@@ -132,6 +132,9 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 /* キャラページ最上段：左に「戻る」ボタン、右に作者アイコンの正方形ボタン（高さは「戻る」ボタンと同じ） */
 .bk{display:flex;justify-content:space-between;align-items:stretch}
 .bk .b{display:inline-block;align-self:flex-start}
+.bk .bl{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2rem;min-width:0}
+.bk .ul{white-space:normal;max-width:100%;word-break:keep-all;overflow-wrap:anywhere}
+.ul.dn,.ul.up{animation:none} /* 「〇〇さんのキャラクター一覧へ」：ピンクのまま押し込まれるだけ（色は変わらない） */
 .bk .ib{align-self:stretch;aspect-ratio:1/1}
 .bt{position:relative;display:flex;justify-content:center;align-items:flex-end;margin-top:5rem}
 .bt .ib{position:absolute;right:0;bottom:0;width:4.7rem;height:4.7rem}
@@ -209,7 +212,7 @@ body{font-size:1.7rem}
 .back{position:static;display:inline-block;margin-top:2rem;font-size:1.5rem}.hero .post{left:1.5rem;right:1.5rem;width:auto;bottom:-5rem}
 .pad{padding:8rem 1.5rem 3rem}.cpd{padding-top:calc(8rem + var(--cg,3rem))}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:calc(var(--cts,1.76rem) * 1.09);padding-left:var(--ctl,1.6rem)}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}.cc>.tl,.cc>.bb{display:none}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
-.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem}.bt{display:block}.bt .ib{position:relative;right:auto;bottom:auto;margin:2.4rem 0 0 auto}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd,.cr{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
+.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem;flex-wrap:wrap}.bk .bl{display:contents}.bt{display:block}.bt .ib{position:relative;right:auto;bottom:auto;margin:2.4rem 0 0 auto}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd,.cr{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
 .lt{flex-direction:column;align-items:stretch}.pst .pt{font-size:3rem}.lc{grid-template-columns:1fr;padding:2rem;gap:2rem}.lh,.ld{font-size:1.5rem}.lk{white-space:normal;width:auto;font-size:1.5rem}
 }
 </style>
@@ -514,13 +517,13 @@ async function page(n, k) {
   const rc = c.chars && c.chars.length ? repChar(c) : null;
   const ico = c.icon || (rc && rc.d ? rc.img : 'assets/default9.svg');
   const icoBtn = `<a class="ib zm" href="#/u/${esc(n)}"><img src="${esc(ico)}" alt=""></a>`;
-  view(`<div class="bk"><a class="b" href="#/u/${esc(n)}" data-back="1">${TRI}前のページに戻る</a>${ICON_BTN === 'top' ? icoBtn : ''}</div>
+  view(`<div class="bk"><div class="bl"><a class="b bp ul" href="#/u/${esc(n)}">${esc(c.nick)}さんの<wbr>キャラクター一覧へ</a><a class="b" href="#/u/${esc(n)}" data-back="1">${TRI}前のページに戻る</a></div>${ICON_BTN === 'top' ? icoBtn : ''}</div>
   <div class="cpg"><div class="cl"><a class="th zm" href="#/i/${esc(n)}-${esc(k)}">${pic(ch.img)}</a>
   <div class="nv">${navBtn(prev, 'left')}${navBtn(next, 'right')}</div>
   <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>ダブルクリックでキャラ説明を表示</small><b id="q1">????</b><span id="q2"></span><em id="q3"></em></div><i class="fold"></i></div>${ch.cr ? `<div class="cr">${esc(ch.cr)}</div>` : ''}</div>
   <div><h2 class="hh">みんなのミリしら</h2><div id="ans">読み込み中…</div></div></div>
   <div class="bt">${P}${ICON_BTN === 'bottom' ? icoBtn : ''}</div>`);
-  const bkb = mainEl.querySelector('.bk .b'), ibt = mainEl.querySelector('.ib');
+  const bkb = mainEl.querySelector('.bk .b[data-back]'), ibt = mainEl.querySelector('.ib');
   if (bkb && ibt) { // アイコンボタンは「戻る」ボタンと同じ高さの正方形にする
     const fit = () => { const h = bkb.getBoundingClientRect().height; if (h) { ibt.style.width = h + 'px'; ibt.style.height = h + 'px'; } };
     fit(); new ResizeObserver(fit).observe(bkb);
