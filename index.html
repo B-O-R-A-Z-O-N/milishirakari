@@ -147,6 +147,7 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .zi{display:inline-block;max-width:100%;border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--k);background:#fff;line-height:0}
 .zi img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto}
 .zb{display:flex;justify-content:center;margin-top:4rem}
+.ld0.c{display:flex;flex-direction:column;align-items:center}.ld0.c p{text-align:center}
 .ld0 p{margin:0 0 1.2rem;font:1.6rem var(--dot);animation:blk 1.1s step-end infinite}
 @keyframes blk{0%{visibility:visible}18.18%{visibility:hidden}36.36%{visibility:visible}81.82%{visibility:hidden}}
 .pgb{display:flex;gap:.4rem;width:30rem;max-width:100%;box-sizing:border-box;border:.25rem solid var(--p);padding:.4rem;height:3rem}
@@ -279,10 +280,11 @@ const DEFAULTS = {
   CARD_TITLE_BOTTOM: 1.04,
   CARD_TITLE_LEFT: 'auto',
   CREATOR_GAP: 3,
+  LOADING_ALIGN: 'center',
   DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
 };
 const SET = Object.assign({}, DEFAULTS, window.SETTINGS || {});
-const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, DESC } = SET;
+const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, DESC } = SET;
 
 const $ = id => document.getElementById(id);
 const mainEl = $('main');
@@ -313,7 +315,7 @@ const PG_PATHS = [
   [[0,0],[533,0.24],[994,0.24],[1376,0.34],[1432,0.34],[2341,0.73],[2621,0.73],[3000,1]],
   [[0,0],[127,0.18],[348,0.18],[633,0.37],[918,0.37],[1380,0.51],[1658,0.51],[1875,0.68],[2110,0.68],[2478,0.85],[2779,0.85],[3000,1]]
 ];
-const loadingHTML = () => '<div class="ld0"><p>Connecting...</p><div class="pgb" id="pgb">' + '<i></i>'.repeat(PG_N) + '</div></div>';
+const loadingHTML = () => '<div class="ld0' + (String(LOADING_ALIGN).toLowerCase() === 'left' ? '' : ' c') + '"><p>Connecting...</p><div class="pgb" id="pgb">' + '<i></i>'.repeat(PG_N) + '</div></div>';
 function runBar() {
   const el = document.getElementById('pgb');
   if (!el) return;
