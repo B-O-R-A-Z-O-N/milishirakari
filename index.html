@@ -212,7 +212,7 @@ body{font-size:1.7rem}
 .back{position:static;display:inline-block;margin-top:2rem;font-size:1.5rem}.hero .post{left:1.5rem;right:1.5rem;width:auto;bottom:-5rem}
 .pad{padding:8rem 1.5rem 3rem}.cpd{padding-top:calc(8rem + var(--cg,3rem))}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:calc(var(--cts,1.76rem) * 1.09);padding-left:var(--ctl,1.6rem)}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}.cc>.tl,.cc>.bb{display:none}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
-.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem;flex-wrap:wrap}.bk .bl{display:contents}.bt{display:block}.bt .ib{position:relative;right:auto;bottom:auto;margin:2.4rem 0 0 auto}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd,.cr{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
+.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem;flex-wrap:wrap}.bk .bl{display:contents}.bk [data-back]{order:1}.bk .ib{order:2}.bk .ul{order:3}.bt{display:block}.bt .ib{position:relative;right:auto;bottom:auto;margin:2.4rem 0 0 auto}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd,.cr{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
 .lt{flex-direction:column;align-items:stretch}.pst .pt{font-size:3rem}.lc{grid-template-columns:1fr;padding:2rem;gap:2rem}.lh,.ld{font-size:1.5rem}.lk{white-space:normal;width:auto;font-size:1.5rem}
 }
 </style>
@@ -287,10 +287,11 @@ const DEFAULTS = {
   LOADING_ALIGN: 'center',
   SHOW_EMPTY_TEASER: false,
   EMPTY_BTN_POS: 'center',
+  HIDE_LIST_BTN: true,
   DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
 };
 const SET = Object.assign({}, DEFAULTS, window.SETTINGS || {});
-const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, DESC } = SET;
+const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, DESC } = SET;
 
 const $ = id => document.getElementById(id);
 const mainEl = $('main');
@@ -502,7 +503,7 @@ async function imagePage(n, k) {
   if (im) im.onerror = () => { im.onerror = null; im.src = ch.img; };
 }
 
-async function page(n, k) {
+async function page(n, k, came) {
   const cs = await apiC('creators');
   const c = cs.find(x => String(x.n) === n) || {};
   const ch = (c.chars || []).find(x => String(x.k) === k) || {};
@@ -517,7 +518,8 @@ async function page(n, k) {
   const rc = c.chars && c.chars.length ? repChar(c) : null;
   const ico = c.icon || (rc && rc.d ? rc.img : 'assets/default9.svg');
   const icoBtn = `<a class="ib zm" href="#/u/${esc(n)}"><img src="${esc(ico)}" alt=""></a>`;
-  view(`<div class="bk"><div class="bl"><a class="b bp ul" href="#/u/${esc(n)}">${esc(c.nick)}さんの<wbr>キャラクター一覧へ</a><a class="b" href="#/u/${esc(n)}" data-back="1">${TRI}前のページに戻る</a></div>${ICON_BTN === 'top' ? icoBtn : ''}</div>
+  const hideList = HIDE_LIST_BTN && came === '#/u/' + n; // 1つ前が、このキャラの創作者の個別ページなら、「〇〇さんのキャラ一覧へ」は出さない
+  view(`<div class="bk"><div class="bl"><a class="b" href="#/u/${esc(n)}" data-back="1">${TRI}前のページに戻る</a>${hideList ? '' : `<a class="b bp ul" href="#/u/${esc(n)}">${esc(c.nick)}さんの<wbr>キャラ一覧へ</a>`}</div>${ICON_BTN === 'top' ? icoBtn : ''}</div>
   <div class="cpg"><div class="cl"><a class="th zm" href="#/i/${esc(n)}-${esc(k)}">${pic(ch.img)}</a>
   <div class="nv">${navBtn(prev, 'left')}${navBtn(next, 'right')}</div>
   <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>ダブルクリックでキャラ説明を表示</small><b id="q1">????</b><span id="q2"></span><em id="q3"></em></div><i class="fold"></i></div>${ch.cr ? `<div class="cr">${esc(ch.cr)}</div>` : ''}</div>
@@ -579,6 +581,8 @@ async function page(n, k) {
 }
 
 async function route() {
+  trackPrev();
+  const came = prevHash; // このページを開く直前に見ていたページ
   const ky = keepY; keepY = null; // 前後ボタンで移動したときは、見ていた位置のままにする
   clearInterval(timer);
   $('t1').classList.toggle('on', !/^#\/(u|c|i|latest)/.test(location.hash));
@@ -589,7 +593,7 @@ async function route() {
   try {
     const h = location.hash;
     let m;
-    if ((m = h.match(/^#\/c\/(\d+)-(\d+)$/))) { await page(m[1], m[2]); if (ky != null) scrollTo(0, ky); }
+    if ((m = h.match(/^#\/c\/(\d+)-(\d+)$/))) { await page(m[1], m[2], came); if (ky != null) scrollTo(0, ky); }
     else if ((m = h.match(/^#\/i\/(\d+)-(\d+)$/))) await imagePage(m[1], m[2]);
     else if ((m = h.match(/^#\/u\/(\d+)$/))) { await creator(m[1]); if (ky != null) scrollTo(0, ky); }
     else if (h === '#/latest') await latestPage();
@@ -602,13 +606,20 @@ async function route() {
 
 // 「戻る」ボタン用の左向き三角（ツールバーの左向き矢印 assets/left.svg と同じ図形。文字の色・大きさに合わせて表示される）
 const TRI = '<svg class="tri" viewBox="235.71 136.3 608.58 807.4" aria-hidden="true"><path d="M844.29,943.7L235.71,540,844.29,136.3V943.7Z"/></svg>';
-// このサイトの中でページを移動した回数（このタブの中で数える）。0のときは「前のページ」が無いので、戻るボタンは代わりのページへ行く
-let navN = 0; try { navN = Number(sessionStorage.getItem('navn')) || 0; } catch (e) {}
+// 「1つ前に見ていたページ」の記録。新しく作られた履歴（リンクで移動したとき）に、「どこから来たか」を書き込む。
+// ブラウザの戻る・進む・リロードでも、その履歴に書いた記録は残る。直接開いた場合や、他のサイトから来た場合は ''（わからない）
+let lastHash = '', prevHash = '';
+function trackPrev() {
+  const here = location.hash || '#/';
+  let st = history.state;
+  if (!st || typeof st.prev !== 'string') { st = Object.assign({}, st, { prev: lastHash }); try { history.replaceState(st, ''); } catch (e) {} }
+  prevHash = st.prev; lastHash = here;
+}
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-back]');
   if (!a) return;
   e.preventDefault();
-  if (navN > 0) history.back(); else location.hash = a.getAttribute('href'); // 前に見ていたページへ（ページ左上の左向き矢印ボタンと同じ）。直接このページを開いた場合だけ、代わりのページへ
+  if (prevHash) history.back(); else location.hash = a.getAttribute('href'); // 前に見ていたページへ（ページ左上の左向き矢印ボタンと同じ）。サイト内に前のページが無い場合だけ、代わりに作者ページへ
 });
 
 // 前後のキャラへ移動するボタンを押したときの、スクロール位置の記憶
@@ -695,7 +706,7 @@ async function countUp(login) {
   } catch (e) {}
 }
 
-window.onhashchange = () => { navN++; try { sessionStorage.setItem('navn', navN); } catch (e) {} route(); };
+window.onhashchange = route;
 route();
 countUp(false);
 })();
