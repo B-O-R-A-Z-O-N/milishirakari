@@ -212,7 +212,7 @@ body{font-size:1.7rem}
 .back{position:static;display:inline-block;margin-top:2rem;font-size:1.5rem}.hero .post{left:1.5rem;right:1.5rem;width:auto;bottom:-5rem}
 .pad{padding:8rem 1.5rem 3rem}.cpd{padding-top:calc(8rem + var(--cg,3rem))}.row{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.cn{font-size:2.6rem}.row .bp{white-space:normal;max-width:none;font-size:1.6rem}.bb{font-size:1.6rem}.bb .bf{font-size:1.5rem}.cbd{grid-template-columns:1fr;padding:1.6rem;gap:2rem}.ct{font-size:calc(var(--cts,1.76rem) * 1.09);padding-left:var(--ctl,1.6rem)}.cc .b{white-space:normal;font-size:1.5rem}.tl{font-size:1.5rem}.cc>.tl,.cc>.bb{display:none}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
-.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem;flex-wrap:wrap}.bk .bl{display:contents}.bk [data-back]{order:1}.bk .ib{order:2}.bk .ul{order:3}.bt{display:block}.bt .ib{position:relative;right:auto;bottom:auto;margin:2.4rem 0 0 auto}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd,.cr{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
+.cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem;flex-wrap:wrap}.bk .bl{display:contents}.bk.r [data-back]{order:1}.bk.r .ib{order:2}.bk.r .ul{order:3}.bt{display:block}.bt .ib{position:relative;right:auto;bottom:auto;margin:2.4rem 0 0 auto}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd,.cr{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
 .lt{flex-direction:column;align-items:stretch}.pst .pt{font-size:3rem}.lc{grid-template-columns:1fr;padding:2rem;gap:2rem}.lh,.ld{font-size:1.5rem}.lk{white-space:normal;width:auto;font-size:1.5rem}
 }
 </style>
@@ -288,10 +288,11 @@ const DEFAULTS = {
   SHOW_EMPTY_TEASER: false,
   EMPTY_BTN_POS: 'center',
   HIDE_LIST_BTN: true,
+  LIST_BTN_SIDE: 'left',
   DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
 };
 const SET = Object.assign({}, DEFAULTS, window.SETTINGS || {});
-const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, DESC } = SET;
+const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, LIST_BTN_SIDE, DESC } = SET;
 
 const $ = id => document.getElementById(id);
 const mainEl = $('main');
@@ -519,7 +520,10 @@ async function page(n, k, came) {
   const ico = c.icon || (rc && rc.d ? rc.img : 'assets/default9.svg');
   const icoBtn = `<a class="ib zm" href="#/u/${esc(n)}"><img src="${esc(ico)}" alt=""></a>`;
   const hideList = HIDE_LIST_BTN && came === '#/u/' + n; // 1つ前が、このキャラの創作者の個別ページなら、「〇〇さんのキャラ一覧へ」は出さない
-  view(`<div class="bk"><div class="bl"><a class="b" href="#/u/${esc(n)}" data-back="1">${TRI}前のページに戻る</a>${hideList ? '' : `<a class="b bp ul" href="#/u/${esc(n)}">${esc(c.nick)}さんの<wbr>キャラ一覧へ</a>`}</div>${ICON_BTN === 'top' ? icoBtn : ''}</div>
+  const listR = String(LIST_BTN_SIDE).toLowerCase() === 'right'; // 「〇〇さんのキャラ一覧へ」を、「前のページに戻る」の右に出すか（false＝左）
+  const backB = `<a class="b" href="#/u/${esc(n)}" data-back="1">${TRI}前のページに戻る</a>`;
+  const listB = hideList ? '' : `<a class="b bp ul" href="#/u/${esc(n)}">${esc(c.nick)}さんの<wbr>キャラ一覧へ</a>`;
+  view(`<div class="bk${listR ? ' r' : ''}"><div class="bl">${listR ? backB + listB : listB + backB}</div>${ICON_BTN === 'top' ? icoBtn : ''}</div>
   <div class="cpg"><div class="cl"><a class="th zm" href="#/i/${esc(n)}-${esc(k)}">${pic(ch.img)}</a>
   <div class="nv">${navBtn(prev, 'left')}${navBtn(next, 'right')}</div>
   <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>ダブルクリックでキャラ説明を表示</small><b id="q1">????</b><span id="q2"></span><em id="q3"></em></div><i class="fold"></i></div>${ch.cr ? `<div class="cr">${esc(ch.cr)}</div>` : ''}</div>
