@@ -289,12 +289,14 @@ const DEFAULTS = {
   EMPTY_BTN_POS: 'center',
   HIDE_LIST_BTN: true,
   LIST_BTN_SIDE: 'left',
+  NAV_BTN_ON: true,
+  NAV_HIDE_FROM_LATEST: true,
   DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
 };
 const SET = Object.assign({}, DEFAULTS, window.SETTINGS || {});
 // 'right ' のような、末尾の空白・全角文字・大文字が混ざった書き間違いでも、読み取れるようにそろえる（選択式の項目だけ）
 ['ICON_BTN', 'COUNTER_KIND', 'LOADING_ALIGN', 'EMPTY_BTN_POS', 'LIST_BTN_SIDE'].forEach(k => { if (typeof SET[k] === 'string') SET[k] = SET[k].normalize('NFKC').trim().toLowerCase(); });
-const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, LIST_BTN_SIDE, DESC } = SET;
+const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, LIST_BTN_SIDE, NAV_BTN_ON, NAV_HIDE_FROM_LATEST, DESC } = SET;
 
 const $ = id => document.getElementById(id);
 const mainEl = $('main');
@@ -516,6 +518,8 @@ async function page(n, k, came) {
   cs.forEach(x => (x.chars || []).forEach(y => flat.push(x.n + '-' + y.k)));
   const at = flat.indexOf(n + '-' + k);
   const prev = at > 0 ? flat[at - 1] : '', next = at >= 0 && at < flat.length - 1 ? flat[at + 1] : '';
+  const isOff = v => v === false || String(v).trim().toLowerCase() === 'false';
+  const showNav = !isOff(NAV_BTN_ON) && !(!isOff(NAV_HIDE_FROM_LATEST) && came === '#/latest'); // ◀▶（前/次のキャラへ）ボタンを出すか。1つ前が「最新の回答」ページのときは隠す設定あり
   const navBtn = (t, ic) => t ? `<a class="b" href="#/c/${t}"><img src="assets/${ic}.svg" alt=""></a>` : `<a class="b off"><img src="assets/${ic}.svg" alt=""></a>`;
   // アイコンの優先順：①作者のアイコン ②トップページでデフォルト画像が出ている場合はその色のデフォルト画像 ③default9.svg
   const rc = c.chars && c.chars.length ? repChar(c) : null;
@@ -527,7 +531,7 @@ async function page(n, k, came) {
   const listB = hideList ? '' : `<a class="b bp ul" href="#/u/${esc(n)}">${esc(c.nick)}さんの<wbr>キャラ一覧へ</a>`;
   view(`<div class="bk${listR ? ' r' : ''}"><div class="bl">${listR ? backB + listB : listB + backB}</div>${ICON_BTN === 'top' ? icoBtn : ''}</div>
   <div class="cpg"><div class="cl"><a class="th zm" href="#/i/${esc(n)}-${esc(k)}">${pic(ch.img)}</a>
-  <div class="nv">${navBtn(prev, 'left')}${navBtn(next, 'right')}</div>
+  ${showNav ? `<div class="nv">${navBtn(prev, 'left')}${navBtn(next, 'right')}</div>` : ''}
   <div class="rb" id="rb"><div class="rv2" id="rv2"></div><div class="ov"><small>ダブルクリックでキャラ説明を表示</small><b id="q1">????</b><span id="q2"></span><em id="q3"></em></div><i class="fold"></i></div>${ch.cr ? `<div class="cr">${esc(ch.cr)}</div>` : ''}</div>
   <div><h2 class="hh">みんなのミリしら</h2><div id="ans">読み込み中…</div></div></div>
   <div class="bt">${P}${ICON_BTN === 'bottom' ? icoBtn : ''}</div>`);
