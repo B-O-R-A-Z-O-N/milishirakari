@@ -103,6 +103,7 @@ h2{font-size:2.2rem;margin:0 0 1.5rem}
 .cbd a.th{display:block;margin:0}
 .card.ce{background:#c9cad1}.card.ce .ct{background:#b7b9c7;height:calc(1em + var(--ctt,1.6rem) + var(--ctb,1.04rem) + .3rem)}
 .cc{display:flex;flex-direction:column;min-width:0}
+.cc.e{justify-content:flex-end}
 .tl{font:1.2rem var(--dot);color:#808080;margin:0 0 .8rem}
 .cc>.bb{margin-bottom:1.8rem}
 .bb .bf{display:flex;justify-content:space-between;white-space:normal;overflow:visible;border-top:.15rem dotted var(--k);margin-top:.9rem;padding-top:.7rem;font:1.4rem var(--dot)}
@@ -411,7 +412,7 @@ async function creator(n) {
     const pk = (sm.find(y => y.k === x.k) || {}).picks || [];
     const s = pk.length ? pk[Math.floor(Math.random() * pk.length)] : null;
     return `<section class="card">${showCt ? `<div class="ct">キャラクター${zen(x.k)}人目</div>` : ''}<div class="cbd"><a class="th" href="#/c/${c.n}-${x.k}">${pic(x.img)}</a>
-      <div class="cc">${s || showEmpty ? `<p class="tl">【つまみ読み】このキャラのミリしらより抜粋！</p>${bubble(s)}` : ''}
+      <div class="cc${s || showEmpty ? '' : ' e'}">${s || showEmpty ? `<p class="tl">【つまみ読み】このキャラのミリしらより抜粋！</p>${bubble(s)}` : ''}
       <a class="b" href="#/c/${c.n}-${x.k}">キャラクター詳細・このキャラクターに投稿されたミリしらを見る</a></div></div></section>`;
   }).join('');
   const emptyN = Math.max(0, MAX_CHARS - c.chars.length);
