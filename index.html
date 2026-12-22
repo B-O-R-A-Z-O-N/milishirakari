@@ -103,7 +103,7 @@ h2{font-size:2.2rem;margin:0 0 1.5rem}
 .cbd a.th{display:block;margin:0}
 .card.ce{background:#c9cad1}.card.ce .ct{background:#b7b9c7;height:calc(1em + var(--ctt,1.6rem) + var(--ctb,1.04rem) + .3rem)}
 .cc{display:flex;flex-direction:column;min-width:0}
-.cc.e{justify-content:flex-end}
+.cc.e{justify-content:var(--ebp,center)}
 .tl{font:1.2rem var(--dot);color:#808080;margin:0 0 .8rem}
 .cc>.bb{margin-bottom:1.8rem}
 .bb .bf{display:flex;justify-content:space-between;white-space:normal;overflow:visible;border-top:.15rem dotted var(--k);margin-top:.9rem;padding-top:.7rem;font:1.4rem var(--dot)}
@@ -283,10 +283,11 @@ const DEFAULTS = {
   CREATOR_GAP: 3,
   LOADING_ALIGN: 'center',
   SHOW_EMPTY_TEASER: false,
+  EMPTY_BTN_POS: 'center',
   DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
 };
 const SET = Object.assign({}, DEFAULTS, window.SETTINGS || {});
-const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, DESC } = SET;
+const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, DESC } = SET;
 
 const $ = id => document.getElementById(id);
 const mainEl = $('main');
@@ -614,7 +615,8 @@ document.addEventListener('click', e => { if (e.target.closest('.nv .b:not(.off)
 document.documentElement.style.setProperty('--wm', (Number(WIN_MARGIN) || 0) + 'rem'); // ウィンドウ上下の余白（スマホでは使われない）
 // 作者ページの「キャラクターn人目」の帯：文字の大きさ・上下左の余白／上部セクションとキャラ一覧の間の余白（数字でないときは、CSS側の初期値になる）
 { const rs = document.documentElement.style, num = (n, v) => { if (v !== '' && v !== null && isFinite(Number(v))) rs.setProperty(n, Number(v) + 'rem'); };
-  num('--cts', CARD_TITLE_SIZE); num('--ctt', CARD_TITLE_TOP); num('--ctb', CARD_TITLE_BOTTOM); num('--ctl', CARD_TITLE_LEFT); num('--cg', CREATOR_GAP); }
+  num('--cts', CARD_TITLE_SIZE); num('--ctt', CARD_TITLE_TOP); num('--ctb', CARD_TITLE_BOTTOM); num('--ctl', CARD_TITLE_LEFT); num('--cg', CREATOR_GAP);
+  rs.setProperty('--ebp', { top: 'flex-start', bottom: 'flex-end' }[String(EMPTY_BTN_POS).toLowerCase()] || 'center'); } // つまみ読みが出ないキャラの「キャラクター詳細」ボタンの上下位置
 
 // 飾りのスクロールバー：ページのスクロール位置に合わせてつまみが動く
 function sync() {
