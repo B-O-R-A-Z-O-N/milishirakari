@@ -379,7 +379,7 @@ if (ALLOW && ls.get('ldoff') === '1') document.documentElement.classList.add('no
   <div id="hs"><i></i><b class="dots"></b></div>
   <div id="st"><span>SSSD – OC MIRISHIRA KIKAKU</span><div class="ar dw"><img data-ic="left" data-c="ik" alt=""></div></div>
 </div>
-<div id="cnt"><span id="cntt"></span><button type="button" class="b" id="setb">設定</button></div>
+<div id="cnt"><span id="cntt"></span><button type="button" class="b na" id="setb">設定</button></div>
 <script>
 (() => {
 // ===== 設定 =====
@@ -797,7 +797,7 @@ const off = b => { if (b.classList.contains('dn')) { b.classList.remove('dn'); b
 document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b && !b.contains(e.relatedTarget)) on(b); } });
 document.addEventListener('pointerout', e => { if (e.pointerType === 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b && !b.contains(e.relatedTarget)) off(b); } });
 document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b) on(b); } });
-['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') document.querySelectorAll('.b.dn').forEach(off); }));
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') document.querySelectorAll('.b.dn:not(.na)').forEach(off); }));
 
 // ===== 壁紙の上を流れる白い横線 =====
 const scanOK = SCAN_MOBILE || !matchMedia('(max-width:720px)').matches;
@@ -901,11 +901,13 @@ async function countUp(login) {
     refresh();
     back = document.activeElement;
     box.hidden = false;
+    on(btn);   // 設定ボタン：クリックした時に初めて「押し込み＋市松模様→色が変わる」動きをし、設定画面が開いている間は押し込んだまま
     (box.querySelector('.opt-i[aria-checked="true"]') || box.querySelector('.opt-i')).focus({ preventScroll: true });
   };
   const close = () => {
     if (!box || box.hidden) return;
     box.hidden = true;
+    off(btn);   // 閉じたら、いつもの「市松模様→元の色」で戻る
     if (back && back.focus) back.focus({ preventScroll: true });
   };
   btn.addEventListener('click', open);
