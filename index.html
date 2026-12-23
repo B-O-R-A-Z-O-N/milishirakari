@@ -270,9 +270,10 @@ const THEMES = {
   "lavender": {name:"LAVENDER", p:"#919ae9", pt:"#4a54c4", k:"#3b384a", kp:"#201e33", w:"#c9e7b8", on:"#201e33", g1:"#b4d6a3", g2:"#9fc28e", g3:"#9bb98c", g4:"#b9d9a8", g5:"#5a5870", g6:"#d8efca", bg:"#605d6b", wt:"#c9e7b8", lt:"#c9e7b8", hf:"#f1ffe8", hbg:"#6b7480", hov:"rgba(40,38,52,.45)", pov:"rgba(201,231,184,.8)", scn:"#c9e7b8", bz:"#2b2936", sh:"#3b384a", ik:"#3b384a"},
   "oldncold": {name:"BUTTER COOKIE", p:"#007eff", pt:"#005fcc", k:"#041e37", kp:"#041e37", w:"#fee9a9", on:"#fffdf0", g1:"#f6dc96", g2:"#d9c27d", g3:"#cbb677", g4:"#e8d08a", g5:"#6b5c2c", g6:"#fff2c6", bg:"#041e37", wt:"#69ccef", lt:"#69ccef", hf:"#fff6d2", hbg:"#31546e", hov:"rgba(4,30,55,.5)", pov:"rgba(254,233,169,.8)", scn:"#69ccef", bz:"#020f1c", sh:"#041e37", ik:"#041e37"},
   "sepia": {name:"MOUNT EBOTT", dark:1, p:"#c9822a", pt:"#d9923a", k:"#f2d3a0", kp:"#211209", w:"#3e1f0b", on:"#211209", g1:"#512811", g2:"#5f3318", g3:"#6b3f20", g4:"#4a2610", g5:"#c9a06a", g6:"#331a09", bg:"#211209", wt:"#e0a248", lt:"#e0a248", hf:"#fff2d9", hbg:"#5a3a22", hov:"rgba(20,10,4,.5)", pov:"rgba(62,31,11,.8)", scn:"#e0a248", bz:"#140a04", sh:"#140a04", ik:"#f2d3a0"},
-  "olive": {name:"OLIVE", p:"#b38d6e", pt:"#8a5f3c", k:"#42321f", kp:"#2a1a0e", w:"#f2ffdb", on:"#2a1a0e", g1:"#cddbdb", g2:"#b1bdba", g3:"#a7b3a2", g4:"#c4d0c8", g5:"#5e5240", g6:"#e8f2e4", bg:"#545e47", wt:"#f2ffdb", lt:"#f2ffdb", hf:"#f2ffdb", hbg:"#6b7560", hov:"rgba(42,50,34,.45)", pov:"rgba(242,255,219,.8)", scn:"#cddbdb", bz:"#2a2418", sh:"#42321f", ik:"#42321f"}
+  "olive": {name:"OLIVE", p:"#b38d6e", pt:"#8a5f3c", k:"#42321f", kp:"#2a1a0e", w:"#f2ffdb", on:"#2a1a0e", g1:"#cddbdb", g2:"#b1bdba", g3:"#a7b3a2", g4:"#c4d0c8", g5:"#5e5240", g6:"#e8f2e4", bg:"#545e47", wt:"#f2ffdb", lt:"#f2ffdb", hf:"#f2ffdb", hbg:"#6b7560", hov:"rgba(42,50,34,.45)", pov:"rgba(242,255,219,.8)", scn:"#cddbdb", bz:"#2a2418", sh:"#42321f", ik:"#42321f"},
+  "bluefish": {name:"BLUE FISH", p:"#5568f8", pt:"#2f40d6", k:"#0000b8", kp:"#ffffff", w:"#ebf4ff", on:"#ffffff", g1:"#cde2f4", g2:"#b0d0ea", g3:"#a6c4e6", g4:"#bcd7ee", g5:"#4a5aa8", g6:"#dff0ff", bg:"#b0d0ea", wt:"#0000b8", lt:"#0000b8", hf:"#ffffff", hbg:"#7f9cc8", hov:"rgba(0,0,80,.4)", pov:"rgba(235,244,255,.8)", scn:"#ffffff", bz:"#00007a", sh:"#0000b8", ik:"#0000b8"}
 };
-const ORDER = ["classic", "soft", "dark", "mono", "dark-orange", "mac", "gb", "nuclear", "pastel", "mossy", "lavender", "oldncold", "sepia", "olive"];
+const ORDER = ["classic", "soft", "dark", "mono", "dark-orange", "mac", "gb", "nuclear", "pastel", "mossy", "lavender", "oldncold", "sepia", "olive", "bluefish"];
 const ICONS = {
   "folder": "<svg fill=\"%1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1080 1080\"><path d=\"M972.06,941.55H70.22V264.62l72.41-109.17h224.36l66.38,109.17h538.69V941.55ZM941.34,891.08v-13.72H102.04v-46.62h839.3v-13.72H102.04v-511.81h839.3v-13.72H88.32v599.59H941.34Z\"/></svg>",
   "left": "<svg fill=\"%1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1080 1080\"><path d=\"M844.29,943.7L235.71,540,844.29,136.3V943.7Z\"/></svg>",
@@ -291,7 +292,7 @@ const ICONS = {
 };
 const VARS = ["p", "pt", "k", "kp", "w", "on", "g1", "g2", "g3", "g4", "g5", "g6", "bg", "wt", "lt", "hf", "hbg", "hov", "pov", "scn", "bz", "sh", "wts"];
 const norm = v => String(v == null ? '' : v).normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g, '');
-// THEME には、名前（'mac' など）でも番号（1〜14）でも指定できる
+// THEME には、名前（'mac' など）でも番号（1〜15）でも指定できる
 const pick = v => {
   const n = norm(v);
   if (/^[0-9]+$/.test(n) && ORDER[+n - 1]) return ORDER[+n - 1];
