@@ -54,7 +54,8 @@ body.lg #cnt{display:none}
 #st .dw{width:3.2rem;height:100%;border:0;border-left:.2rem solid var(--k)}
 #hd{display:flex;align-items:center;justify-content:space-between;gap:3rem;margin-bottom:2.2rem}
 .hl{border:0;border-top:.15rem solid var(--k);margin:0 0 3.2rem}
-#lg{width:46rem}#ds{width:34.8rem;margin:0;font-family:var(--dot);font-size:1.0625rem;letter-spacing:.1em;line-height:1.7;text-align:justify;text-align-last:right}
+#hr{width:34.8rem;display:flex;flex-direction:column;align-items:stretch;gap:1.8rem}.tp{padding:1rem 1.6rem;white-space:nowrap}.tp .pt{font-size:3rem}
+#lg{width:46rem}#ds{width:auto;margin:0;font-family:var(--dot);font-size:1.0625rem;letter-spacing:.1em;line-height:1.7;text-align:justify;text-align-last:right}
 .gd{display:grid;grid-template-columns:repeat(4,1fr);gap:5.6rem 2.8rem}
 .ph{background:var(--g4);aspect-ratio:3/4;overflow:hidden}.ph.r{aspect-ratio:6/7}.ph img{width:100%;height:100%;object-fit:cover;object-position:center}
 .th{border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--sh);margin-bottom:1.8rem}
@@ -239,7 +240,7 @@ html{font-size:calc(100vw/54)}
 body{font-size:1.7rem}
 #bar{font-size:2.6rem;height:5rem;padding-left:2rem}#win{width:calc(100vw - 3rem);margin:7.5rem auto 0}#cnt{height:5rem;padding-bottom:0}
 #sig,#maze,#sw{display:none}#url{font-size:1.9rem}#tabs{height:4rem;font-size:1.6rem;overflow-x:auto;white-space:nowrap}.tab img{width:2.4rem}
-#main{padding:2rem 1.5rem}#hd{flex-direction:column;align-items:stretch;gap:1.5rem;margin-bottom:2rem}.hl{margin-bottom:2.5rem}#lg{width:100%}#ds{width:auto;font-size:1.36rem}
+#main{padding:2rem 1.5rem}#hd{flex-direction:column;align-items:stretch;gap:1.5rem;margin-bottom:2rem}.hl{margin-bottom:2.5rem}#lg{width:100%}#hr{width:auto;gap:2rem}#ds{width:auto;font-size:1.36rem}.tp .pt{font-size:3.8rem}
 .gd{grid-template-columns:repeat(2,1fr);gap:3.5rem 2rem}.nm{height:4.4rem;font-size:1.6rem}.nm b{font-size:3.6rem}.b{font-size:1.6rem}
 #go{width:100%;font-size:2.2rem}.cg{grid-template-columns:repeat(2,1fr)}#sb{width:2.4rem}.ar{height:2.4rem}
 .gd .b{font-size:1.35rem}.hero{height:auto;padding:2rem 3.8rem 8rem}.hk{font-size:4rem;margin:1rem 0}.hero p{font-size:1.5rem}
@@ -425,6 +426,7 @@ const DEFAULTS = {
   NAV_BTN_ON: true,
   NAV_HIDE_FROM_LATEST: true,
   SETTINGS_BTN_ON: true,
+  TOP_POST_BTN_ON: true,
   THEME: 'classic',
   WALL_PIXEL: 2,
   DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
@@ -432,7 +434,7 @@ const DEFAULTS = {
 const SET = Object.assign({}, DEFAULTS, window.SETTINGS || {});
 // 'right ' のような、末尾の空白・全角文字・大文字が混ざった書き間違いでも、読み取れるようにそろえる（選択式の項目だけ）
 ['ICON_BTN', 'COUNTER_KIND', 'LOADING_ALIGN', 'EMPTY_BTN_POS', 'LIST_BTN_SIDE'].forEach(k => { if (typeof SET[k] === 'string') SET[k] = SET[k].normalize('NFKC').trim().toLowerCase(); });
-const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, LIST_BTN_SIDE, NAV_BTN_ON, NAV_HIDE_FROM_LATEST, SETTINGS_BTN_ON, THEME, WALL_PIXEL, DESC } = SET;
+const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, LIST_BTN_SIDE, NAV_BTN_ON, NAV_HIDE_FROM_LATEST, SETTINGS_BTN_ON, TOP_POST_BTN_ON, THEME, WALL_PIXEL, DESC } = SET;
 
 const { I, applyIcons } = window.__TH;
 const $ = id => document.getElementById(id);
@@ -537,7 +539,7 @@ async function home() {
   const cols = matchMedia('(max-width:720px)').matches ? 2 : 4;
   const emptyN = (cols - cs.length % cols) % cols + EXTRA_ROWS * cols;
   const empties = Array(emptyN).fill('<div class="ph0" aria-hidden="true"><div class="th"><div class="ph s"></div><div class="nm"></div></div><div class="b off">詳細を見る・みんなの回答</div></div>').join('');
-  view(`<div id="hd">${I('logo', 'pt', 'OC 創作者同好会 ミリしら企画', 'id="lg"')}<p id="ds">${esc(DESC).replace(/\n/g, '<br>')}</p></div>` + '<hr class="hl">' +
+  view(`<div id="hd">${I('logo', 'pt', 'OC 創作者同好会 ミリしら企画', 'id="lg"')}<div id="hr"><p id="ds">${esc(DESC).replace(/\n/g, '<br>')}</p>${TOP_POST_BTN_ON === false || String(TOP_POST_BTN_ON).trim().toLowerCase() === 'false' ? '' : `<a class="b tp" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">+ミリしらを投稿する</b></a>`}</div></div>` + '<hr class="hl">' +
     `<div class="gd">${cs.map(c => `<div><div class="th">${pic(c.icon || repChar(c).img, 's')}<div class="nm"><b>${c.n}</b><span>${esc(c.nick)}</span></div></div><a class="b" href="#/u/${c.n}">詳細を見る・みんなの回答</a></div>`).join('') + empties}</div>` +
     `<a class="b post" id="go" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（フォームで創作者を選んでミリしらを投稿できます）</small></a>`);
 }
