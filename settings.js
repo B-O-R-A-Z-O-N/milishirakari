@@ -42,7 +42,7 @@ window.SETTINGS = {
   LIST_BTN_SIDE: 'right',  // キャラページで、「〇〇さんのキャラ一覧へ」ボタンを出す位置。'left'：「前のページに戻る」の左／'right'：右
   NAV_BTN_ON: true,  // キャラページのイラストの下の「◀ ▶（前/次のキャラクターへ移動）」ボタンを出すか。true：出す（ただし下の設定で隠れる場合あり）／false：どこから来ても、いつも出さない
   NAV_HIDE_FROM_LATEST: true,  // 1つ前に見ていたページが「最新の回答」ページだったとき、「◀ ▶」ボタンを隠すか。true：隠す／false：隠さない（上の NAV_BTN_ON が false のときは、この設定に関係なく隠れます）
-  THEME: 'classic',  // サイト全体の色のテーマ。名前か番号で指定します（下の一覧）。※いまは管理人が決めた1つが全員に表示されます
+  THEME: 'mono',  // サイト全体の色のテーマ。名前か番号で指定します（下の一覧）。※いまは管理人が決めた1つが全員に表示されます
   // 'classic' (1)：クラシック（今のまま）／'soft' (2)：ピンク（落ち着いた）／'dark' (3)：ダーク／'mono' (4)：モノクロ
   // 'dark-orange' (5)：ダーク×オレンジ／'mac' (6)：初代Macintosh／'gb' (7)：ゲームボーイ風／'nuclear' (8)：NUCLEAR
   // 'pastel' (9)：PASTEL／'mossy' (10)：MOSSY／'lavender' (11)：LAVENDER／'oldncold' (12)：OLDNCOLD
