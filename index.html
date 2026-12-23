@@ -151,6 +151,10 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .zm{cursor:pointer}
 @media (hover:hover){.zm:hover{transform:translate(.3rem,.3rem);box-shadow:.1rem .1rem 0 var(--sh)}}
 .zm:active{transform:translate(.3rem,.3rem);box-shadow:.1rem .1rem 0 var(--sh)}
+.b.dn::before,.zm:active::before{content:"";position:absolute;top:-.6rem;left:-.6rem;right:0;bottom:0}
+.nv .b.dn::before{display:none}
+.ib.zm:active{overflow:visible}
+@media (hover:hover){.zm:hover::before{content:"";position:absolute;top:-.6rem;left:-.6rem;right:0;bottom:0}.ib.zm:hover{overflow:visible}}
 .zw{text-align:center;margin-top:3rem}
 .zi{display:inline-block;max-width:100%;border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--sh);background:var(--w);line-height:0}
 .zi img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto}
