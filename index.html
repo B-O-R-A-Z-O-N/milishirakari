@@ -24,7 +24,7 @@ img{display:block}a{color:inherit}
 #frame{position:fixed;inset:0;border-radius:3rem;box-shadow:0 0 0 6rem var(--bz);pointer-events:none;z-index:70}
 #sig{position:fixed;right:2.6rem;bottom:2rem;width:12rem;z-index:65;pointer-events:none}
 #win{width:65vw;margin:calc(6.2rem + var(--wm,0rem)) auto 0;background:var(--w);border:.3rem solid var(--k);box-shadow:.5rem .5rem 0 var(--sh)}
-#cnt{height:calc(8rem + var(--wm,0rem));display:flex;align-items:center;justify-content:center;gap:.6rem 1.6rem;flex-wrap:wrap;padding-top:.6rem;padding-bottom:var(--wm,0rem);font:1rem/1.5 var(--dot);color:var(--wt);text-shadow:var(--wts);text-align:center}
+#cnt{height:calc(8rem + var(--wm,0rem));display:flex;align-items:center;justify-content:center;padding-top:.6rem;padding-bottom:var(--wm,0rem);font:1rem/1.5 var(--dot);color:var(--wt);text-shadow:var(--wts);text-align:center}
 #cnt u{text-decoration:underline;text-underline-offset:.25em}
 body.lg #cnt{display:none}
 #tt{height:3.2rem;display:flex;align-items:center;gap:1rem;padding:0 1rem;border-bottom:.2rem solid var(--k);font:700 2.1rem var(--en)}
@@ -202,37 +202,6 @@ body.lg #lgn{display:flex;position:fixed;inset:0;flex-direction:column;align-ite
 .hs i{position:absolute;left:0;right:0;top:0;height:calc(100% + var(--sp,8px));background:repeating-linear-gradient(var(--scn) 0 var(--st,4px),transparent var(--st,4px) var(--sp,8px));animation:scanmove var(--ss,4s) linear infinite}
 @keyframes scanpulse2{from{opacity:var(--ho1,.15)}to{opacity:var(--ho2,.1)}}
 .hero .hk,.hero p{position:relative}
-[hidden]{display:none!important}
-#cntt:empty{display:none}
-html.noscan #scan,html.noscan .hs{display:none!important}
-html.noanim .ld0 p{animation:none}
-html.noanim .pgb{display:none}
-#cnt .b{font:1.3rem var(--dot);padding:.5rem 1.4rem;color:var(--k);white-space:nowrap;text-shadow:none}
-/* 設定画面 */
-#opt{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:2rem;background:rgba(0,0,0,.45);overscroll-behavior:contain}
-#optw{display:flex;flex-direction:column;width:64rem;max-width:100%;max-height:100%;background:var(--w);color:var(--k);border:.3rem solid var(--k);box-shadow:.5rem .5rem 0 var(--sh);text-shadow:none}
-.opt-t{flex:none;height:3.2rem;display:flex;align-items:center;gap:1rem;padding:0 1rem;border-bottom:.2rem solid var(--k);font:700 2.1rem var(--en)}
-.opt-t .cb{cursor:pointer}
-.opt-b{padding:2.2rem 2.6rem 2.6rem;overflow:auto;overscroll-behavior:contain;font:700 1.3rem/1.6 var(--jp)}
-.opt-b h3{margin:0 0 1.2rem;font:700 1.6rem/1.4 var(--jp)}
-.opt-b h3:not(:first-child){margin-top:2.4rem}
-.opt-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.4rem}
-.opt-i{display:flex;align-items:center;gap:1rem;min-width:0;margin:0;padding:.8rem 1rem;text-align:left;font:1.5rem/1.4 var(--dot);color:var(--k);background:var(--w);border:.2rem solid var(--k);border-radius:0;cursor:pointer;-webkit-appearance:none;appearance:none}
-.opt-i[aria-checked=true]{background:var(--p);color:var(--on);box-shadow:.3rem .3rem 0 var(--sh)}
-@media (hover:hover){.opt-i:hover{box-shadow:.3rem .3rem 0 var(--sh)}}
-.opt-i:focus-visible,.opt-b .b:focus-visible{outline:.2rem dashed var(--k);outline-offset:.3rem}
-.opt-c{flex:none;display:grid;grid-template-columns:repeat(2,1.3rem);grid-auto-rows:1.3rem;border:.15rem solid currentColor}
-.opt-c i{display:block}
-.opt-n{margin:1.2rem 0 0;font:1.2rem/1.6 var(--dot);color:var(--g5)}
-.opt-k{position:relative;display:flex;align-items:flex-start;gap:1.2rem;margin:0 0 1.2rem;cursor:pointer}
-.opt-k input{position:absolute;left:0;top:.1rem;width:2.2rem;height:2.2rem;margin:0;opacity:0;cursor:pointer}
-.opt-k i{flex:none;width:2.2rem;height:2.2rem;margin-top:.1rem;border:.2rem solid var(--k);background:var(--w)}
-.opt-k input:checked+i{background:var(--p);box-shadow:inset 0 0 0 .35rem var(--w)}
-.opt-k input:focus-visible+i{outline:.2rem dashed var(--k);outline-offset:.3rem}
-.opt-f{display:flex;justify-content:flex-end;gap:1.6rem;margin-top:2.4rem}
-.opt-f .b{font-size:1.3rem;padding:.7rem 1.8rem}
-.opt-f .b.off{opacity:.45}
-
 @media (prefers-reduced-motion:reduce){#scan,#scan i,.hs,.hs i{animation:none}}
 @media(max-width:720px){
 html{font-size:calc(100vw/54)}
@@ -248,7 +217,6 @@ body{font-size:1.7rem}
 body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7rem;height:7rem}#pb img{width:3.4rem}
 .cpg{grid-template-columns:1fr;gap:3rem}.cl .th,.cl .nv{max-width:70%}.bk{justify-content:flex-start;gap:1.4rem;flex-wrap:wrap}.bk .bl{display:contents}.bk.r [data-back]{order:1}.bk.r .ib{order:2}.bk.r .ul{order:3}.bt{display:block}.bt .ib{position:relative;right:auto;bottom:auto;margin:2.4rem 0 0 auto}.hv.l{left:.4rem}.hv.r{right:.4rem}.ov small,.ov em,.dsx,.lb,.bd,.cr{font-size:1.5rem}.by,.ft{font-size:1.5rem}.bn{font-size:2.8rem}.bl,.lnx{font-size:2rem}.nmx{font-size:3rem}.hh{font-size:2.4rem}.none{font-size:1.7rem}
 .lt{flex-direction:column;align-items:stretch}.pst .pt{font-size:3rem}.lc{grid-template-columns:1fr;padding:2rem;gap:2rem}.lh,.ld{font-size:1.5rem}.lk{white-space:normal;width:auto;font-size:1.5rem}
-#cnt .b{font-size:1.6rem;padding:.5rem 1.6rem}#opt{padding:1.5rem}.opt-b{padding:1.8rem 1.6rem 2rem;font-size:1.5rem}.opt-b h3{font-size:1.8rem}.opt-i{font-size:1.6rem;padding:.7rem .8rem;gap:.8rem}.opt-n{font-size:1.4rem}.opt-f .b{font-size:1.5rem}.opt-g{gap:.9rem 1rem}
 }
 </style>
 <script src="settings.js"></script>
@@ -257,23 +225,20 @@ body.lg #lgn{font-size:1.7rem}#lgn input{height:5rem;font-size:2rem}#pb{width:7r
 // 色の値は settings.js ではなく、ここ（THEMES）に書かれています。テーマの選択は settings.js の THEME で行います。
 (() => {
 const THEMES = {
-  "classic": {name:"SSSD PINK", p:"#ff1a8b", pt:"#ff1a8b", k:"#202124", kp:"#202124", w:"#ffffff", on:"#ffffff", g1:"#d8daeb", g2:"#b7b9c7", g3:"#adadad", g4:"#c9cad1", g5:"#808080", g6:"#eef0fa", bg:"#ff1a8b", wt:"#ffffff", lt:"#202124", hf:"#ffffff", hbg:"#6b7a8a", hov:"rgba(0,0,0,.4)", pov:"rgba(255,255,255,.8)", scn:"#ffffff", bz:"#202124", sh:"#202124", ik:"#000000"},
-  "soft": {name:"アクセシブルカラー", p:"#bd4a7c", pt:"#b0416f", k:"#2b2429", kp:"#ffffff", w:"#fffcfd", on:"#ffffff", g1:"#ecdfe6", g2:"#cdbcc6", g3:"#bdb3b9", g4:"#d9cfd5", g5:"#6f666b", g6:"#f7f1f4", bg:"#bd4a7c", wt:"#ffffff", lt:"#ffffff", hf:"#ffffff", hbg:"#756a72", hov:"rgba(20,8,16,.42)", pov:"rgba(255,252,253,.8)", scn:"#ffffff", bz:"#2b2429", sh:"#2b2429", ik:"#2b2429"},
-  "dark": {name:"SSSD DARK", dark:1, p:"#e0558f", pt:"#ee6aa1", k:"#e9e9ee", kp:"#1a1417", w:"#1d1e24", on:"#1a1417", g1:"#2d2e37", g2:"#3a3b46", g3:"#4a4b57", g4:"#33343d", g5:"#9a9ba8", g6:"#262730", bg:"#121316", wt:"#d9d9e0", lt:"#d9d9e0", hf:"#ffffff", hbg:"#3a3f47", hov:"rgba(0,0,0,.45)", pov:"rgba(29,30,36,.8)", scn:"#ffffff", bz:"#08080a", sh:"#08080a", ik:"#e9e9ee"},
-  "mono": {name:"MACINTOSH", p:"#3b3b3b", pt:"#3b3b3b", k:"#111111", kp:"#ffffff", w:"#ffffff", on:"#ffffff", g1:"#e6e6e6", g2:"#c4c4c4", g3:"#b0b0b0", g4:"#d4d4d4", g5:"#6b6b6b", g6:"#f2f2f2", bg:"#bdbdbd", wt:"#111111", lt:"#111111", hf:"#ffffff", hbg:"#6e6e6e", hov:"rgba(0,0,0,.4)", pov:"rgba(255,255,255,.8)", scn:"#ffffff", bz:"#111111", sh:"#111111", ik:"#111111"},
-  "dark-orange": {name:"ORANGE PEEL", dark:1, p:"#ff8a1f", pt:"#ff9a3d", k:"#ececec", kp:"#1b1208", w:"#1c1c1f", on:"#1b1208", g1:"#2c2c31", g2:"#3b3b41", g3:"#4a4a51", g4:"#323237", g5:"#9d9da5", g6:"#252529", bg:"#101012", wt:"#ff9a3d", lt:"#ff9a3d", hf:"#ffffff", hbg:"#3d3d44", hov:"rgba(0,0,0,.45)", pov:"rgba(28,28,31,.8)", scn:"#ff9a3d", bz:"#050506", sh:"#050506", ik:"#ececec"},
-  "mac": {name:"MONITOR ROOM", p:"#2d4358", pt:"#26394c", k:"#0a1119", kp:"#d3ecfb", w:"#bbdff3", on:"#d3ecfb", g1:"#a5cbe5", g2:"#8db3cd", g3:"#7f9fb6", g4:"#9fc6e3", g5:"#3f5a72", g6:"#cde8fa", bg:"#2b3f52", wt:"#d6ecfa", lt:"#d6ecfa", hf:"#e4f3fc", hbg:"#4d6a82", hov:"rgba(9,14,21,.45)", pov:"rgba(187,223,243,.8)", scn:"#d6ecfa", bz:"#090e15", sh:"#0a1119", wts:".1rem .1rem 0 #090e15", ik:"#0a1119", bg2:"#4d6479"},
-  "gb": {name:"GB COLOR", p:"#62724e", pt:"#323b28", k:"#323b28", kp:"#e3efd0", w:"#9cad87", on:"#e3efd0", g1:"#8fa17a", g2:"#7d8f68", g3:"#7a8c66", g4:"#889a73", g5:"#36432a", g6:"#a6b892", bg:"#323b28", wt:"#e8f2d8", lt:"#e8f2d8", hf:"#e3efd0", hbg:"#4b5a3b", hov:"rgba(50,59,40,.45)", pov:"rgba(156,173,135,.8)", scn:"#9cad87", bz:"#323b28", sh:"#323b28", wts:".1rem .1rem 0 #323b28", ik:"#323b28", bg2:"#62724e"},
+  "classic": {name:"クラシック（今のまま）", p:"#ff1a8b", pt:"#ff1a8b", k:"#202124", kp:"#202124", w:"#ffffff", on:"#ffffff", g1:"#d8daeb", g2:"#b7b9c7", g3:"#adadad", g4:"#c9cad1", g5:"#808080", g6:"#eef0fa", bg:"#ff1a8b", wt:"#ffffff", lt:"#202124", hf:"#ffffff", hbg:"#6b7a8a", hov:"rgba(0,0,0,.4)", pov:"rgba(255,255,255,.8)", scn:"#ffffff", bz:"#202124", sh:"#202124", ik:"#000000"},
+  "soft": {name:"ピンク（落ち着いた）", p:"#bd4a7c", pt:"#b0416f", k:"#2b2429", kp:"#ffffff", w:"#fffcfd", on:"#ffffff", g1:"#ecdfe6", g2:"#cdbcc6", g3:"#bdb3b9", g4:"#d9cfd5", g5:"#6f666b", g6:"#f7f1f4", bg:"#bd4a7c", wt:"#ffffff", lt:"#ffffff", hf:"#ffffff", hbg:"#756a72", hov:"rgba(20,8,16,.42)", pov:"rgba(255,252,253,.8)", scn:"#ffffff", bz:"#2b2429", sh:"#2b2429", ik:"#2b2429"},
+  "dark": {name:"ダーク", dark:1, p:"#e0558f", pt:"#ee6aa1", k:"#e9e9ee", kp:"#1a1417", w:"#1d1e24", on:"#1a1417", g1:"#2d2e37", g2:"#3a3b46", g3:"#4a4b57", g4:"#33343d", g5:"#9a9ba8", g6:"#262730", bg:"#121316", wt:"#d9d9e0", lt:"#d9d9e0", hf:"#ffffff", hbg:"#3a3f47", hov:"rgba(0,0,0,.45)", pov:"rgba(29,30,36,.8)", scn:"#ffffff", bz:"#08080a", sh:"#08080a", ik:"#e9e9ee"},
+  "mono": {name:"モノクロ", p:"#3b3b3b", pt:"#3b3b3b", k:"#111111", kp:"#ffffff", w:"#ffffff", on:"#ffffff", g1:"#e6e6e6", g2:"#c4c4c4", g3:"#b0b0b0", g4:"#d4d4d4", g5:"#6b6b6b", g6:"#f2f2f2", bg:"#bdbdbd", wt:"#111111", lt:"#111111", hf:"#ffffff", hbg:"#6e6e6e", hov:"rgba(0,0,0,.4)", pov:"rgba(255,255,255,.8)", scn:"#ffffff", bz:"#111111", sh:"#111111", ik:"#111111"},
+  "dark-orange": {name:"ダーク×オレンジ", dark:1, p:"#ff8a1f", pt:"#ff9a3d", k:"#ececec", kp:"#1b1208", w:"#1c1c1f", on:"#1b1208", g1:"#2c2c31", g2:"#3b3b41", g3:"#4a4a51", g4:"#323237", g5:"#9d9da5", g6:"#252529", bg:"#101012", wt:"#ff9a3d", lt:"#ff9a3d", hf:"#ffffff", hbg:"#3d3d44", hov:"rgba(0,0,0,.45)", pov:"rgba(28,28,31,.8)", scn:"#ff9a3d", bz:"#050506", sh:"#050506", ik:"#ececec"},
+  "mac": {name:"初代Macintosh", p:"#2d4358", pt:"#26394c", k:"#0a1119", kp:"#d3ecfb", w:"#bbdff3", on:"#d3ecfb", g1:"#a5cbe5", g2:"#8db3cd", g3:"#7f9fb6", g4:"#9fc6e3", g5:"#3f5a72", g6:"#cde8fa", bg:"#2b3f52", wt:"#d6ecfa", lt:"#d6ecfa", hf:"#e4f3fc", hbg:"#4d6a82", hov:"rgba(9,14,21,.45)", pov:"rgba(187,223,243,.8)", scn:"#d6ecfa", bz:"#090e15", sh:"#0a1119", wts:".1rem .1rem 0 #090e15", ik:"#0a1119", bg2:"#4d6479"},
+  "gb": {name:"ゲームボーイ風", p:"#62724e", pt:"#323b28", k:"#323b28", kp:"#e3efd0", w:"#9cad87", on:"#e3efd0", g1:"#8fa17a", g2:"#7d8f68", g3:"#7a8c66", g4:"#889a73", g5:"#36432a", g6:"#a6b892", bg:"#323b28", wt:"#e8f2d8", lt:"#e8f2d8", hf:"#e3efd0", hbg:"#4b5a3b", hov:"rgba(50,59,40,.45)", pov:"rgba(156,173,135,.8)", scn:"#9cad87", bz:"#323b28", sh:"#323b28", wts:".1rem .1rem 0 #323b28", ik:"#323b28", bg2:"#62724e"},
   "nuclear": {name:"NUCLEAR", p:"#8fcc3e", pt:"#3f7a00", k:"#0f3a00", kp:"#0f3a00", w:"#ddfed9", on:"#0f3a00", g1:"#c3e8b9", g2:"#a6d49a", g3:"#9cc98f", g4:"#b9e0ae", g5:"#3d6b2d", g6:"#ebffe8", bg:"#0f3a00", wt:"#8fcc3e", lt:"#8fcc3e", hf:"#ddfed9", hbg:"#2d5a1a", hov:"rgba(0,16,0,.5)", pov:"rgba(221,254,217,.8)", scn:"#8fcc3e", bz:"#000000", sh:"#000000", ik:"#0f3a00"},
-  "pastel": {name:"TOY GUN", p:"#fe7160", pt:"#cc3a28", k:"#173b94", kp:"#11255a", w:"#fefefe", on:"#11255a", g1:"#d6e8ff", g2:"#b5cdf5", g3:"#9fb8e6", g4:"#cfdcf7", g5:"#3d5fae", g6:"#eef4ff", bg:"#1d50c3", wt:"#fefefe", lt:"#fefefe", hf:"#ffffff", hbg:"#4f6fb5", hov:"rgba(8,24,70,.42)", pov:"rgba(254,254,254,.8)", scn:"#fefefe", bz:"#0f2a6b", sh:"#0f2a6b", ik:"#173b94"},
-  "mossy": {name:"LIME SODA", p:"#007eff", pt:"#0053cc", k:"#552f00", kp:"#ffffff", w:"#74f596", on:"#ffffff", g1:"#b4ffcf", g2:"#4fd679", g3:"#4ccf75", g4:"#5fe388", g5:"#7a5428", g6:"#c6ffd8", bg:"#5385fe", wt:"#2b1700", lt:"#2b1700", hf:"#ffffff", hbg:"#7a6a45", hov:"rgba(40,20,0,.45)", pov:"rgba(116,245,150,.8)", scn:"#ffffff", bz:"#2b1700", sh:"#552f00", ik:"#552f00"},
+  "pastel": {name:"PASTEL", p:"#fe7160", pt:"#cc3a28", k:"#173b94", kp:"#11255a", w:"#fefefe", on:"#11255a", g1:"#d6e8ff", g2:"#b5cdf5", g3:"#9fb8e6", g4:"#cfdcf7", g5:"#3d5fae", g6:"#eef4ff", bg:"#1d50c3", wt:"#fefefe", lt:"#fefefe", hf:"#ffffff", hbg:"#4f6fb5", hov:"rgba(8,24,70,.42)", pov:"rgba(254,254,254,.8)", scn:"#fefefe", bz:"#0f2a6b", sh:"#0f2a6b", ik:"#173b94"},
+  "mossy": {name:"MOSSY", dark:1, p:"#5385fe", pt:"#8fb0ff", k:"#74f596", kp:"#0d1a3a", w:"#552f00", on:"#0d1a3a", g1:"#6b3d0a", g2:"#7d4d16", g3:"#8a5a26", g4:"#6a3c0c", g5:"#a9d8b0", g6:"#5e3405", bg:"#2e1900", wt:"#74f596", lt:"#74f596", hf:"#d6ffe2", hbg:"#4a3a22", hov:"rgba(30,15,0,.5)", pov:"rgba(85,47,0,.8)", scn:"#74f596", bz:"#140a00", sh:"#1f1000", ik:"#74f596"},
   "lavender": {name:"LAVENDER", p:"#919ae9", pt:"#4a54c4", k:"#3b384a", kp:"#201e33", w:"#c9e7b8", on:"#201e33", g1:"#b4d6a3", g2:"#9fc28e", g3:"#9bb98c", g4:"#b9d9a8", g5:"#5a5870", g6:"#d8efca", bg:"#605d6b", wt:"#c9e7b8", lt:"#c9e7b8", hf:"#f1ffe8", hbg:"#6b7480", hov:"rgba(40,38,52,.45)", pov:"rgba(201,231,184,.8)", scn:"#c9e7b8", bz:"#2b2936", sh:"#3b384a", ik:"#3b384a"},
-  "oldncold": {name:"BUTTER COOKIE", p:"#007eff", pt:"#005fcc", k:"#041e37", kp:"#041e37", w:"#fee9a9", on:"#fffdf0", g1:"#f6dc96", g2:"#d9c27d", g3:"#cbb677", g4:"#e8d08a", g5:"#6b5c2c", g6:"#fff2c6", bg:"#041e37", wt:"#69ccef", lt:"#69ccef", hf:"#fff6d2", hbg:"#31546e", hov:"rgba(4,30,55,.5)", pov:"rgba(254,233,169,.8)", scn:"#69ccef", bz:"#020f1c", sh:"#041e37", ik:"#041e37"},
-  "sepia": {name:"MOUNT EBOTT", dark:1, p:"#c9822a", pt:"#d9923a", k:"#f2d3a0", kp:"#211209", w:"#3e1f0b", on:"#211209", g1:"#512811", g2:"#5f3318", g3:"#6b3f20", g4:"#4a2610", g5:"#c9a06a", g6:"#331a09", bg:"#211209", wt:"#e0a248", lt:"#e0a248", hf:"#fff2d9", hbg:"#5a3a22", hov:"rgba(20,10,4,.5)", pov:"rgba(62,31,11,.8)", scn:"#e0a248", bz:"#140a04", sh:"#140a04", ik:"#f2d3a0"},
-  "olive": {name:"OLIVE", p:"#b38d6e", pt:"#8a5f3c", k:"#42321f", kp:"#2a1a0e", w:"#f2ffdb", on:"#2a1a0e", g1:"#cddbdb", g2:"#b1bdba", g3:"#a7b3a2", g4:"#c4d0c8", g5:"#5e5240", g6:"#e8f2e4", bg:"#545e47", wt:"#f2ffdb", lt:"#f2ffdb", hf:"#f2ffdb", hbg:"#6b7560", hov:"rgba(42,50,34,.45)", pov:"rgba(242,255,219,.8)", scn:"#cddbdb", bz:"#2a2418", sh:"#42321f", ik:"#42321f"},
-  "bluefish": {name:"BLUE FISH", p:"#5568f8", pt:"#2f40d6", k:"#0000b8", kp:"#ffffff", w:"#ebf4ff", on:"#ffffff", g1:"#cde2f4", g2:"#b0d0ea", g3:"#a6c4e6", g4:"#bcd7ee", g5:"#4a5aa8", g6:"#dff0ff", bg:"#b0d0ea", wt:"#0000b8", lt:"#0000b8", hf:"#ffffff", hbg:"#7f9cc8", hov:"rgba(0,0,80,.4)", pov:"rgba(235,244,255,.8)", scn:"#ffffff", bz:"#00007a", sh:"#0000b8", ik:"#0000b8"}
+  "oldncold": {name:"OLDNCOLD", p:"#007eff", pt:"#005fcc", k:"#041e37", kp:"#041e37", w:"#fee9a9", on:"#fffdf0", g1:"#f6dc96", g2:"#d9c27d", g3:"#cbb677", g4:"#e8d08a", g5:"#6b5c2c", g6:"#fff2c6", bg:"#041e37", wt:"#69ccef", lt:"#69ccef", hf:"#fff6d2", hbg:"#31546e", hov:"rgba(4,30,55,.5)", pov:"rgba(254,233,169,.8)", scn:"#69ccef", bz:"#020f1c", sh:"#041e37", ik:"#041e37"}
 };
-const ORDER = ["classic", "soft", "dark", "mono", "dark-orange", "mac", "gb", "nuclear", "pastel", "mossy", "lavender", "oldncold", "sepia", "olive", "bluefish"];
+const ORDER = ["classic", "soft", "dark", "mono", "dark-orange", "mac", "gb", "nuclear", "pastel", "mossy", "lavender", "oldncold"];
 const ICONS = {
   "folder": "<svg fill=\"%1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1080 1080\"><path d=\"M972.06,941.55H70.22V264.62l72.41-109.17h224.36l66.38,109.17h538.69V941.55ZM941.34,891.08v-13.72H102.04v-46.62h839.3v-13.72H102.04v-511.81h839.3v-13.72H88.32v599.59H941.34Z\"/></svg>",
   "left": "<svg fill=\"%1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1080 1080\"><path d=\"M844.29,943.7L235.71,540,844.29,136.3V943.7Z\"/></svg>",
@@ -292,31 +257,24 @@ const ICONS = {
 };
 const VARS = ["p", "pt", "k", "kp", "w", "on", "g1", "g2", "g3", "g4", "g5", "g6", "bg", "wt", "lt", "hf", "hbg", "hov", "pov", "scn", "bz", "sh", "wts"];
 const norm = v => String(v == null ? '' : v).normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g, '');
-// THEME には、名前（'mac' など）でも番号（1〜15）でも指定できる
+// THEME には、名前（'mac' など）でも番号（1〜12）でも指定できる
 const pick = v => {
   const n = norm(v);
   if (/^[0-9]+$/.test(n) && ORDER[+n - 1]) return ORDER[+n - 1];
   return ORDER.find(k => norm(k) === n) || 'classic';
 };
 const S0 = window.SETTINGS || {};
-const offv = v => v === false || String(v).trim().toLowerCase() === 'false';
-const ALLOW = !offv(S0.SETTINGS_BTN_ON);   // false のとき：設定ボタンを出さず、訪問者が保存した設定も使わない
-const ls = {
-  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
-  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
-  del: k => { try { localStorage.removeItem(k); } catch (e) {} }
-};
-let TOK = THEMES.classic, KEY = 'classic';
+let TOK = THEMES.classic;
 const apply = key => {
   key = pick(key);
-  const t = THEMES[key]; TOK = t; KEY = key;
+  const t = THEMES[key]; TOK = t;
   const st = document.documentElement.style;
   VARS.forEach(v => st.setProperty('--' + v, t[v]));
   st.colorScheme = t.dark ? 'dark' : 'light';
   // 壁紙：bg2 があるテーマは、bg と bg2 の極小の市松模様（1マスのピクセル数は WALL_PIXEL）
   let img = 'none', size = 'auto';
   if (t.bg2) {
-    const px = Math.max(1, Math.round(Number(S0.WALL_PIXEL) || 2));
+    const px = Math.max(1, Math.round(Number(S0.WALL_PIXEL) || 1));
     try {
       const cv = document.createElement('canvas'); cv.width = cv.height = 2;
       const x = cv.getContext('2d');
@@ -340,13 +298,8 @@ const applyIcons = (root) => (root || document).querySelectorAll('img[data-ic]')
   const c = im.closest('.tab.on') ? 'on' : im.dataset.c, u = ic(im.dataset.ic, c);
   if (im.getAttribute('src') !== u) im.setAttribute('src', u);
 });
-const SITE = pick(S0.THEME);   // サイトの標準のテーマ（settings.js の THEME）
-window.__TH = { THEMES, ORDER, apply, ic, I, applyIcons, ls, SITE, ALLOW, get tok() { return TOK; }, get key() { return KEY; } };
-// 訪問者がこのブラウザに保存した設定（テーマ・走査線オフ・ロードアニメオフ）を、表示が始まる前に反映する
-const saved = ALLOW ? ls.get('theme') : null;
-apply(saved && ORDER.includes(saved) ? saved : S0.THEME);
-if (ALLOW && ls.get('scanoff') === '1') document.documentElement.classList.add('noscan');
-if (ALLOW && ls.get('ldoff') === '1') document.documentElement.classList.add('noanim');
+window.__TH = { THEMES, ORDER, apply, ic, I, applyIcons, get tok() { return TOK; } };
+apply(S0.THEME);
 })();
 </script>
 </head>
@@ -379,7 +332,7 @@ if (ALLOW && ls.get('ldoff') === '1') document.documentElement.classList.add('no
   <div id="hs"><i></i><b class="dots"></b></div>
   <div id="st"><span>SSSD – OC MIRISHIRA KIKAKU</span><div class="ar dw"><img data-ic="left" data-c="ik" alt=""></div></div>
 </div>
-<div id="cnt"><span id="cntt"></span><button type="button" class="b na" id="setb">設定</button></div>
+<div id="cnt"></div>
 <script>
 (() => {
 // ===== 設定 =====
@@ -424,15 +377,14 @@ const DEFAULTS = {
   LIST_BTN_SIDE: 'left',
   NAV_BTN_ON: true,
   NAV_HIDE_FROM_LATEST: true,
-  SETTINGS_BTN_ON: true,
   THEME: 'classic',
-  WALL_PIXEL: 2,
+  WALL_PIXEL: 1,
   DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
 };
 const SET = Object.assign({}, DEFAULTS, window.SETTINGS || {});
 // 'right ' のような、末尾の空白・全角文字・大文字が混ざった書き間違いでも、読み取れるようにそろえる（選択式の項目だけ）
 ['ICON_BTN', 'COUNTER_KIND', 'LOADING_ALIGN', 'EMPTY_BTN_POS', 'LIST_BTN_SIDE'].forEach(k => { if (typeof SET[k] === 'string') SET[k] = SET[k].normalize('NFKC').trim().toLowerCase(); });
-const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, LIST_BTN_SIDE, NAV_BTN_ON, NAV_HIDE_FROM_LATEST, SETTINGS_BTN_ON, THEME, WALL_PIXEL, DESC } = SET;
+const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, LIST_BTN_SIDE, NAV_BTN_ON, NAV_HIDE_FROM_LATEST, THEME, WALL_PIXEL, DESC } = SET;
 
 const { I, applyIcons } = window.__TH;
 const $ = id => document.getElementById(id);
@@ -797,7 +749,7 @@ const off = b => { if (b.classList.contains('dn')) { b.classList.remove('dn'); b
 document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b && !b.contains(e.relatedTarget)) on(b); } });
 document.addEventListener('pointerout', e => { if (e.pointerType === 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b && !b.contains(e.relatedTarget)) off(b); } });
 document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b) on(b); } });
-['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') document.querySelectorAll('.b.dn:not(.na)').forEach(off); }));
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') document.querySelectorAll('.b.dn').forEach(off); }));
 
 // ===== 壁紙の上を流れる白い横線 =====
 const scanOK = SCAN_MOBILE || !matchMedia('(max-width:720px)').matches;
@@ -821,7 +773,7 @@ if (SOUND_ON) {
 }
 document.addEventListener('pointerdown', () => { if (ac && ac.state === 'suspended') ac.resume(); }, true);
 document.addEventListener('click', e => {
-  if (!ac || !sbuf || !e.target.closest('.b:not(.off), .tab, .sq, .zm, .hv, .opt-i')) return;
+  if (!ac || !sbuf || !e.target.closest('.b:not(.off), .tab, .sq, .zm, .hv')) return;
   try {
     if (cur) cur.stop();
     const g = ac.createGain(); g.gain.value = SOUND_VOL;
@@ -851,77 +803,8 @@ async function countUp(login) {
     if (first) localStorage.setItem('cnt_b', '1');
     if (!COUNTER_ON) return;
     const n = Number(COUNTER_KIND === 'login' ? j.l : j.b) || 0;
-    $('cntt').innerHTML = esc(COUNTER_TEXT).replace('{n}', '<u>' + String(n).padStart(6, '0') + '</u>') + (skip ? '　※このブラウザは数えていません' : '');
+    $('cnt').innerHTML = '<span>' + esc(COUNTER_TEXT).replace('{n}', '<u>' + String(n).padStart(6, '0') + '</u>') + (skip ? '　※このブラウザは数えていません' : '') + '</span>';
   } catch (e) {}
-}
-
-// ===== 設定画面（訪問者が、色のテーマ・ロード中のアニメ・走査線を自分で変える。選んだ内容は、そのブラウザに保存される） =====
-{
-  const TH = window.__TH;
-  const btn = $('setb');
-  if (!TH.ALLOW) btn.hidden = true;
-  const html = document.documentElement.classList;
-  let box = null, back = null;
-  const build = () => {
-    const d = document.createElement('div');
-    d.id = 'opt'; d.hidden = true;
-    const items = TH.ORDER.map(k => { const t = TH.THEMES[k]; return '<button type="button" class="opt-i" role="radio" aria-checked="false" data-k="' + k + '"><span class="opt-c"><i style="background:' + t.w + '"></i><i style="background:' + t.k + '"></i><i style="background:' + t.p + '"></i><i style="background:' + t.bg + '"></i></span><span>' + esc(t.name) + '</span></button>'; }).join('');
-    const scanRow = (SCAN_ON || HERO_SCAN_ON) && scanOK ? '<label class="opt-k"><input type="checkbox" id="optsc"><i></i><span>走査線（画面を流れる横線）をオフにする</span></label>' : '';
-    d.innerHTML = '<div id="optw" role="dialog" aria-modal="true" aria-labelledby="optt"><div class="opt-t"><i class="cb" id="optx" title="閉じる"></i><s class="ln"></s><span id="optt">Setting</span><s class="ln"></s></div>' +
-      '<div class="opt-b"><h3>色のテーマ</h3><div class="opt-g" role="radiogroup" aria-label="色のテーマ">' + items + '</div><p class="opt-n" id="optn"></p>' +
-      '<h3>表示</h3><label class="opt-k"><input type="checkbox" id="optld"><i></i><span>ロード中のアニメーションをオフにする</span></label>' + scanRow +
-      '<div class="opt-f"><button type="button" class="b" id="optrs">テーマを標準に戻す</button><button type="button" class="b bp" id="optcl">閉じる</button></div></div></div>';
-    document.body.appendChild(d);
-    d.addEventListener('click', e => { if (e.target === d) close(); });
-    d.addEventListener('wheel', e => { if (e.target === d) e.preventDefault(); }, { passive: false });
-    d.querySelector('.opt-g').addEventListener('click', e => { const b = e.target.closest('.opt-i'); if (b) choose(b.dataset.k); });
-    d.querySelector('#optx').addEventListener('click', close);
-    d.querySelector('#optcl').addEventListener('click', close);
-    d.querySelector('#optrs').addEventListener('click', () => choose(TH.SITE));
-    d.querySelector('#optld').addEventListener('change', e => { html.toggle('noanim', e.target.checked); if (e.target.checked) TH.ls.set('ldoff', '1'); else TH.ls.del('ldoff'); });
-    const sc = d.querySelector('#optsc');
-    if (sc) sc.addEventListener('change', e => { html.toggle('noscan', e.target.checked); if (e.target.checked) TH.ls.set('scanoff', '1'); else TH.ls.del('scanoff'); });
-    return d;
-  };
-  const refresh = () => {
-    box.querySelectorAll('.opt-i').forEach(b => b.setAttribute('aria-checked', b.dataset.k === TH.key ? 'true' : 'false'));
-    box.querySelector('#optn').textContent = 'このサイトの標準: ' + TH.THEMES[TH.SITE].name;
-    box.querySelector('#optrs').classList.toggle('off', TH.key === TH.SITE);
-    box.querySelector('#optld').checked = html.contains('noanim');
-    const sc = box.querySelector('#optsc'); if (sc) sc.checked = html.contains('noscan');
-  };
-  const choose = k => {
-    const key = TH.apply(k);
-    if (key === TH.SITE) TH.ls.del('theme'); else TH.ls.set('theme', key);   // 標準と同じテーマを選んだら、保存はやめて「標準に従う」状態に戻す
-    TH.applyIcons();
-    refresh();
-  };
-  const open = () => {
-    if (!box) box = build();
-    refresh();
-    back = document.activeElement;
-    box.hidden = false;
-    on(btn);   // 設定ボタン：クリックした時に初めて「押し込み＋市松模様→色が変わる」動きをし、設定画面が開いている間は押し込んだまま
-    (box.querySelector('.opt-i[aria-checked="true"]') || box.querySelector('.opt-i')).focus({ preventScroll: true });
-  };
-  const close = () => {
-    if (!box || box.hidden) return;
-    box.hidden = true;
-    off(btn);   // 閉じたら、いつもの「市松模様→元の色」で戻る
-    if (back && back.focus) back.focus({ preventScroll: true });
-  };
-  btn.addEventListener('click', open);
-  document.addEventListener('keydown', e => {
-    if (!box || box.hidden) return;
-    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
-    if (e.key === 'Tab') {   // ウィンドウの中だけでTabが回るようにする
-      const f = [...box.querySelectorAll('button, input')].filter(x => !x.disabled && x.offsetParent !== null);
-      if (!f.length) return;
-      const i = f.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-    }
-  });
 }
 
 window.onhashchange = route;
