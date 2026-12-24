@@ -65,6 +65,7 @@ body.lg #cnt{display:none}
 .b{background:var(--w);border:.3rem solid var(--k);box-shadow:.4rem .4rem 0 var(--sh);display:block;text-align:center;padding:.9rem 1rem;text-decoration:none;font:inherit;font-size:1.45rem;color:var(--k);cursor:pointer;user-select:none;-webkit-user-select:none}
 .b.dn{animation:dn .3s step-end forwards;transform:translate(.3rem,.3rem);box-shadow:.1rem .1rem 0 var(--sh)}
 .b.up{animation:up .15s step-end}
+.b.dn.tc,.b.up.tc{animation:none} /* 指で押したときは、色を変えずに押し込みだけ */
 @keyframes dn{0%{background:var(--p)}25%{background:var(--w)}50%{background:var(--c)}75%,100%{background:var(--p)}}
 @keyframes up{0%,100%{background:var(--c)}}
 .bp{background:var(--p);color:var(--on)}
@@ -241,6 +242,7 @@ html.noanim .pgb{display:none}
 @media (prefers-reduced-motion:reduce){#scan,#scan i,.hs,.hs i{animation:none}}
 @media(max-width:720px){
 html{font-size:calc(100vw/54)}
+html.nofb #frame{bottom:-3.5rem}
 body{font-size:1.7rem}
 #bar{font-size:2.6rem;height:5rem;padding-left:2rem}#win{width:calc(100vw - 3rem);margin:7.5rem auto 0}#cnt{height:5rem;padding-bottom:0}
 #sig,#maze,#sw{display:none}#url{font-size:1.9rem}#tabs{height:4rem;font-size:1.6rem;overflow-x:auto;white-space:nowrap}.tab img{width:2.4rem}
@@ -431,6 +433,12 @@ const DEFAULTS = {
   NAV_HIDE_FROM_LATEST: true,
   SETTINGS_BTN_ON: true,
   TOP_POST_BTN_ON: true,
+  HIDE_FRAME_BOTTOM_SP: true,
+  TITLE_TOP: 'Top page',
+  TITLE_CREATOR: 'Sousakusya {n} page',
+  TITLE_CHARACTER: 'Character {n}-{k}',
+  TITLE_LATEST: 'Most recent',
+  TITLE_IMAGE: 'Picture',
   THEME: 'classic',
   WALL_PIXEL: 2,
   DESC: '「オリジナルキャラクターミリしら企画」では、\nみなさんの自作キャラクターを題材に，みんなで「こいつこういうキャラなんじゃね？」「なんかこいつこういう名前っぽくね？」「俺，中学の頃こいつとこんな出会いしてた気がするんだよな？？」「こいつ絶対こんな過去あってほしいよな！！」など\nある事ない事書いて楽しむ創作者同好会の企画となっています！みなさんの投稿をお待ちしています！',
@@ -438,7 +446,8 @@ const DEFAULTS = {
 const SET = Object.assign({}, DEFAULTS, window.SETTINGS || {});
 // 'right ' のような、末尾の空白・全角文字・大文字が混ざった書き間違いでも、読み取れるようにそろえる（選択式の項目だけ）
 ['ICON_BTN', 'COUNTER_KIND', 'LOADING_ALIGN', 'EMPTY_BTN_POS', 'LIST_BTN_SIDE'].forEach(k => { if (typeof SET[k] === 'string') SET[k] = SET[k].normalize('NFKC').trim().toLowerCase(); });
-const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, LIST_BTN_SIDE, NAV_BTN_ON, NAV_HIDE_FROM_LATEST, SETTINGS_BTN_ON, TOP_POST_BTN_ON, THEME, WALL_PIXEL, DESC } = SET;
+const { API, FORM_ANSWER, FORM_JOIN, MAX_CHARS, EXTRA_ROWS, SOUND_ON, SOUND_VOL, SCAN_ON, SCAN_THICK, SCAN_GAP, SCAN_SPEED, SCAN_OPACITY, SCAN_PULSE, SCAN_MOBILE, SCAN_FRONT, HERO_SCAN_ON, HERO_SCAN_OPACITY, CREATOR_ARROWS, ICON_BTN, COUNTER_ON, COUNTER_KIND, COUNTER_TEXT, NAME_BREAK_AFTER, NAME_BREAK_BEFORE, SCROLL_THUMB, WIN_MARGIN, CARD_TITLE_ON, CARD_TITLE_SIZE, CARD_TITLE_TOP, CARD_TITLE_BOTTOM, CARD_TITLE_LEFT, CREATOR_GAP, LOADING_ALIGN, SHOW_EMPTY_TEASER, EMPTY_BTN_POS, HIDE_LIST_BTN, LIST_BTN_SIDE, NAV_BTN_ON, NAV_HIDE_FROM_LATEST, SETTINGS_BTN_ON, TOP_POST_BTN_ON, THEME, WALL_PIXEL, DESC, HIDE_FRAME_BOTTOM_SP, TITLE_TOP, TITLE_CREATOR, TITLE_CHARACTER, TITLE_LATEST, TITLE_IMAGE } = SET;
+if (!(HIDE_FRAME_BOTTOM_SP === false || String(HIDE_FRAME_BOTTOM_SP).trim().toLowerCase() === 'false')) document.documentElement.classList.add('nofb');
 
 const { I, applyIcons } = window.__TH;
 const $ = id => document.getElementById(id);
@@ -657,6 +666,8 @@ async function page(n, k, came) {
   const c = cs.find(x => String(x.n) === n) || {};
   const ch = (c.chars || []).find(x => String(x.k) === k) || {};
   const P = `<a class="b post" href="${FORM_ANSWER}" target="_blank" rel="noopener"><b class="pt">ミリしらを投稿する</b><small>（この方のキャラクターにミリしらを投稿する場合、フォームで「${esc(c.nick || '')}」を選ぶ）</small></a>`;
+  const ord = (c.chars || []).findIndex(x => String(x.k) === k) + 1; // その創作者の何人目のキャラか
+  if (ord > 0) setTitle(TITLE_CHARACTER, n, ord);
   // 前後のキャラ：作者の番号順、その中でキャラの番号順に並べた一覧の中での、1つ前と1つ後ろ
   const flat = [];
   cs.forEach(x => (x.chars || []).forEach(y => flat.push(x.n + '-' + y.k)));
@@ -734,6 +745,9 @@ async function page(n, k, came) {
   timer = setInterval(load, 30000); // 30秒ごとに自動更新
 }
 
+// ウィンドウ上部の題名（{n}＝出題者番号、{k}＝その創作者の何人目のキャラか）。空にすると、元の題名（Sou Saku Sya – Doukoukai）に戻る
+const TT_SPAN = document.querySelector('#tt span'), TT_DEF = TT_SPAN ? TT_SPAN.textContent : '';
+const setTitle = (tpl, n, k) => { if (TT_SPAN) TT_SPAN.textContent = String(tpl == null ? '' : tpl).trim().replace(/\{n\}/g, n == null ? '' : n).replace(/\{k\}/g, k == null ? '' : k) || TT_DEF; };
 async function route() {
   trackPrev();
   const came = prevHash; // このページを開く直前に見ていたページ
@@ -742,17 +756,17 @@ async function route() {
   $('t1').classList.toggle('on', !/^#\/(u|c|i|latest)/.test(location.hash));
   $('t2').classList.toggle('on', location.hash === '#/latest');
   applyIcons($('tabs'));
-  if (!pw) return login();
+  if (!pw) { setTitle(''); return login(); }
   document.body.classList.remove('lg');
   view(loadingHTML()); runBar();
   try {
     const h = location.hash;
     let m;
-    if ((m = h.match(/^#\/c\/(\d+)-(\d+)$/))) { await page(m[1], m[2], came); if (ky != null) scrollTo(0, ky); }
-    else if ((m = h.match(/^#\/i\/(\d+)-(\d+)$/))) await imagePage(m[1], m[2]);
-    else if ((m = h.match(/^#\/u\/(\d+)$/))) { await creator(m[1]); if (ky != null) scrollTo(0, ky); }
-    else if (h === '#/latest') await latestPage();
-    else await home();
+    if ((m = h.match(/^#\/c\/(\d+)-(\d+)$/))) { setTitle(TITLE_CHARACTER, m[1], m[2]); await page(m[1], m[2], came); if (ky != null) scrollTo(0, ky); }
+    else if ((m = h.match(/^#\/i\/(\d+)-(\d+)$/))) { setTitle(TITLE_IMAGE); await imagePage(m[1], m[2]); }
+    else if ((m = h.match(/^#\/u\/(\d+)$/))) { setTitle(TITLE_CREATOR, m[1]); await creator(m[1]); if (ky != null) scrollTo(0, ky); }
+    else if (h === '#/latest') { setTitle(TITLE_LATEST); await latestPage(); }
+    else { setTitle(TITLE_TOP); await home(); }
     warm();
   } catch (e) {
     if (e.message !== 'pw') view('<p>読み込みに失敗しました。時間をおいて再読み込みしてください。</p>');
@@ -798,11 +812,13 @@ addEventListener('scroll', sync);
 addEventListener('resize', sync);
 
 // ボタンのアニメーション：マウスは重ねた時、タッチは押した時に動く
-const on = b => { b.classList.remove('up'); b.classList.add('dn'); };
-const off = b => { if (b.classList.contains('dn')) { b.classList.remove('dn'); b.classList.add('up'); setTimeout(() => b.classList.remove('up'), 150); } };
+let lastPT = 'mouse'; // 最後に使った入力の種類（mouse / touch / pen）。「設定」ボタンのように、クリックで押し込むボタンの判定に使う
+['pointerover', 'pointerdown'].forEach(t => document.addEventListener(t, e => { lastPT = e.pointerType; }, true));
+const on = (b, touch) => { clearTimeout(b._ut); b.classList.remove('up'); b.classList.toggle('tc', !!touch); b.classList.add('dn'); }; // touch：指やペンで押した（tc の間は色を変えない）
+const off = b => { if (b.classList.contains('dn')) { b.classList.remove('dn'); b.classList.add('up'); b._ut = setTimeout(() => b.classList.remove('up', 'tc'), 150); } };
 document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b && !b.contains(e.relatedTarget)) on(b); } });
 document.addEventListener('pointerout', e => { if (e.pointerType === 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b && !b.contains(e.relatedTarget)) off(b); } });
-document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b) on(b); } });
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b) on(b, true); } });
 ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') document.querySelectorAll('.b.dn:not(.na)').forEach(off); }));
 
 // ===== 壁紙の上を流れる白い横線 =====
@@ -907,7 +923,7 @@ async function countUp(login) {
     refresh();
     back = document.activeElement;
     box.hidden = false;
-    on(btn);   // 設定ボタン：クリックした時に初めて「押し込み＋市松模様→色が変わる」動きをし、設定画面が開いている間は押し込んだまま
+    on(btn, lastPT !== 'mouse');   // 設定ボタン：クリックした時に初めて「押し込み＋市松模様→色が変わる」動きをし、設定画面が開いている間は押し込んだまま
     (box.querySelector('.opt-i[aria-checked="true"]') || box.querySelector('.opt-i')).focus({ preventScroll: true });
   };
   const close = () => {
