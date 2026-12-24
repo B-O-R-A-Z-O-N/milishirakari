@@ -749,9 +749,13 @@ async function page(n, k, came) {
 const TT_SPAN = document.querySelector('#tt span'), TT_DEF = TT_SPAN ? TT_SPAN.textContent : '';
 const setTitle = (tpl, n, k) => { if (TT_SPAN) TT_SPAN.textContent = String(tpl == null ? '' : tpl).trim().replace(/\{n\}/g, n == null ? '' : n).replace(/\{k\}/g, k == null ? '' : k) || TT_DEF; };
 async function route() {
+  if (lastHash) savedY[lastHash] = curY; // いま離れるページの、見ていた高さを覚えておく（戻る・進むで帰ってきたときに戻すため）
+  const revisit = !!(history.state && typeof history.state.prev === 'string'); // 戻る・進む・再読み込みで開いたページ（trackPrev が記録を書く前に調べる）
   trackPrev();
   const came = prevHash; // このページを開く直前に見ていたページ
   const ky = keepY; keepY = null; // 前後ボタンで移動したときは、見ていた位置のままにする
+  const here0 = location.hash || '#/';
+  if (!revisit && ky == null) scrollTo(0, 0); // リンクやボタンで新しく開いたページは、一番上から
   clearInterval(timer);
   $('t1').classList.toggle('on', !/^#\/(u|c|i|latest)/.test(location.hash));
   $('t2').classList.toggle('on', location.hash === '#/latest');
@@ -767,6 +771,7 @@ async function route() {
     else if ((m = h.match(/^#\/u\/(\d+)$/))) { setTitle(TITLE_CREATOR, m[1]); await creator(m[1]); if (ky != null) scrollTo(0, ky); }
     else if (h === '#/latest') { setTitle(TITLE_LATEST); await latestPage(); }
     else { setTitle(TITLE_TOP); await home(); }
+    if (revisit && ky == null && savedY[here0] != null) scrollTo(0, savedY[here0]); // 戻る・進むで帰ってきたページは、離れたときの高さに戻す
     warm();
   } catch (e) {
     if (e.message !== 'pw') view('<p>読み込みに失敗しました。時間をおいて再読み込みしてください。</p>');
@@ -793,7 +798,9 @@ document.addEventListener('click', e => {
 
 // 前後のキャラへ移動するボタンを押したときの、スクロール位置の記憶
 let keepY = null;
-document.addEventListener('click', e => { if (e.target.closest('.nv .b:not(.off), .hv')) keepY = scrollY; });
+let curY = 0; const savedY = {}; // curY：いま見ている高さ／savedY：ページ(ハッシュ)ごとの、離れたときの高さ
+addEventListener('scroll', () => { curY = scrollY; }, { passive: true });
+document.addEventListener('click', e => { const a = e.target.closest('.nv .b:not(.off), .hv, #t1, #t2'); if (a && a.getAttribute('href') !== (location.hash || '#/')) keepY = scrollY; }); // 前後ボタン・作者ページの矢印・上のタブは、見ていた位置のまま（いま開いているページと同じ行き先を押したときは、ページが変わらないので記憶しない）
 
 document.documentElement.style.setProperty('--wm', (Number(WIN_MARGIN) || 0) + 'rem'); // ウィンドウ上下の余白（スマホでは使われない）
 // 作者ページの「キャラクターn人目」の帯：文字の大きさ・上下左の余白／上部セクションとキャラ一覧の間の余白（数字でないときは、CSS側の初期値になる）
@@ -812,8 +819,6 @@ addEventListener('scroll', sync);
 addEventListener('resize', sync);
 
 // ボタンのアニメーション：マウスは重ねた時、タッチは押した時に動く
-let lastPT = 'mouse'; // 最後に使った入力の種類（mouse / touch / pen）。「設定」ボタンのように、クリックで押し込むボタンの判定に使う
-['pointerover', 'pointerdown'].forEach(t => document.addEventListener(t, e => { lastPT = e.pointerType; }, true));
 const on = (b, touch) => { clearTimeout(b._ut); b.classList.remove('up'); b.classList.toggle('tc', !!touch); b.classList.add('dn'); }; // touch：指やペンで押した（tc の間は色を変えない）
 const off = b => { if (b.classList.contains('dn')) { b.classList.remove('dn'); b.classList.add('up'); b._ut = setTimeout(() => b.classList.remove('up', 'tc'), 150); } };
 document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const b = e.target.closest('.b:not(.na)'); if (b && !b.contains(e.relatedTarget)) on(b); } });
@@ -923,7 +928,7 @@ async function countUp(login) {
     refresh();
     back = document.activeElement;
     box.hidden = false;
-    on(btn, lastPT !== 'mouse');   // 設定ボタン：クリックした時に初めて「押し込み＋市松模様→色が変わる」動きをし、設定画面が開いている間は押し込んだまま
+    on(btn);   // 設定ボタン：クリックした時に初めて「押し込み＋市松模様→色が変わる」動きをし、設定画面が開いている間は押し込んだまま
     (box.querySelector('.opt-i[aria-checked="true"]') || box.querySelector('.opt-i')).focus({ preventScroll: true });
   };
   const close = () => {
